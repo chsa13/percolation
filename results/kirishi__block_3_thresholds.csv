@@ -1,6 +1,6 @@
 scenario,pc_half,pc_peak,pc_peak_reliable,R
-accidents,,0.5,False,0.9733848341232227
-random,,0.5,False,0.9798189573459716
-repair,,0.5,False,0.9691355450236967
-targeted,,0.36,True,0.9653080568720379
-weather,,0.5,False,0.9570417061611375
+accidents,,0.5,False,0.9264805687203791
+random,,0.42,True,0.9250748815165877
+repair,,0.5,False,0.933878672985782
+targeted,,0.32,True,0.9637914691943128
+weather,,0.5,False,0.9398777251184834

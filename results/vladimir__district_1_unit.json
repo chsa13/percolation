@@ -14,22 +14,23 @@
   "radius_m": 1500.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 2347,
-    "n_edges": 2793,
-    "length_km": 146.835,
+    "n_nodes": 2345,
+    "n_edges": 2791,
+    "oneway_share": 0.0577,
+    "length_km": 146.793,
     "area_km2": 7.0686,
-    "road_density_km_km2": 20.773,
-    "node_density_km2": 332.03,
-    "mean_degree": 2.3801,
-    "dead_end_share": 0.1551,
-    "meshedness": 0.0953,
+    "road_density_km_km2": 20.767,
+    "node_density_km2": 331.75,
+    "mean_degree": 2.3804,
+    "dead_end_share": 0.1558,
+    "meshedness": 0.0954,
     "cyclomatic": 447,
-    "graph_bridges": 947,
-    "graph_bridges_share": 0.3391,
-    "graph_bridges_km": 42.755,
+    "graph_bridges": 945,
+    "graph_bridges_share": 0.3386,
+    "graph_bridges_km": 42.713,
     "osm_bridges": 0,
     "closable_edges": 949,
-    "buffer_nodes": 2367,
+    "buffer_nodes": 2333,
     "population": 64103,
     "home_nodes": 883,
     "poi_school": 23,
@@ -57,7 +58,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -79,90 +89,90 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.4093170943888647,
-      "pc_peak": 0.42,
+      "pc_half": 0.3451260504201681,
+      "pc_peak": 0.36,
       "pc_peak_reliable": true,
-      "R": 0.7825552620366425
+      "R": 0.6883852452025586
     },
     {
       "scenario": "random",
-      "pc_half": 0.4828069817291007,
-      "pc_peak": 0.5,
-      "pc_peak_reliable": false,
-      "R": 0.8541242437153814
+      "pc_half": 0.415684792090724,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.7641516417910449
     },
     {
       "scenario": "repair",
-      "pc_half": NaN,
-      "pc_peak": 0.5,
-      "pc_peak_reliable": false,
-      "R": 0.8703140178951854
+      "pc_half": 0.47340526743241673,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8071281876332622
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.334180790960452,
+      "pc_half": 0.2394507042253521,
       "pc_peak": 0.24,
       "pc_peak_reliable": true,
-      "R": 0.7134043459735833
+      "R": 0.6383539445628997
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8690322113336174
+      "R": 0.8485050746268656
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9832424371538134,
-      "dL": 0.13568920496804995,
-      "dT": 0.26920369796460714,
-      "iso_any": 0.00832806005049708
+      "S": 0.942226012793177,
+      "dL": 0.16739638978501542,
+      "dT": 0.31529859523816356,
+      "iso_any": 0.019562038297630233
     },
     "random": {
-      "S": 0.986067319982957,
-      "dL": 0.12887910054677765,
-      "dT": 0.20914907695517446,
-      "iso_any": 0.010670190074814043
+      "S": 0.9658422174840084,
+      "dL": 0.1442765260959936,
+      "dT": 0.23162477555427677,
+      "iso_any": 0.01803044444083293
     },
     "repair": {
-      "S": 0.974056242011078,
-      "dL": 0.08426711416855583,
-      "dT": 0.11866297289571022,
-      "iso_any": 0.021999206260025366
+      "S": 0.9545842217484009,
+      "dL": 0.09444173890506125,
+      "dT": 0.13130935607172375,
+      "iso_any": 0.027911081011606918
     },
     "targeted": {
-      "S": 0.9676182360460162,
-      "dL": 0.10872327215107114,
-      "dT": 0.17583677570142897,
-      "iso_any": 0.02044312434939528
+      "S": 0.9027718550106609,
+      "dL": 0.1193344619883816,
+      "dT": 0.20133755198716563,
+      "iso_any": 0.034494486632583185
     },
     "weather": {
-      "S": 0.9522624627183639,
-      "dL": 0.04602864099361132,
-      "dT": 0.05737196692450913,
-      "iso_any": 0.03699854819944101
+      "S": 0.9461620469083155,
+      "dL": 0.05032071253219897,
+      "dT": 0.06243960670108185,
+      "iso_any": 0.03980091364189394
     }
   },
   "iso_max_step": {
-    "accidents": 0.05987472797640189,
-    "random": 0.05179112146123238,
-    "repair": 0.046074858808494434,
-    "targeted": 0.2868475606394076,
-    "weather": 0.0166840721827336
+    "accidents": 0.06523961964773628,
+    "random": 0.049748162302065135,
+    "repair": 0.0537418604127341,
+    "targeted": 0.2893998226598613,
+    "weather": 0.03336950817906342
   },
   "criticality": {
     "n_exact": 949,
-    "last_mile_edges": 1734,
+    "last_mile_edges": 1701,
     "max_single_cut_people": 1405.9675668285154,
     "max_single_cut_share": 0.021932809892334315,
     "max_single_cut_share_incl_last_mile": 0.021932809892334315,
-    "edges_cutting_anyone": 2,
+    "edges_cutting_anyone": 38,
     "top": [
       {
         "rank": 1,
-        "edge": 1248,
+        "edge": 1238,
         "name": "улица Николая Островского",
         "highway": "residential",
         "osm_bridge": false,
@@ -173,216 +183,216 @@
       },
       {
         "rank": 2,
-        "edge": 1230,
-        "name": "Толмачёвская улица",
-        "highway": "residential",
+        "edge": 5543,
+        "name": "улица Лакина — дорога",
+        "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 188.99318056046863,
-        "extra_min": 5.97682253440916
+        "cut_people": 741.4263878737099,
+        "person_hours": 54.94047006467795,
+        "extra_min": 2.068078050297153
       },
       {
         "rank": 3,
-        "edge": 1226,
-        "name": "Толмачёвская улица",
+        "edge": 2676,
+        "name": "Западная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 183.38610521255356,
-        "extra_min": 5.799501351749732
+        "cut_people": 333.7270047726727,
+        "person_hours": 3.7658035967992896,
+        "extra_min": 0.15801191189824715
       },
       {
         "rank": 4,
-        "edge": 1225,
-        "name": "Толмачёвская улица",
+        "edge": 2675,
+        "name": "Западная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 182.80091123568528,
-        "extra_min": 6.937193833199099
+        "cut_people": 333.7270047726727,
+        "person_hours": 3.68291070932653,
+        "extra_min": 0.17371189174888635
       },
       {
         "rank": 5,
-        "edge": 1275,
-        "name": "Толмачёвская улица",
-        "highway": "residential",
+        "edge": 1794,
+        "name": "улица Лакина",
+        "highway": "trunk",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 182.80091123568528,
-        "extra_min": 6.937193833199099
+        "cut_people": 20.982969445469124,
+        "person_hours": 278.18056833091526,
+        "extra_min": 6.918500424041706
       },
       {
         "rank": 6,
-        "edge": 1276,
+        "edge": 4003,
+        "name": "улица Парижской Коммуны",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 27.607458215099825,
+        "person_hours": 236.3709362400138,
+        "extra_min": 0.5573191851468672
+      },
+      {
+        "rank": 7,
+        "edge": 274,
+        "name": "улица Парижской Коммуны",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 27.607458215099825,
+        "person_hours": 236.3709362400138,
+        "extra_min": 0.5573191851468672
+      },
+      {
+        "rank": 8,
+        "edge": 1220,
         "name": "Толмачёвская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 182.80091123568528,
-        "extra_min": 6.937193833199099
-      },
-      {
-        "rank": 7,
-        "edge": 1340,
-        "name": "Ставровская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 114.44194895065061,
-        "extra_min": 0.4617178815197919
-      },
-      {
-        "rank": 8,
-        "edge": 1151,
-        "name": "улица Крайнова",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 87.140437387296,
-        "extra_min": 0.6332309653823922
+        "person_hours": 188.40469803398022,
+        "extra_min": 5.958212044787304
       },
       {
         "rank": 9,
-        "edge": 4023,
-        "name": "улица Парижской Коммуны",
+        "edge": 1216,
+        "name": "Толмачёвская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 81.77820572740987,
-        "extra_min": 0.21850371850869
+        "person_hours": 182.79762268606515,
+        "extra_min": 5.780890862127878
       },
       {
         "rank": 10,
-        "edge": 3201,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
+        "edge": 1215,
+        "name": "Толмачёвская улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 81.61363265914613,
-        "extra_min": 0.3404482767996941
+        "person_hours": 182.2124287091969,
+        "extra_min": 6.914861245652874
       },
       {
         "rank": 11,
-        "edge": 280,
-        "name": "улица Парижской Коммуны",
+        "edge": 1274,
+        "name": "Толмачёвская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 81.58741844469876,
-        "extra_min": 0.21799395273007285
+        "person_hours": 182.2124287091969,
+        "extra_min": 6.914861245652874
       },
       {
         "rank": 12,
-        "edge": 1205,
-        "name": "Ставровская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 81.1197992894608,
-        "extra_min": 0.2982820665251719
-      },
-      {
-        "rank": 13,
-        "edge": 2252,
-        "name": "Ставровская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 81.04748070632391,
-        "extra_min": 0.29817682717597366
-      },
-      {
-        "rank": 14,
-        "edge": 3257,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 79.63010689069678,
-        "extra_min": 0.3478281861057181
-      },
-      {
-        "rank": 15,
-        "edge": 84,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 77.30720369437907,
-        "extra_min": 0.354382338164972
-      },
-      {
-        "rank": 16,
-        "edge": 1062,
-        "name": "Перекопский городок",
+        "edge": 1265,
+        "name": "Толмачёвская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 76.1745857492092,
-        "extra_min": 1.2725248299775034
+        "person_hours": 182.2124287091969,
+        "extra_min": 6.914861245652874
+      },
+      {
+        "rank": 13,
+        "edge": 1211,
+        "name": "Толмачёвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 182.2124287091969,
+        "extra_min": 6.914861245652874
+      },
+      {
+        "rank": 14,
+        "edge": 1266,
+        "name": "Толмачёвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 182.2124287091969,
+        "extra_min": 6.914861245652874
+      },
+      {
+        "rank": 15,
+        "edge": 272,
+        "name": "Западная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 143.35923009725224,
+        "person_hours": 1.6263407930750025,
+        "extra_min": 0.30467208943945384
+      },
+      {
+        "rank": 16,
+        "edge": 908,
+        "name": "Западная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 143.35923009725224,
+        "person_hours": 1.6263407930750025,
+        "extra_min": 0.30467208943945384
       },
       {
         "rank": 17,
-        "edge": 598,
-        "name": "бульвар Художника Иванова",
-        "highway": "tertiary",
+        "edge": 4011,
+        "name": "Западная улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 74.69939587613571,
-        "extra_min": 0.44757297539072366
+        "cut_people": 143.35923009725224,
+        "person_hours": 1.6263407930750025,
+        "extra_min": 0.30467208943945384
       },
       {
         "rank": 18,
-        "edge": 601,
-        "name": "бульвар Художника Иванова",
+        "edge": 489,
+        "name": "улица Балакирева — дорога",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 73.79523016288182,
-        "extra_min": 0.4087864565279885
+        "cut_people": 130.76800877585822,
+        "person_hours": 11.180359755474766,
+        "extra_min": 0.21729926073707298
       },
       {
         "rank": 19,
-        "edge": 3130,
-        "name": "бульвар Художника Иванова",
+        "edge": 487,
+        "name": "17-й проезд — дорога",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 73.59415895442346,
-        "extra_min": 0.5286487405735979
+        "cut_people": 130.76800877585822,
+        "person_hours": 11.180359755474766,
+        "extra_min": 0.21729926073707298
       },
       {
         "rank": 20,
-        "edge": 600,
-        "name": "бульвар Художника Иванова",
+        "edge": 1330,
+        "name": "Ставровская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 73.53912423490627,
-        "extra_min": 0.44141858678008
+        "person_hours": 104.884652449849,
+        "extra_min": 0.496147933565363
       }
     ],
     "top_osm_bridge_share": 0.0,
-    "top_trunk_primary_share": 0.0
+    "top_trunk_primary_share": 0.05
   },
   "flows_vs_connectivity": {
     "top_n": 20,
@@ -391,29 +401,29 @@
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.3697243693675673,
-      "overloaded_share": 0.0014166814237648309
+      "d_vehicle_hours_rel": 0.49359043152368665,
+      "overloaded_share": 0.006239971474416117
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.6424522173983481,
-      "overloaded_share": 0.003612537630600319
+      "d_vehicle_hours_rel": 1.025978017504967,
+      "overloaded_share": 0.016045640934212874
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.22945931201333392,
-      "overloaded_share": 0.0006020896051000532
+      "d_vehicle_hours_rel": 0.2820512731369612,
+      "overloaded_share": 0.003102157247281155
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.10879323056986664,
-      "overloaded_share": 0.0003364618381441474
+      "d_vehicle_hours_rel": 0.1374384596290827,
+      "overloaded_share": 0.002709930468889285
     }
   },
   "flows": {
-    "vehicle_hours": 315.9113484679564,
+    "vehicle_hours": 328.4726366237029,
     "overloaded_share": 0.0,
     "overloaded_km_share": 0.0,
     "lost_trips": 0.0,
     "iterations": 5,
-    "total_trips": 6410.3394582374585,
+    "total_trips": 6410.339458237459,
     "zones": [
       150,
       150

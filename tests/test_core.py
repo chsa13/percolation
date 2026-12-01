@@ -172,3 +172,27 @@ def test_buffer_ring_is_detour_only():
     for kind in KINDS:
         rem = scenario(net, kind, 0.5, seed=2)
         assert net.closable[rem].all(), kind                   # в буфере ничего не перекрывается
+
+
+def test_one_way_street_forces_detour():
+    """Кольцо 0-1-2-3-0, улица 0→1 односторонняя: из 1 в 0 напрямую нельзя, только в объезд."""
+    G = nx.Graph()
+    for i in range(4):
+        G.add_node(i, x=0.001 * i, y=0.0, osmid=i)
+    for u, v in ((0, 1), (1, 2), (2, 3), (0, 3)):
+        G.add_edge(u, v, length=100.0, travel_time=10.0, highway="residential", name=f"{u}-{v}",
+                   coords=[(0.001 * u, 0.0), (0.001 * v, 0.0)])
+    G.edges[0, 1]["fwd"], G.edges[0, 1]["bwd"] = True, False          # только 0 → 1
+    homes = pd.DataFrame({"node": [1], "pop": [100.0], "lon": 0.0, "lat": 0.0})
+    tg = {t: pd.DataFrame({"node": [0], "lon": [0.0], "lat": [0.0], "name": [t]}) for t in ("school", "clinic")}
+    net = Network.build(G, {"homes": homes, "targets": tg}, "oneway")
+    ev = Evaluator(net)
+    assert ev.base[("school", "length")][0] == pytest.approx(300.0)   # 1 → 2 → 3 → 0
+    # перекрыли объезд 2-3: из 1 до школы не доехать (въехать в 1 можно, выехать — нет)
+    road = int(np.flatnonzero(net.edge_attr["name"] == "2-3")[0])
+    r = ev.evaluate([road])
+    assert r["iso_school"] == pytest.approx(1.0)
+    pairs = {"homes": {1: 100.0}, "targets": {"school": [0], "clinic": [0]}}
+    G2 = G.copy()
+    G2.remove_edge(2, 3)
+    assert evaluate(G, G2, pairs)["iso_school"] == pytest.approx(1.0)

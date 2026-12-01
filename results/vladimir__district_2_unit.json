@@ -16,12 +16,13 @@
   "stats": {
     "n_nodes": 1560,
     "n_edges": 1852,
+    "oneway_share": 0.0405,
     "length_km": 113.208,
     "area_km2": 7.0686,
     "road_density_km_km2": 16.016,
     "node_density_km2": 220.69,
     "mean_degree": 2.3744,
-    "dead_end_share": 0.1847,
+    "dead_end_share": 0.1857,
     "meshedness": 0.0941,
     "cyclomatic": 293,
     "graph_bridges": 627,
@@ -29,7 +30,7 @@
     "graph_bridges_km": 37.124,
     "osm_bridges": 0,
     "closable_edges": 469,
-    "buffer_nodes": 1060,
+    "buffer_nodes": 1047,
     "population": 53684,
     "home_nodes": 442,
     "poi_school": 14,
@@ -57,7 +58,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -79,306 +89,306 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.37536403323475565,
-      "pc_peak": 0.44,
+      "pc_half": 0.3268247767857143,
+      "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.7167791025641026
+      "R": 0.647661282051282
     },
     {
       "scenario": "random",
-      "pc_half": 0.4775762518349372,
+      "pc_half": 0.4103505280881678,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.804668717948718
+      "R": 0.7501519230769231
     },
     {
       "scenario": "repair",
-      "pc_half": NaN,
+      "pc_half": 0.47078441210904837,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8380917948717949
+      "R": 0.801496282051282
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.17314917127071822,
-      "pc_peak": 0.18,
+      "pc_half": 0.15321033210332105,
+      "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.5631153846153847
+      "R": 0.4820384615384616
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8564558974358975
+      "R": 0.8432960256410257
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.943698717948718,
-      "dL": 0.12033975833438822,
-      "dT": 0.2663905700495807,
-      "iso_any": 0.019169976750993935
+      "S": 0.9232371794871795,
+      "dL": 0.13219034189240594,
+      "dT": 0.29036779294834963,
+      "iso_any": 0.03399419363163822
     },
     "random": {
-      "S": 0.9592628205128204,
-      "dL": 0.12685227895370269,
-      "dT": 0.23407449096260705,
-      "iso_any": 0.015985048520310782
+      "S": 0.9510897435897436,
+      "dL": 0.13756627053493242,
+      "dT": 0.2554903375093001,
+      "iso_any": 0.02242388776789618
     },
     "repair": {
-      "S": 0.9646089743589744,
-      "dL": 0.08204708547220813,
-      "dT": 0.13270866215506857,
-      "iso_any": 0.021195835365933235
+      "S": 0.956923076923077,
+      "dL": 0.08639216179671895,
+      "dT": 0.14140930078767608,
+      "iso_any": 0.02413436402603183
     },
     "targeted": {
-      "S": 0.985897435897436,
-      "dL": 0.4737026045755248,
-      "dT": 0.5296027275440784,
+      "S": 0.9852564102564103,
+      "dL": 0.2168632945678588,
+      "dT": 0.2896806867744073,
       "iso_any": 0.017639933642421227
     },
     "weather": {
-      "S": 0.9587371794871795,
-      "dL": 0.05600776879866835,
-      "dT": 0.07448729426441736,
-      "iso_any": 0.03732616371712602
+      "S": 0.9539423076923077,
+      "dL": 0.057260772771568186,
+      "dT": 0.07701197515227932,
+      "iso_any": 0.04226991171920671
     }
   },
   "iso_max_step": {
-    "accidents": 0.055490646897262574,
-    "random": 0.043240791988687355,
-    "repair": 0.041946770097051916,
-    "targeted": 0.2695073368229915,
-    "weather": 0.027267886592671375
+    "accidents": 0.06794365697205801,
+    "random": 0.04900151024103483,
+    "repair": 0.042101944682760906,
+    "targeted": 0.26908770592379877,
+    "weather": 0.030850081800724682
   },
   "criticality": {
     "n_exact": 469,
-    "last_mile_edges": 1114,
+    "last_mile_edges": 1105,
     "max_single_cut_people": 98.31602177343783,
     "max_single_cut_share": 0.0018313739789030017,
     "max_single_cut_share_incl_last_mile": 0.01447433892402722,
-    "edges_cutting_anyone": 5,
+    "edges_cutting_anyone": 8,
     "top": [
       {
         "rank": 1,
-        "edge": 832,
+        "edge": 824,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 396.97501580544497,
-        "extra_min": 0.7369855900626808
+        "person_hours": 401.6100176867012,
+        "extra_min": 0.7430378292134576
       },
       {
         "rank": 2,
-        "edge": 833,
+        "edge": 823,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 396.97501580544497,
-        "extra_min": 0.7369855900626808
+        "person_hours": 401.6100176867012,
+        "extra_min": 0.7430378292134576
       },
       {
         "rank": 3,
-        "edge": 422,
+        "edge": 374,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 335.4821951743752,
-        "extra_min": 0.6259776498217122
+        "person_hours": 354.91998403836993,
+        "extra_min": 0.6622467024445784
       },
       {
         "rank": 4,
-        "edge": 375,
+        "edge": 418,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 334.8905159150739,
-        "extra_min": 0.6270386920797235
+        "person_hours": 354.40659225363265,
+        "extra_min": 0.6590133004992744
       },
       {
         "rank": 5,
-        "edge": 2180,
+        "edge": 2171,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 304.3728823345958,
-        "extra_min": 0.6479572874473021
+        "person_hours": 298.3759450743322,
+        "extra_min": 0.6351908439640734
       },
       {
         "rank": 6,
-        "edge": 276,
+        "edge": 275,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
       },
       {
         "rank": 7,
-        "edge": 2227,
+        "edge": 2218,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
       },
       {
         "rank": 8,
-        "edge": 274,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
-      },
-      {
-        "rank": 9,
-        "edge": 2225,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
-      },
-      {
-        "rank": 10,
         "edge": 273,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
+      },
+      {
+        "rank": 9,
+        "edge": 272,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
+      },
+      {
+        "rank": 10,
+        "edge": 2220,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
       },
       {
         "rank": 11,
-        "edge": 2229,
+        "edge": 2216,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
       },
       {
         "rank": 12,
-        "edge": 2181,
+        "edge": 2172,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.8160071886011,
-        "extra_min": 0.6656475844086864
+        "person_hours": 295.81906992833734,
+        "extra_min": 0.6524214906758562
       },
       {
         "rank": 13,
-        "edge": 745,
-        "name": "улица Безыменского — улица",
-        "highway": "residential",
+        "edge": 255,
+        "name": "улица Комиссарова",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 252.83899397828714,
-        "extra_min": 0.8849892439426333
+        "person_hours": 294.5161632379639,
+        "extra_min": 0.6960155396367523
       },
       {
         "rank": 14,
-        "edge": 360,
+        "edge": 738,
         "name": "улица Безыменского — улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 247.05450110969443,
-        "extra_min": 0.946298962273305
+        "person_hours": 262.6913157698436,
+        "extra_min": 0.9194744262960239
       },
       {
         "rank": 15,
-        "edge": 2064,
-        "name": "улица 40 лет Октября",
+        "edge": 359,
+        "name": "улица Безыменского — улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 188.1487655065819,
-        "extra_min": 0.378401715532004
+        "person_hours": 256.90682290125096,
+        "extra_min": 0.9840365539603837
       },
       {
         "rank": 16,
-        "edge": 2223,
+        "edge": 2055,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 179.4522167463724,
-        "extra_min": 0.38202276989170664
+        "person_hours": 184.2497869522664,
+        "extra_min": 0.3705601537242341
       },
       {
         "rank": 17,
-        "edge": 2066,
+        "edge": 2214,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 178.51982826898944,
-        "extra_min": 0.3833687066938974
+        "person_hours": 175.55323819205688,
+        "extra_min": 0.37372251808053425
       },
       {
         "rank": 18,
-        "edge": 265,
-        "name": "улица Соколова-Соколёнка",
+        "edge": 2057,
+        "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 128.8762996462498,
-        "extra_min": 0.6435292499844999
+        "person_hours": 174.62084971467397,
+        "extra_min": 0.3749957075694364
       },
       {
         "rank": 19,
-        "edge": 268,
-        "name": "улица Соколова-Соколёнка",
-        "highway": "residential",
+        "edge": 262,
+        "name": "улица Комиссарова",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 127.52623490666475,
-        "extra_min": 0.6415993778163602
+        "person_hours": 157.65554116448814,
+        "extra_min": 0.5145955666626901
       },
       {
         "rank": 20,
-        "edge": 369,
-        "name": "улица Соколова-Соколёнка",
-        "highway": "residential",
+        "edge": 257,
+        "name": "улица Комиссарова",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 127.09694360559871,
-        "extra_min": 0.5754195476488227
+        "cut_people": 22.28449946350472,
+        "person_hours": 134.6277454243472,
+        "extra_min": 0.7425883494300616
       }
     ],
     "top_osm_bridge_share": 0.0,
@@ -386,29 +396,29 @@
   },
   "flows_vs_connectivity": {
     "top_n": 20,
-    "overlap": 6,
-    "jaccard": 0.17647058823529413
+    "overlap": 7,
+    "jaccard": 0.21212121212121213
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.3858515631151324,
-      "overloaded_share": 0.0018639633747547415
+      "d_vehicle_hours_rel": 0.4900825978259971,
+      "overloaded_share": 0.005915215248110417
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.5853720008474544,
-      "overloaded_share": 0.003302812295618051
+      "d_vehicle_hours_rel": 0.7052045143635512,
+      "overloaded_share": 0.011008872822872166
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.1663613978479372,
-      "overloaded_share": 0.0003924133420536298
+      "d_vehicle_hours_rel": 0.18531792330389157,
+      "overloaded_share": 0.0009201445941505093
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.06884402086629207,
-      "overloaded_share": 0.0
+      "d_vehicle_hours_rel": 0.0707282258334078,
+      "overloaded_share": 0.0001971738416036806
     }
   },
   "flows": {
-    "vehicle_hours": 249.84360774640083,
+    "vehicle_hours": 254.68632679679715,
     "overloaded_share": 0.0,
     "overloaded_km_share": 0.0,
     "lost_trips": 0.0,

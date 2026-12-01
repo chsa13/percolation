@@ -14,22 +14,23 @@
   "radius_m": 1500.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 4779,
-    "n_edges": 5798,
-    "length_km": 204.796,
+    "n_nodes": 4755,
+    "n_edges": 5772,
+    "oneway_share": 0.3514,
+    "length_km": 203.99,
     "area_km2": 7.0686,
-    "road_density_km_km2": 28.973,
-    "node_density_km2": 676.09,
-    "mean_degree": 2.4264,
-    "dead_end_share": 0.1369,
-    "meshedness": 0.1068,
-    "cyclomatic": 1020,
-    "graph_bridges": 1850,
-    "graph_bridges_share": 0.3191,
-    "graph_bridges_km": 57.959,
+    "road_density_km_km2": 28.859,
+    "node_density_km2": 672.69,
+    "mean_degree": 2.4278,
+    "dead_end_share": 0.1391,
+    "meshedness": 0.1071,
+    "cyclomatic": 1018,
+    "graph_bridges": 1830,
+    "graph_bridges_share": 0.317,
+    "graph_bridges_km": 57.427,
     "osm_bridges": 21,
-    "closable_edges": 2261,
-    "buffer_nodes": 6426,
+    "closable_edges": 2255,
+    "buffer_nodes": 6180,
     "population": 119609,
     "home_nodes": 1284,
     "poi_school": 85,
@@ -66,7 +67,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 128542,
     "n_edges_raw": 294809,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 36472,
+      "shop": 36067,
+      "office": 4671,
+      "clinic": 1811,
+      "kindergarten": 1469,
+      "school": 918,
+      "university": 393
+    }
   },
   "settings": {
     "repeats": 30,
@@ -88,310 +98,310 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.41087296949865604,
-      "pc_peak": 0.46,
+      "pc_half": 0.1640201077199282,
+      "pc_peak": 0.22,
       "pc_peak_reliable": true,
-      "R": 0.7836753853665342
+      "R": 0.3591161584297231
     },
     {
       "scenario": "random",
-      "pc_half": 0.4058559477657621,
-      "pc_peak": 0.48,
+      "pc_half": 0.16946206209530135,
+      "pc_peak": 0.22,
       "pc_peak_reliable": true,
-      "R": 0.7688791239450373
+      "R": 0.35360588853838065
     },
     {
       "scenario": "repair",
-      "pc_half": 0.4634564459930314,
-      "pc_peak": 0.46,
+      "pc_half": 0.2473076923076923,
+      "pc_peak": 0.32,
       "pc_peak_reliable": true,
-      "R": 0.8295957313245449
+      "R": 0.49717420259376094
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.47708994708994706,
-      "pc_peak": 0.38,
+      "pc_half": 0.32424299065420564,
+      "pc_peak": 0.46,
       "pc_peak_reliable": true,
-      "R": 0.8256748273697426
+      "R": 0.6250178759200842
     },
     {
       "scenario": "weather",
-      "pc_half": NaN,
-      "pc_peak": 0.5,
-      "pc_peak_reliable": false,
-      "R": 0.8085690172281509
+      "pc_half": 0.4605265225933202,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.7446129688047668
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9787124224035711,
-      "dL": 0.13981357242791434,
-      "dT": 0.15192959690049387,
-      "iso_any": 0.019425311275192703
+      "S": 0.7771048019628461,
+      "dL": 0.23550505343651568,
+      "dT": 0.2599730925720109,
+      "iso_any": 0.24690810413663583
     },
     "random": {
-      "S": 0.9772546557857292,
-      "dL": 0.1748795432050963,
-      "dT": 0.18627758855218357,
-      "iso_any": 0.023842358404963893
+      "S": 0.7465194532071504,
+      "dL": 0.24808445086061684,
+      "dT": 0.27080333036200344,
+      "iso_any": 0.2754198762898483
     },
     "repair": {
-      "S": 0.9695333751830927,
-      "dL": 0.09416094259267975,
-      "dT": 0.09800486765534559,
-      "iso_any": 0.03485856382114993
+      "S": 0.8571819137749738,
+      "dL": 0.11594808760732918,
+      "dT": 0.12185015262330869,
+      "iso_any": 0.15263371585699675
     },
     "targeted": {
-      "S": 0.9686126804770873,
-      "dL": 0.06527986260986363,
-      "dT": 0.06777415592099989,
-      "iso_any": 0.027008565147831922
+      "S": 0.935856992639327,
+      "dL": 0.11637276612000602,
+      "dT": 0.11977134413708934,
+      "iso_any": 0.09983335053965291
     },
     "weather": {
-      "S": 0.9283462370091372,
-      "dL": 0.03492458643514588,
-      "dT": 0.03699765082928832,
-      "iso_any": 0.07226638353373849
+      "S": 0.9018576936558009,
+      "dL": 0.03126190992914184,
+      "dT": 0.03262450208138786,
+      "iso_any": 0.10291128884535262
     }
   },
   "iso_max_step": {
-    "accidents": 0.07709041736572969,
-    "random": 0.07295423076884178,
-    "repair": 0.0909700600658408,
-    "targeted": 0.11669288257382096,
-    "weather": 0.021308816259338587
+    "accidents": 0.11908982736193824,
+    "random": 0.11439444474585958,
+    "repair": 0.08726993264208271,
+    "targeted": 0.13062065730329053,
+    "weather": 0.03418746268471723
   },
   "criticality": {
-    "n_exact": 2261,
-    "last_mile_edges": 4357,
-    "max_single_cut_people": 61.183022437283086,
-    "max_single_cut_share": 0.0005115246739223354,
-    "max_single_cut_share_incl_last_mile": 0.0027631361104150614,
-    "edges_cutting_anyone": 3,
+    "n_exact": 2255,
+    "last_mile_edges": 4161,
+    "max_single_cut_people": 2127.1719866386293,
+    "max_single_cut_share": 0.017784360979509167,
+    "max_single_cut_share_incl_last_mile": 0.017784360979509167,
+    "edges_cutting_anyone": 752,
     "top": [
       {
         "rank": 1,
-        "edge": 2601,
-        "name": "улица Черняховского",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 61.183022437283086,
-        "person_hours": 0.02705536550653185,
-        "extra_min": 0.026532228479819387
-      },
-      {
-        "rank": 2,
-        "edge": 4827,
-        "name": "улица Черняховского",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 61.183022437283086,
-        "person_hours": 0.02705536550653185,
-        "extra_min": 0.026532228479819387
-      },
-      {
-        "rank": 3,
-        "edge": 2600,
-        "name": "улица Черняховского",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 61.183022437283086,
-        "person_hours": 0.02705536550653185,
-        "extra_min": 0.026532228479819387
-      },
-      {
-        "rank": 4,
-        "edge": 7094,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 55.73844810932524,
-        "extra_min": 0.2644142971919146
-      },
-      {
-        "rank": 5,
-        "edge": 7101,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 54.850943974760185,
-        "extra_min": 0.2683801147550604
-      },
-      {
-        "rank": 6,
-        "edge": 7100,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 54.848851102579054,
-        "extra_min": 0.26836987454339883
-      },
-      {
-        "rank": 7,
-        "edge": 7098,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 54.831601850507006,
-        "extra_min": 0.26828547569964023
-      },
-      {
-        "rank": 8,
-        "edge": 4040,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 54.771107829511806,
-        "extra_min": 0.26823498109904376
-      },
-      {
-        "rank": 9,
-        "edge": 7105,
-        "name": "Кузнечный переулок",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 45.829307772386436,
-        "extra_min": 0.28011940851238276
-      },
-      {
-        "rank": 10,
-        "edge": 3334,
-        "name": "Кузнечный переулок",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 39.801327441485704,
-        "extra_min": 0.20933235888484872
-      },
-      {
-        "rank": 11,
-        "edge": 3332,
-        "name": "Кузнечный переулок",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 38.48924701328525,
-        "extra_min": 0.2632257104940376
-      },
-      {
-        "rank": 12,
-        "edge": 7107,
-        "name": "Кузнечный переулок",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 37.34587667787999,
-        "extra_min": 0.20137912502383085
-      },
-      {
-        "rank": 13,
-        "edge": 3324,
+        "edge": 8124,
         "name": "Лиговский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 32.795323919351034,
-        "extra_min": 0.2612405832807289
+        "cut_people": 2127.1719866386293,
+        "person_hours": 4.683944997415087,
+        "extra_min": 0.18777628389378678
       },
       {
-        "rank": 14,
-        "edge": 7089,
-        "name": "Коломенская улица",
+        "rank": 2,
+        "edge": 8122,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 4.683944997415087,
+        "extra_min": 0.18777628389378678
+      },
+      {
+        "rank": 3,
+        "edge": 9517,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 3.9737599712173606,
+        "extra_min": 0.21069853352128043
+      },
+      {
+        "rank": 4,
+        "edge": 4575,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 3.9737599712173606,
+        "extra_min": 0.21069853352128043
+      },
+      {
+        "rank": 5,
+        "edge": 3257,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 3.9737599712173606,
+        "extra_min": 0.21069853352128043
+      },
+      {
+        "rank": 6,
+        "edge": 714,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 3.8430205260243806,
+        "extra_min": 0.214817793275356
+      },
+      {
+        "rank": 7,
+        "edge": 715,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 8,
+        "edge": 3956,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 9,
+        "edge": 3955,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 10,
+        "edge": 3272,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2127.1719866386293,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 11,
+        "edge": 19,
+        "name": "Лиговский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1854.901490333154,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 12,
+        "edge": 1304,
+        "name": "Днепропетровская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 28.49913406737528,
-        "extra_min": 0.2312427982313395
+        "cut_people": 1802.9419914050861,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 13,
+        "edge": 478,
+        "name": "Днепропетровская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1802.9419914050861,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 14,
+        "edge": 1302,
+        "name": "Днепропетровская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1802.9419914050861,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 15,
-        "edge": 2525,
-        "name": "улица Черняховского",
-        "highway": "secondary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.05882990350415,
-        "extra_min": 0.20044138583788723
-      },
-      {
-        "rank": 16,
-        "edge": 2479,
+        "edge": 256,
         "name": "набережная реки Фонтанки",
         "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 25.99596274452555,
-        "extra_min": 0.2732993663153476
+        "cut_people": 1758.3300060079932,
+        "person_hours": 3.293063748234445,
+        "extra_min": 0.1315279404451884
+      },
+      {
+        "rank": 16,
+        "edge": 7654,
+        "name": "набережная реки Фонтанки",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1758.3300060079932,
+        "person_hours": 3.293063748234445,
+        "extra_min": 0.1315279404451884
       },
       {
         "rank": 17,
-        "edge": 22,
-        "name": "Тамбовская улица; улица Черняховского; Предтеченский мост",
+        "edge": 1955,
+        "name": "набережная реки Фонтанки",
         "highway": "secondary",
-        "osm_bridge": true,
+        "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 25.657734190440003,
-        "extra_min": 0.19735620584792143
+        "cut_people": 1758.3300060079932,
+        "person_hours": 0.8234974920901603,
+        "extra_min": 0.08778848874885534
       },
       {
         "rank": 18,
-        "edge": 7090,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 25.03042659388469,
-        "extra_min": 0.1798502902821117
-      },
-      {
-        "rank": 19,
-        "edge": 7083,
-        "name": "Коломенская улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 24.736026340383514,
-        "extra_min": 0.18712696391385636
-      },
-      {
-        "rank": 20,
-        "edge": 704,
-        "name": "улица Черняховского",
+        "edge": 3953,
+        "name": "Кузнечный переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 24.01644288352644,
-        "extra_min": 0.17253559203050678
+        "cut_people": 1494.201411539835,
+        "person_hours": 5.440062654634255,
+        "extra_min": 0.06911864997473445
+      },
+      {
+        "rank": 19,
+        "edge": 6965,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1494.201411539835,
+        "person_hours": 5.440062654634255,
+        "extra_min": 0.06911864997473445
+      },
+      {
+        "rank": 20,
+        "edge": 6947,
+        "name": "Коломенская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1407.5389588360777,
+        "person_hours": 26.64104097553255,
+        "extra_min": 0.24927670774034016
       }
     ],
-    "top_osm_bridge_share": 0.05,
-    "top_trunk_primary_share": 0.05
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.55
   },
   "flows_vs_connectivity": {
     "top_n": 20,
@@ -400,29 +410,29 @@
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.1559929419822249,
-      "overloaded_share": 0.003399879915941159
+      "d_vehicle_hours_rel": 1.2495565692280708,
+      "overloaded_share": 0.012385849129000075
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.1976808374982793,
-      "overloaded_share": 0.0049459621735214645
+      "d_vehicle_hours_rel": 1.791323008479663,
+      "overloaded_share": 0.015409408333972835
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.09076974591659148,
-      "overloaded_share": 0.003249774842389673
+      "d_vehicle_hours_rel": 0.35291072042636934,
+      "overloaded_share": 0.006231294605172281
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.0633458116109343,
-      "overloaded_share": 0.0014785349744821374
+      "d_vehicle_hours_rel": 0.07816879882636005,
+      "overloaded_share": 0.002847057017880439
     }
   },
   "flows": {
-    "vehicle_hours": 444.05511171886496,
-    "overloaded_share": 0.0012546125461254613,
-    "overloaded_km_share": 0.000976597727316449,
+    "vehicle_hours": 505.4737376653586,
+    "overloaded_share": 0.003922456060948933,
+    "overloaded_km_share": 0.003218139263163301,
     "lost_trips": 0.0,
     "iterations": 5,
-    "total_trips": 11960.91323770092,
+    "total_trips": 11960.913237700921,
     "zones": [
       150,
       150

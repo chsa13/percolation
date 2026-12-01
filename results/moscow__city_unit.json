@@ -1,0 +1,406 @@
+{
+  "id": "moscow__city",
+  "city": "moscow",
+  "scale": "city",
+  "scale_kind": "city",
+  "title": "Москва, город",
+  "city_title": "Москва",
+  "city_type": "радиально-кольцевой",
+  "color": "#257de0",
+  "center": [
+    55.7539,
+    37.6208
+  ],
+  "radius_m": 17000.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 153658,
+    "n_edges": 191168,
+    "oneway_share": 0.1841,
+    "length_km": 13078.044,
+    "area_km2": 907.9203,
+    "road_density_km_km2": 14.404,
+    "node_density_km2": 169.24,
+    "mean_degree": 2.4882,
+    "dead_end_share": 0.2218,
+    "meshedness": 0.1221,
+    "cyclomatic": 37511,
+    "graph_bridges": 49691,
+    "graph_bridges_share": 0.2599,
+    "graph_bridges_km": 2822.884,
+    "osm_bridges": 992,
+    "closable_edges": 64387,
+    "buffer_nodes": 29455,
+    "population": 10499878,
+    "home_nodes": 36860,
+    "poi_school": 1988,
+    "poi_kindergarten": 2792,
+    "poi_university": 678,
+    "poi_clinic": 3269,
+    "poi_shop": 55682,
+    "poi_office": 7081
+  },
+  "osm": {
+    "name": "moscow",
+    "query": {
+      "point": [
+        55.7539,
+        37.6208
+      ],
+      "radius_m": 17000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "moscow-latest.osm.pbf",
+      "moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+    "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+    "area_km2": 907.92,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 185106,
+    "n_edges_raw": 428651,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 79302,
+      "shop": 55748,
+      "office": 7086,
+      "clinic": 3274,
+      "kindergarten": 2807,
+      "school": 1995,
+      "university": 680
+    }
+  },
+  "settings": {
+    "repeats": 10,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.100807232501466,
+      "pc_peak": 0.12,
+      "pc_peak_reliable": true,
+      "R": 0.23015257259628524
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.15554756625488333,
+      "pc_peak": 0.16,
+      "pc_peak_reliable": true,
+      "R": 0.3139079123768369
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.22026206501062134,
+      "pc_peak": 0.24,
+      "pc_peak_reliable": true,
+      "R": 0.42627733017480385
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.1482792593850858,
+      "pc_peak": 0.16,
+      "pc_peak_reliable": true,
+      "R": 0.30762680758567723
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.32046952716881727,
+      "pc_peak": 0.34,
+      "pc_peak_reliable": true,
+      "R": 0.6247718569810878
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.5089139517630061,
+      "dL": 0.13482827430784675,
+      "dT": 0.18775848474783233,
+      "iso_any": 0.4350240641623303
+    },
+    "random": {
+      "S": 0.8480684376993063,
+      "dL": 0.18547808821583237,
+      "dT": 0.24633985816461773,
+      "iso_any": 0.09330349244932187
+    },
+    "repair": {
+      "S": 0.9062190058441473,
+      "dL": 0.12397823305901971,
+      "dT": 0.13900882142308427,
+      "iso_any": 0.058632024435105845
+    },
+    "targeted": {
+      "S": 0.8484556612737377,
+      "dL": 0.04873205619829246,
+      "dT": 0.06189306783814463,
+      "iso_any": 0.09176208135027472
+    },
+    "weather": {
+      "S": 0.9191958765570293,
+      "dL": 0.04526141123152259,
+      "dT": 0.04920019644262641,
+      "iso_any": 0.048619143940249625
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.2771240044921241,
+    "random": 0.2700925815847095,
+    "repair": 0.2223735378733641,
+    "targeted": 0.42839424696053174,
+    "weather": 0.12009374370247744
+  },
+  "criticality": {
+    "n_exact": 1861,
+    "last_mile_edges": 56901,
+    "max_single_cut_people": 9369.57801816261,
+    "max_single_cut_share": 0.0008923510989259295,
+    "max_single_cut_share_incl_last_mile": 0.0008923510989259295,
+    "edges_cutting_anyone": 200,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 210860,
+        "name": "2-я улица Машиностроения — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 9369.57801816261,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 17311,
+        "name": "Таманская улица; проспект Маршала Жукова",
+        "highway": "tertiary",
+        "osm_bridge": true,
+        "graph_bridge": true,
+        "cut_people": 7526.446561752669,
+        "person_hours": 35.09199026321128,
+        "extra_min": 0.5565202159009479
+      },
+      {
+        "rank": 3,
+        "edge": 125386,
+        "name": "Советская улица",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 7203.790146921694,
+        "person_hours": 13.2123676608161,
+        "extra_min": 0.29486614191102517
+      },
+      {
+        "rank": 4,
+        "edge": 123755,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6597.783226382205,
+        "person_hours": 52.85243385784999,
+        "extra_min": 0.33441007663350447
+      },
+      {
+        "rank": 5,
+        "edge": 80822,
+        "name": "Таманская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6571.54140161983,
+        "person_hours": 17.530714877383183,
+        "extra_min": 0.3718782466803322
+      },
+      {
+        "rank": 6,
+        "edge": 446,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 22.55738152203984,
+        "extra_min": 0.2823977248827838
+      },
+      {
+        "rank": 7,
+        "edge": 447,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 22.55738152203984,
+        "extra_min": 0.2823977248827838
+      },
+      {
+        "rank": 8,
+        "edge": 124243,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 22.55738152203984,
+        "extra_min": 0.2823977248827838
+      },
+      {
+        "rank": 9,
+        "edge": 60111,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 5.21889265247447,
+        "extra_min": 0.5745944137975457
+      },
+      {
+        "rank": 10,
+        "edge": 68602,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 5.21889265247447,
+        "extra_min": 0.5745944137975457
+      },
+      {
+        "rank": 11,
+        "edge": 68603,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6467.463806002111,
+        "person_hours": 5.21889265247447,
+        "extra_min": 0.5745944137975457
+      },
+      {
+        "rank": 12,
+        "edge": 60112,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6289.557075900395,
+        "person_hours": 4.597510242097291,
+        "extra_min": 0.5061808851794597
+      },
+      {
+        "rank": 13,
+        "edge": 227431,
+        "name": "1-й Сетуньский проезд",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6097.544165994412,
+        "person_hours": 30.420783107055943,
+        "extra_min": 0.7062085742570348
+      },
+      {
+        "rank": 14,
+        "edge": 227430,
+        "name": "1-й Сетуньский проезд",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6097.544165994412,
+        "person_hours": 30.420783107055943,
+        "extra_min": 0.7062085742570348
+      },
+      {
+        "rank": 15,
+        "edge": 26700,
+        "name": "1-й Сетуньский проезд",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6097.544165994412,
+        "person_hours": 30.420783107055943,
+        "extra_min": 0.7062085742570348
+      },
+      {
+        "rank": 16,
+        "edge": 449,
+        "name": "Нарвская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6100.406033092143,
+        "person_hours": 7.440507355035068,
+        "extra_min": 0.48353362593291943
+      },
+      {
+        "rank": 17,
+        "edge": 450,
+        "name": "Нарвская улица — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6100.406033092143,
+        "person_hours": 4.346104034353021,
+        "extra_min": 0.7104228851874572
+      },
+      {
+        "rank": 18,
+        "edge": 56068,
+        "name": "Нарвская улица — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6100.406033092143,
+        "person_hours": 4.346104034353021,
+        "extra_min": 0.7104228851874572
+      },
+      {
+        "rank": 19,
+        "edge": 56070,
+        "name": "Нарвская улица — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6100.406033092143,
+        "person_hours": 4.346104034353021,
+        "extra_min": 0.7104228851874572
+      },
+      {
+        "rank": 20,
+        "edge": 216117,
+        "name": "проектируемый проезд № 2017 — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 6102.485518601236,
+        "person_hours": 0.6457754254432264,
+        "extra_min": 0.06828145548188888
+      }
+    ],
+    "top_osm_bridge_share": 0.05,
+    "top_trunk_primary_share": 0.0
+  }
+}

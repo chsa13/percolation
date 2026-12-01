@@ -68,6 +68,8 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
     # класс дороги: 0 — сеть (в рейтинге), 1 — тупиковая улица, 2 — двор/жилая зона, 3 — буфер за границей
     cls = np.zeros(m, dtype=int)
     e = {"u": net.edges[:, 0].tolist(), "v": net.edges[:, 1].tolist(), "names": names, "name": name_id,
+         # направления: 1 — только u→v, 2 — только v→u, 3 — в обе стороны
+         "dir": (net.fwd.astype(int) + 2 * net.bwd.astype(int)).tolist(),
          "hws": hws, "hw": hw_id, "bridge": np.flatnonzero(net.edge_attr["bridge"].to_numpy(bool)).tolist(),
          **_encode_paths(net.coords)}
     top = []
@@ -99,7 +101,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
             for t, df in points["targets"].items() if t in ("school", "clinic") and len(df)}
     ll = net.node_lonlat[inside]
     return {
-        "format": 2,
+        "format": 3,
         "id": unit.id, "title": unit.title, "city": unit.city,
         "city_title": unit.city_cfg.get("title", unit.city), "scale": unit.scale,
         "n": net.n, "m": m, "mc": net.n_closable, "p_max": p_max,

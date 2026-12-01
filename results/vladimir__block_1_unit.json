@@ -16,12 +16,13 @@
   "stats": {
     "n_nodes": 195,
     "n_edges": 233,
+    "oneway_share": 0.0558,
     "length_km": 13.021,
     "area_km2": 0.7854,
     "road_density_km_km2": 16.579,
     "node_density_km2": 248.28,
     "mean_degree": 2.3897,
-    "dead_end_share": 0.0573,
+    "dead_end_share": 0.0656,
     "meshedness": 0.1013,
     "cyclomatic": 39,
     "graph_bridges": 70,
@@ -29,15 +30,15 @@
     "graph_bridges_km": 3.064,
     "osm_bridges": 0,
     "closable_edges": 110,
-    "buffer_nodes": 767,
+    "buffer_nodes": 645,
     "population": 6398,
     "home_nodes": 103,
     "poi_school": 6,
     "poi_kindergarten": 10,
     "poi_university": 4,
     "poi_clinic": 14,
-    "poi_shop": 250,
-    "poi_office": 77
+    "poi_shop": 240,
+    "poi_office": 69
   },
   "osm": {
     "name": "vladimir",
@@ -57,7 +58,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -79,306 +89,306 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.4608376963350785,
-      "pc_peak": 0.46,
+      "pc_half": 0.3285486018641811,
+      "pc_peak": 0.36,
       "pc_peak_reliable": true,
-      "R": 0.8256553846153847
+      "R": 0.686097435897436
     },
     {
       "scenario": "random",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.896243076923077
+      "R": 0.8250482051282051
     },
     {
       "scenario": "repair",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8902523076923078
+      "R": 0.831851282051282
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.48904761904761906,
-      "pc_peak": 0.16,
+      "pc_half": 0.38616666666666666,
+      "pc_peak": 0.4,
       "pc_peak_reliable": true,
-      "R": 0.7551794871794871
+      "R": 0.6684102564102564
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8645394871794873
+      "R": 0.8497784615384616
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9929230769230769,
-      "dL": 0.13900038812969112,
-      "dT": 0.2644666881812402,
-      "iso_any": 0.005121480589421998
+      "S": 0.9807692307692308,
+      "dL": 0.2168249191748221,
+      "dT": 0.3555389804168157,
+      "iso_any": 0.015638125162194448
     },
     "random": {
-      "S": 0.9915384615384616,
-      "dL": 0.09137011866568473,
-      "dT": 0.16045424756526902,
-      "iso_any": 0.008707588523344188
+      "S": 0.9784102564102564,
+      "dL": 0.1238443833236464,
+      "dT": 0.19719848087486336,
+      "iso_any": 0.01562252093336963
     },
     "repair": {
-      "S": 0.9765128205128205,
-      "dL": 0.08288383593546939,
-      "dT": 0.12292525815396303,
-      "iso_any": 0.01798608185424644
+      "S": 0.9634871794871794,
+      "dL": 0.1180654329225957,
+      "dT": 0.1557650136628253,
+      "iso_any": 0.03133945578074699
     },
     "targeted": {
-      "S": 0.9897435897435898,
-      "dL": 0.10828286581982671,
-      "dT": 0.24748100736690626,
+      "S": 0.9794871794871794,
+      "dL": 0.19575487726979635,
+      "dT": 0.26962683439302815,
       "iso_any": 0.0005430362346873172
     },
     "weather": {
-      "S": 0.9656923076923077,
-      "dL": 0.07516983878042943,
-      "dT": 0.09982772860249156,
-      "iso_any": 0.02564332069082403
+      "S": 0.960974358974359,
+      "dL": 0.09072968974554417,
+      "dT": 0.11136817844271686,
+      "iso_any": 0.029240235826122438
     }
   },
   "iso_max_step": {
-    "accidents": 0.04181139994252939,
-    "random": 0.07619243505609036,
-    "repair": 0.029472451621737644,
-    "targeted": 0.15292981456259644,
-    "weather": 0.02365075644861723
+    "accidents": 0.08276526672596962,
+    "random": 0.058986300731302954,
+    "repair": 0.036870596074788486,
+    "targeted": 0.265774831059847,
+    "weather": 0.02868084236163424
   },
   "criticality": {
     "n_exact": 110,
-    "last_mile_edges": 437,
-    "max_single_cut_people": 0.0,
-    "max_single_cut_share": 0.0,
+    "last_mile_edges": 366,
+    "max_single_cut_people": 27.556424623841888,
+    "max_single_cut_share": 0.004307191691992779,
     "max_single_cut_share_incl_last_mile": 0.02012551707524768,
-    "edges_cutting_anyone": 0,
+    "edges_cutting_anyone": 2,
     "top": [
       {
         "rank": 1,
-        "edge": 574,
+        "edge": 21,
         "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 52.05787463619082,
-        "extra_min": 0.54528966386987
+        "person_hours": 62.07696484392892,
+        "extra_min": 0.5750372784347636
       },
       {
         "rank": 2,
-        "edge": 573,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 52.05787463619082,
-        "extra_min": 0.54528966386987
-      },
-      {
-        "rank": 3,
-        "edge": 29,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 43.55088421565251,
-        "extra_min": 0.2948361868493851
-      },
-      {
-        "rank": 4,
-        "edge": 934,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 43.463149946495655,
-        "extra_min": 0.2945886719376103
-      },
-      {
-        "rank": 5,
-        "edge": 766,
-        "name": "Помпецкий переулок",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 42.953837702997475,
-        "extra_min": 0.4654818982529644
-      },
-      {
-        "rank": 6,
-        "edge": 183,
+        "edge": 168,
         "name": "Перекопский городок",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 41.80509824282328,
-        "extra_min": 1.6650903524514826
+        "person_hours": 58.60512403675723,
+        "extra_min": 2.3342326830814013
+      },
+      {
+        "rank": 3,
+        "edge": 509,
+        "name": "Красноармейская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 53.76067887497853,
+        "extra_min": 0.5549719661973198
+      },
+      {
+        "rank": 4,
+        "edge": 508,
+        "name": "Красноармейская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 53.76067887497853,
+        "extra_min": 0.5549719661973198
+      },
+      {
+        "rank": 5,
+        "edge": 815,
+        "name": "Красноармейская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 48.48091226253108,
+        "extra_min": 0.3259594930697986
+      },
+      {
+        "rank": 6,
+        "edge": 26,
+        "name": "Красноармейская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 48.43425159412317,
+        "extra_min": 0.3290314842835769
       },
       {
         "rank": 7,
-        "edge": 31,
-        "name": "Красноармейская улица",
+        "edge": 655,
+        "name": "Помпецкий переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 39.51616330262633,
-        "extra_min": 0.37688502497289394
+        "person_hours": 44.45888045189443,
+        "extra_min": 0.4953964159023611
       },
       {
         "rank": 8,
-        "edge": 788,
+        "edge": 28,
         "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 35.26672625537804,
-        "extra_min": 0.36279160176526637
+        "person_hours": 41.635551009382695,
+        "extra_min": 0.3977610073878059
       },
       {
         "rank": 9,
-        "edge": 101,
-        "name": "Помпецкий переулок",
+        "edge": 95,
+        "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 34.01139426953207,
-        "extra_min": 0.35643295438639
+        "person_hours": 39.633247990794615,
+        "extra_min": 0.33610090970547774
       },
       {
         "rank": 10,
-        "edge": 771,
-        "name": "Помпецкий переулок",
+        "edge": 677,
+        "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 33.78890545226861,
-        "extra_min": 0.27866414657817457
+        "person_hours": 36.74339354779731,
+        "extra_min": 0.37866229150326447
       },
       {
         "rank": 11,
-        "edge": 99,
+        "edge": 98,
         "name": "Помпецкий переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 32.33138472728406,
-        "extra_min": 0.3569979759364555
+        "person_hours": 35.74909538296742,
+        "extra_min": 0.384864798871218
       },
       {
         "rank": 12,
-        "edge": 27,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
+        "edge": 678,
+        "name": "Стрелецкий городок",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 29.891443441541742,
-        "extra_min": 0.19466056603607262
+        "person_hours": 35.499190203482186,
+        "extra_min": 1.903559434926994
       },
       {
         "rank": 13,
-        "edge": 118,
+        "edge": 660,
         "name": "Помпецкий переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 27.316119769837517,
-        "extra_min": 0.34063107302947476
+        "person_hours": 35.426044501958465,
+        "extra_min": 0.29840251879712965
       },
       {
         "rank": 14,
-        "edge": 768,
-        "name": "Помпецкий переулок",
+        "edge": 817,
+        "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 22.26447899864562,
-        "extra_min": 0.2562155641193594
+        "person_hours": 35.04174619854244,
+        "extra_min": 0.30682062523282716
       },
       {
         "rank": 15,
-        "edge": 793,
+        "edge": 96,
         "name": "Помпецкий переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 22.26447899864562,
-        "extra_min": 0.2562155641193594
+        "person_hours": 33.96245510866863,
+        "extra_min": 0.385803480299429
       },
       {
         "rank": 16,
-        "edge": 558,
+        "edge": 24,
         "name": "Красноармейская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 19.889965099696752,
-        "extra_min": 0.19344496287480606
+        "person_hours": 30.88904554029963,
+        "extra_min": 0.20294720517011894
       },
       {
         "rank": 17,
-        "edge": 140,
-        "name": "Садовая улица",
-        "highway": "tertiary",
+        "edge": 100,
+        "name": "Красноармейская улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 19.384756918326122,
-        "extra_min": 0.23124247971755743
+        "cut_people": 27.556424623841888,
+        "person_hours": 0.5499731390905503,
+        "extra_min": 0.05268017501209214
       },
       {
         "rank": 18,
-        "edge": 28,
+        "edge": 103,
+        "name": "Красноармейская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 27.556424623841888,
+        "person_hours": 0.5499731390905503,
+        "extra_min": 0.05268017501209214
+      },
+      {
+        "rank": 19,
+        "edge": 115,
         "name": "Помпецкий переулок",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 19.35349100223434,
-        "extra_min": 0.16723541198447087
-      },
-      {
-        "rank": 19,
-        "edge": 559,
-        "name": "Красноармейская улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 19.196961541658364,
-        "extra_min": 0.18920994445828943
+        "person_hours": 27.881683693304552,
+        "extra_min": 0.35902929556656105
       },
       {
         "rank": 20,
-        "edge": 96,
+        "edge": 133,
         "name": "Садовая улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 19.18189134116077,
-        "extra_min": 0.23311458393818937
+        "person_hours": 25.740355005158097,
+        "extra_min": 0.29679244022801626
       }
     ],
     "top_osm_bridge_share": 0.0,

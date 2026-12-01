@@ -14,24 +14,25 @@
   "radius_m": 1500.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 3032,
-    "n_edges": 3550,
-    "length_km": 138.933,
+    "n_nodes": 3010,
+    "n_edges": 3528,
+    "oneway_share": 0.3637,
+    "length_km": 138.139,
     "area_km2": 7.0686,
-    "road_density_km_km2": 19.655,
-    "node_density_km2": 428.94,
-    "mean_degree": 2.3417,
-    "dead_end_share": 0.1137,
-    "meshedness": 0.0857,
+    "road_density_km_km2": 19.543,
+    "node_density_km2": 425.83,
+    "mean_degree": 2.3442,
+    "dead_end_share": 0.1149,
+    "meshedness": 0.0863,
     "cyclomatic": 519,
-    "graph_bridges": 1239,
-    "graph_bridges_share": 0.349,
-    "graph_bridges_km": 36.335,
-    "osm_bridges": 34,
-    "closable_edges": 1714,
-    "buffer_nodes": 6122,
+    "graph_bridges": 1217,
+    "graph_bridges_share": 0.345,
+    "graph_bridges_km": 35.541,
+    "osm_bridges": 33,
+    "closable_edges": 1702,
+    "buffer_nodes": 5938,
     "population": 76362,
-    "home_nodes": 781,
+    "home_nodes": 777,
     "poi_school": 77,
     "poi_kindergarten": 90,
     "poi_university": 93,
@@ -66,7 +67,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 128542,
     "n_edges_raw": 294809,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 36472,
+      "shop": 36067,
+      "office": 4671,
+      "clinic": 1811,
+      "kindergarten": 1469,
+      "school": 918,
+      "university": 393
+    }
   },
   "settings": {
     "repeats": 30,
@@ -88,310 +98,310 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.31697558268590453,
-      "pc_peak": 0.38,
+      "pc_half": 0.11332565749606108,
+      "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.6458845646437995
+      "R": 0.30239800664451827
     },
     {
       "scenario": "random",
-      "pc_half": 0.3549339040664736,
-      "pc_peak": 0.38,
+      "pc_half": 0.15337625754527162,
+      "pc_peak": 0.2,
       "pc_peak_reliable": true,
-      "R": 0.6929307387862798
+      "R": 0.3391339977851606
     },
     {
       "scenario": "repair",
-      "pc_half": 0.4267425764679616,
-      "pc_peak": 0.46,
+      "pc_half": 0.2185886232481451,
+      "pc_peak": 0.28,
       "pc_peak_reliable": true,
-      "R": 0.7740413368513632
+      "R": 0.47382170542635654
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.22978723404255316,
-      "pc_peak": 0.12,
+      "pc_half": 0.11636363636363638,
+      "pc_peak": 0.04,
       "pc_peak_reliable": true,
-      "R": 0.5418337730870711
+      "R": 0.37483720930232556
     },
     {
       "scenario": "weather",
-      "pc_half": NaN,
+      "pc_half": 0.4153543979504697,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7863707124010555
+      "R": 0.7051171650055371
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9511213720316624,
-      "dL": 0.16005500688593796,
-      "dT": 0.16382096088540826,
-      "iso_any": 0.049321414315091426
+      "S": 0.6217607973421927,
+      "dL": 0.2621145116349096,
+      "dT": 0.2777257443816435,
+      "iso_any": 0.3941926425037635
     },
     "random": {
-      "S": 0.9596745822339491,
-      "dL": 0.17869259202971519,
-      "dT": 0.18284745231358548,
-      "iso_any": 0.04358704277528867
+      "S": 0.7414507198228129,
+      "dL": 0.283743222975847,
+      "dT": 0.3003718621738976,
+      "iso_any": 0.2660935826807058
     },
     "repair": {
-      "S": 0.9556728232189974,
-      "dL": 0.10716606636535995,
-      "dT": 0.10725495818191949,
-      "iso_any": 0.044962595158871695
+      "S": 0.8427131782945736,
+      "dL": 0.1494349909055687,
+      "dT": 0.1526061986647334,
+      "iso_any": 0.15363678027362168
     },
     "targeted": {
-      "S": 0.9307387862796834,
-      "dL": 0.033657778552498074,
-      "dT": 0.03320205479307514,
-      "iso_any": 0.08241917799941613
+      "S": 0.5119601328903655,
+      "dL": 0.07996363000685047,
+      "dT": 0.1064703406707388,
+      "iso_any": 0.516434595455025
     },
     "weather": {
-      "S": 0.9193711521547934,
-      "dL": 0.02987220196960867,
-      "dT": 0.029993695498723074,
-      "iso_any": 0.08198934768004022
+      "S": 0.8890365448504983,
+      "dL": 0.024541394358904678,
+      "dT": 0.02549330484409978,
+      "iso_any": 0.1116774331735584
     }
   },
   "iso_max_step": {
-    "accidents": 0.08672918070306584,
-    "random": 0.09043170351743729,
-    "repair": 0.055911262008513596,
-    "targeted": 0.41286593627019746,
-    "weather": 0.0345278261169048
+    "accidents": 0.17368578148788372,
+    "random": 0.11483639565261228,
+    "repair": 0.08856845374096511,
+    "targeted": 0.4519763261865905,
+    "weather": 0.03669517819049639
   },
   "criticality": {
-    "n_exact": 1714,
-    "last_mile_edges": 3409,
-    "max_single_cut_people": 249.25752114551278,
-    "max_single_cut_share": 0.0032641776328756885,
-    "max_single_cut_share_incl_last_mile": 0.005750341388002921,
-    "edges_cutting_anyone": 3,
+    "n_exact": 1702,
+    "last_mile_edges": 3262,
+    "max_single_cut_people": 1059.7954242503638,
+    "max_single_cut_share": 0.013878660524921597,
+    "max_single_cut_share_incl_last_mile": 0.013878660524921597,
+    "edges_cutting_anyone": 540,
     "top": [
       {
         "rank": 1,
-        "edge": 3295,
-        "name": "Шведский переулок",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 249.25752114551278,
-        "person_hours": 0.0,
-        "extra_min": 0.0
-      },
-      {
-        "rank": 2,
-        "edge": 7819,
-        "name": "Шведский переулок",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 95.63135356169269,
-        "person_hours": 0.5898950091627537,
-        "extra_min": 0.2303884885395845
-      },
-      {
-        "rank": 3,
-        "edge": 250,
-        "name": "Шведский переулок",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 95.63135356169269,
-        "person_hours": 0.0,
-        "extra_min": 0.0
-      },
-      {
-        "rank": 4,
-        "edge": 2431,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 43.717414043469084,
-        "extra_min": 0.3562802059631246
-      },
-      {
-        "rank": 5,
-        "edge": 2429,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 43.717414043469084,
-        "extra_min": 0.3562802059631246
-      },
-      {
-        "rank": 6,
-        "edge": 2503,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 39.266632879957584,
-        "extra_min": 0.3200080415561458
-      },
-      {
-        "rank": 7,
-        "edge": 2501,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 38.50359183860258,
-        "extra_min": 0.31378954887261323
-      },
-      {
-        "rank": 8,
-        "edge": 2509,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 34.77070423369568,
-        "extra_min": 0.3225994533284608
-      },
-      {
-        "rank": 9,
-        "edge": 2512,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 32.8377586636019,
-        "extra_min": 0.32159794120813867
-      },
-      {
-        "rank": 10,
-        "edge": 2511,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 31.42635453172868,
-        "extra_min": 0.32648347123333726
-      },
-      {
-        "rank": 11,
-        "edge": 7674,
-        "name": "проспект Добролюбова",
+        "edge": 3136,
+        "name": "Невский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 30.4324480643601,
-        "extra_min": 0.27682739684314467
+        "cut_people": 1059.7954242503638,
+        "person_hours": 11.404591078806625,
+        "extra_min": 0.19224280964729829
       },
       {
-        "rank": 12,
-        "edge": 7355,
-        "name": "Галерная улица",
-        "highway": "residential",
+        "rank": 2,
+        "edge": 7510,
+        "name": "Невский проспект",
+        "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 27.837327587401322,
-        "extra_min": 0.3320309363849871
+        "cut_people": 1059.7954242503638,
+        "person_hours": 11.404591078806625,
+        "extra_min": 0.19224280964729829
       },
       {
-        "rank": 13,
-        "edge": 7353,
-        "name": "Галерная улица",
-        "highway": "residential",
+        "rank": 3,
+        "edge": 3470,
+        "name": "Невский проспект",
+        "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 27.837327587401322,
-        "extra_min": 0.3320309363849871
+        "cut_people": 1059.7954242503638,
+        "person_hours": 4.949197943457714,
+        "extra_min": 0.17326241266855466
       },
       {
-        "rank": 14,
-        "edge": 2517,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 27.171712680562756,
-        "extra_min": 0.3355382173517278
-      },
-      {
-        "rank": 15,
-        "edge": 7347,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.738387872129678,
-        "extra_min": 0.35897549051876054
-      },
-      {
-        "rank": 16,
-        "edge": 2516,
-        "name": "Галерная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.646395663218172,
-        "extra_min": 0.3429295359509244
-      },
-      {
-        "rank": 17,
-        "edge": 3273,
-        "name": "Казанская улица",
+        "rank": 4,
+        "edge": 3440,
+        "name": "Гороховая улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.545506488434405,
-        "extra_min": 0.21192350423901227
+        "cut_people": 958.9257082551228,
+        "person_hours": 34.17615017462362,
+        "extra_min": 0.3255489792805829
+      },
+      {
+        "rank": 5,
+        "edge": 5294,
+        "name": "Гороховая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 958.9257082551228,
+        "person_hours": 34.17615017462362,
+        "extra_min": 0.3255489792805829
+      },
+      {
+        "rank": 6,
+        "edge": 5299,
+        "name": "Гороховая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 958.9257082551228,
+        "person_hours": 0.8680572600547075,
+        "extra_min": 0.07542020253490635
+      },
+      {
+        "rank": 7,
+        "edge": 5310,
+        "name": "Гороховая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 958.9257082551228,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 8,
+        "edge": 3177,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 5.769311003318336,
+        "extra_min": 0.3377576365034646
+      },
+      {
+        "rank": 9,
+        "edge": 7659,
+        "name": "набережная реки Мойки",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 1.175931946587927,
+        "extra_min": 0.12381701048122569
+      },
+      {
+        "rank": 10,
+        "edge": 10495,
+        "name": "Невский проспект",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 1.175931946587927,
+        "extra_min": 0.12381701048122569
+      },
+      {
+        "rank": 11,
+        "edge": 7658,
+        "name": "набережная реки Мойки",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 1.175931946587927,
+        "extra_min": 0.12381701048122569
+      },
+      {
+        "rank": 12,
+        "edge": 7814,
+        "name": "набережная реки Мойки",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 1.175931946587927,
+        "extra_min": 0.12381701048122569
+      },
+      {
+        "rank": 13,
+        "edge": 726,
+        "name": "набережная реки Мойки",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 843.1512335028552,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 14,
+        "edge": 3318,
+        "name": "Сенатская площадь; Исаакиевская площадь",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 15,
+        "edge": 5401,
+        "name": "Адмиралтейская набережная",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 16,
+        "edge": 5399,
+        "name": "Адмиралтейская набережная",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 17,
+        "edge": 5403,
+        "name": "Адмиралтейская набережная",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 18,
-        "edge": 7350,
-        "name": "Галерная улица",
-        "highway": "residential",
+        "edge": 5396,
+        "name": "Адмиралтейская набережная",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.459448032848535,
-        "extra_min": 0.34809880214014227
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 19,
-        "edge": 2520,
-        "name": "Галерная улица",
-        "highway": "residential",
+        "edge": 5345,
+        "name": "Сенатская площадь",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.365064503661092,
-        "extra_min": 0.35314765938585796
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 20,
-        "edge": 2521,
-        "name": "Галерная улица",
-        "highway": "residential",
+        "edge": 5404,
+        "name": "Адмиралтейская набережная",
+        "highway": "secondary",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 26.329694414434254,
-        "extra_min": 0.3526738936485888
+        "cut_people": 835.4380808136793,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       }
     ],
     "top_osm_bridge_share": 0.0,
-    "top_trunk_primary_share": 0.05
+    "top_trunk_primary_share": 0.2
   },
   "flows_vs_connectivity": {
     "top_n": 20,
@@ -400,26 +410,26 @@
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.13376678043058138,
-      "overloaded_share": 0.000806821307417255
+      "d_vehicle_hours_rel": 0.4322063661669935,
+      "overloaded_share": 0.003959561920808761
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.30251406552713006,
-      "overloaded_share": 0.0016961584303658201
+      "d_vehicle_hours_rel": 2.847699680337807,
+      "overloaded_share": 0.007862959842740803
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.07045869680294017,
-      "overloaded_share": 0.00044925277344824423
+      "d_vehicle_hours_rel": 0.54844315711505,
+      "overloaded_share": 0.004399513245343068
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.0819141985239479,
-      "overloaded_share": 0.0006051159805629412
+      "d_vehicle_hours_rel": 0.08614133711955216,
+      "overloaded_share": 0.002911167275109988
     }
   },
   "flows": {
-    "vehicle_hours": 312.1561813431564,
-    "overloaded_share": 0.0,
-    "overloaded_km_share": 0.0,
+    "vehicle_hours": 356.35398454478116,
+    "overloaded_share": 0.0019349488620657882,
+    "overloaded_km_share": 0.0020507606377010742,
     "lost_trips": 0.0,
     "iterations": 5,
     "total_trips": 7636.15063822127,

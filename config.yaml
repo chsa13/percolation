@@ -166,7 +166,7 @@ cities:
       city:     {flows: {enabled: true}}
 
   vladimir:
-    enabled: false
+    enabled: true
     title: Владимир
     type: малый / средний город
     color: "#f2a600"
@@ -175,11 +175,13 @@ cities:
     population_total: 340000  # ≈ Росстат 2024, уточнить
 
   moscow:
-    enabled: false
+    enabled: true
     title: Москва
     type: радиально-кольцевой
     color: "#257de0"
-    pbf: https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf
+    pbf:                      # город + область: за МКАД и в запасе 3 км уже Московская область
+      - https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf
+      - https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf
     point: [55.7539, 37.6208] # «внутри МКАД» ≈ круг 17 км от центра
     radius_m: 17000
     population_total: 10500000
@@ -190,7 +192,7 @@ cities:
       city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
 
   spb:
-    enabled: false
+    enabled: true
     title: Санкт-Петербург
     type: сетка, реки и мосты
     color: "#f47230"

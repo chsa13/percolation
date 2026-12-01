@@ -16,12 +16,13 @@
   "stats": {
     "n_nodes": 1214,
     "n_edges": 1561,
+    "oneway_share": 0.1858,
     "length_km": 104.236,
     "area_km2": 7.0686,
     "road_density_km_km2": 14.746,
     "node_density_km2": 171.75,
     "mean_degree": 2.5717,
-    "dead_end_share": 0.158,
+    "dead_end_share": 0.1581,
     "meshedness": 0.1436,
     "cyclomatic": 348,
     "graph_bridges": 323,
@@ -29,7 +30,7 @@
     "graph_bridges_km": 20.944,
     "osm_bridges": 0,
     "closable_edges": 467,
-    "buffer_nodes": 403,
+    "buffer_nodes": 402,
     "population": 45732,
     "home_nodes": 353,
     "poi_school": 10,
@@ -57,7 +58,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 3149,
     "n_edges_raw": 7684,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 1301,
+      "shop": 282,
+      "office": 36,
+      "kindergarten": 20,
+      "school": 10,
+      "clinic": 8,
+      "university": 2
+    }
   },
   "settings": {
     "repeats": 100,
@@ -79,306 +89,306 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": NaN,
-      "pc_peak": 0.48,
+      "pc_half": 0.29026838762548657,
+      "pc_peak": 0.32,
       "pc_peak_reliable": true,
-      "R": 0.8921993410214167
+      "R": 0.6126733113673806
     },
     {
       "scenario": "random",
-      "pc_half": NaN,
-      "pc_peak": 0.48,
+      "pc_half": 0.34018680677174545,
+      "pc_peak": 0.42,
       "pc_peak_reliable": true,
-      "R": 0.8995654036243821
+      "R": 0.6734907742998353
     },
     {
       "scenario": "repair",
-      "pc_half": NaN,
-      "pc_peak": 0.5,
-      "pc_peak_reliable": false,
-      "R": 0.8980439868204283
+      "pc_half": 0.3938534779158953,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.72080823723229
     },
     {
       "scenario": "targeted",
-      "pc_half": NaN,
-      "pc_peak": 0.28,
+      "pc_half": 0.29003003003003003,
+      "pc_peak": 0.3,
       "pc_peak_reliable": true,
-      "R": 0.8478418451400329
+      "R": 0.6153706754530478
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8799695222405274
+      "R": 0.8358780889621087
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9921169686985174,
-      "dL": 0.08515802537529547,
-      "dT": 0.13719106328572525,
-      "iso_any": 0.0015218002947956228
+      "S": 0.8864003294892916,
+      "dL": 0.19145567833299634,
+      "dT": 0.25649974771038636,
+      "iso_any": 0.021239852933234462
     },
     "random": {
-      "S": 0.9891186161449752,
-      "dL": 0.08128941488974223,
-      "dT": 0.12969483610833116,
-      "iso_any": 0.0015675442295135329
+      "S": 0.9189126853377264,
+      "dL": 0.1296613912891464,
+      "dT": 0.18907518176841023,
+      "iso_any": 0.01892822057631092
     },
     "repair": {
-      "S": 0.9826935749588138,
-      "dL": 0.06727140115318839,
-      "dT": 0.09182343582369677,
-      "iso_any": 0.008279218019448583
+      "S": 0.933171334431631,
+      "dL": 0.10334809479987282,
+      "dT": 0.13175599310863156,
+      "iso_any": 0.018956700166152713
     },
     "targeted": {
-      "S": 0.9876441515650741,
-      "dL": 0.07017089342899929,
-      "dT": 0.1256479507127244,
-      "iso_any": 0.006961193921209288
+      "S": 0.8443163097199341,
+      "dL": 0.30930812631762117,
+      "dT": 0.2931765577506509,
+      "iso_any": 0.01860811986862997
     },
     "weather": {
-      "S": 0.9594892915980231,
-      "dL": 0.056335982729176316,
-      "dT": 0.06902237224641518,
-      "iso_any": 0.0220517834441229
+      "S": 0.9422240527182866,
+      "dL": 0.06209293166685146,
+      "dT": 0.07587011117626938,
+      "iso_any": 0.02978557813218553
     }
   },
   "iso_max_step": {
-    "accidents": 0.03939198642498165,
-    "random": 0.03861561589229309,
-    "repair": 0.028989002471073916,
-    "targeted": 0.12283304043640289,
-    "weather": 0.02628146880019469
+    "accidents": 0.06035358617155384,
+    "random": 0.06764947234785856,
+    "repair": 0.0507522480551284,
+    "targeted": 0.3630288751929534,
+    "weather": 0.044452183376015975
   },
   "criticality": {
     "n_exact": 467,
     "last_mile_edges": 473,
-    "max_single_cut_people": 0.0,
-    "max_single_cut_share": 0.0,
-    "max_single_cut_share_incl_last_mile": 0.0,
-    "edges_cutting_anyone": 0,
+    "max_single_cut_people": 397.34041303224205,
+    "max_single_cut_share": 0.008688442323800734,
+    "max_single_cut_share_incl_last_mile": 0.008688442323800734,
+    "edges_cutting_anyone": 38,
     "top": [
       {
         "rank": 1,
-        "edge": 166,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 251,
+        "name": "Молодёжный бульвар — улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 78.86759634427209,
-        "extra_min": 0.2871338244721623
+        "cut_people": 397.34041303224205,
+        "person_hours": 2.0768598353441026,
+        "extra_min": 0.20085424864249252
       },
       {
         "rank": 2,
-        "edge": 163,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 1445,
+        "name": "Молодёжный бульвар — улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 74.04509301143004,
-        "extra_min": 0.3011640883294531
+        "cut_people": 397.34041303224205,
+        "person_hours": 2.0768598353441026,
+        "extra_min": 0.20085424864249252
       },
       {
         "rank": 3,
-        "edge": 831,
-        "name": "улица Строителей",
-        "highway": "tertiary",
+        "edge": 1243,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 72.72300722736935,
-        "extra_min": 0.20321327779590942
+        "cut_people": 288.38886956052,
+        "person_hours": 0.6110524574815432,
+        "extra_min": 0.03837777733775115
       },
       {
         "rank": 4,
-        "edge": 137,
-        "name": "улица Строителей",
-        "highway": "tertiary",
+        "edge": 1584,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 71.92778047922285,
-        "extra_min": 0.20521647788231143
+        "cut_people": 288.38886956052,
+        "person_hours": 0.6110524574815432,
+        "extra_min": 0.03837777733775115
       },
       {
         "rank": 5,
-        "edge": 171,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 1244,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 61.111142438757334,
-        "extra_min": 0.49170086918171435
+        "cut_people": 288.38886956052,
+        "person_hours": 0.6110524574815432,
+        "extra_min": 0.03837777733775115
       },
       {
         "rank": 6,
-        "edge": 189,
-        "name": "улица Романтиков",
+        "edge": 514,
+        "name": "улица Декабристов Бестужевых",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 60.641484220057066,
-        "extra_min": 0.22063311289740112
+        "cut_people": 288.38886956052,
+        "person_hours": 0.6110524574815432,
+        "extra_min": 0.03837777733775115
       },
       {
         "rank": 7,
-        "edge": 1513,
-        "name": "улица Романтиков",
+        "edge": 238,
+        "name": "улица Декабристов Бестужевых",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 60.01272699066679,
-        "extra_min": 0.2151558544656695
+        "cut_people": 288.38886956052,
+        "person_hours": 0.6110524574815432,
+        "extra_min": 0.03837777733775115
       },
       {
         "rank": 8,
-        "edge": 1505,
-        "name": "улица Романтиков",
+        "edge": 537,
+        "name": "улица Энергетиков",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 58.756659045256164,
-        "extra_min": 0.20753175248448386
+        "cut_people": 184.47710500300636,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 9,
-        "edge": 1501,
-        "name": "улица Романтиков",
+        "edge": 214,
+        "name": "улица Энергетиков",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 57.95495018586459,
-        "extra_min": 0.2047000726838383
+        "cut_people": 184.47710500300636,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 10,
-        "edge": 1518,
-        "name": "улица Романтиков",
+        "edge": 539,
+        "name": "улица Энергетиков",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 56.56776415563151,
-        "extra_min": 0.20705110623117226
+        "cut_people": 184.47710500300636,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 11,
-        "edge": 1065,
-        "name": "улица Романтиков",
+        "edge": 525,
+        "name": "улица Мира",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 55.86671854997213,
-        "extra_min": 0.20207231805072154
+        "cut_people": 173.5033056146088,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 12,
-        "edge": 1064,
-        "name": "улица Романтиков",
+        "edge": 1583,
+        "name": "улица Мира",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 55.86671854997213,
-        "extra_min": 0.20207231805072154
+        "cut_people": 173.5033056146088,
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
         "rank": 13,
-        "edge": 155,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 1752,
+        "name": "Молодёжный бульвар — улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 53.46902369839353,
-        "extra_min": 0.20084331510648268
+        "cut_people": 156.889113303652,
+        "person_hours": 12.37483784993986,
+        "extra_min": 0.10816821178432572
       },
       {
         "rank": 14,
-        "edge": 1293,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 1751,
+        "name": "улица Нефтехимиков — улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 53.44130090160616,
-        "extra_min": 0.19644428499954394
+        "cut_people": 156.889113303652,
+        "person_hours": 12.37483784993986,
+        "extra_min": 0.10816821178432572
       },
       {
         "rank": 15,
-        "edge": 1499,
-        "name": "улица Романтиков",
+        "edge": 1058,
+        "name": "Пионерская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 52.76995380371137,
-        "extra_min": 0.19627831991809286
+        "cut_people": 165.00575951098432,
+        "person_hours": 1.046409629848937,
+        "extra_min": 0.1733071218159751
       },
       {
         "rank": 16,
-        "edge": 1050,
-        "name": "Советская улица",
-        "highway": "tertiary",
+        "edge": 1047,
+        "name": "Пионерская улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 51.53643449364349,
-        "extra_min": 0.19148695406147642
+        "cut_people": 165.00575951098432,
+        "person_hours": 1.046409629848937,
+        "extra_min": 0.1733071218159751
       },
       {
         "rank": 17,
-        "edge": 535,
-        "name": "улица Энергетиков",
+        "edge": 1515,
+        "name": "Пионерская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 50.145158496871936,
-        "extra_min": 0.33579334197791616
+        "cut_people": 165.00575951098432,
+        "person_hours": 0.905067306045399,
+        "extra_min": 0.14989790363751757
       },
       {
         "rank": 18,
-        "edge": 536,
-        "name": "улица Энергетиков",
+        "edge": 1527,
+        "name": "Пионерская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 49.324993737018,
-        "extra_min": 0.3303011693746319
+        "cut_people": 165.00575951098432,
+        "person_hours": 0.905067306045399,
+        "extra_min": 0.14989790363751757
       },
       {
         "rank": 19,
-        "edge": 216,
-        "name": "улица Энергетиков",
+        "edge": 193,
+        "name": "улица Мира",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 49.324993737018,
-        "extra_min": 0.3303011693746319
+        "cut_people": 144.05309203520693,
+        "person_hours": 6.32651496539399,
+        "extra_min": 0.2621856528723464
       },
       {
         "rank": 20,
-        "edge": 138,
-        "name": "улица Строителей",
-        "highway": "tertiary",
+        "edge": 192,
+        "name": "улица Мира",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 46.245336005545816,
-        "extra_min": 0.18601688419190232
+        "cut_people": 144.05309203520693,
+        "person_hours": 6.32651496539399,
+        "extra_min": 0.2621856528723464
       }
     ],
     "top_osm_bridge_share": 0.0,
@@ -386,29 +396,29 @@
   },
   "flows_vs_connectivity": {
     "top_n": 20,
-    "overlap": 5,
-    "jaccard": 0.14285714285714285
+    "overlap": 0,
+    "jaccard": 0.0
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.15190055260260546,
-      "overloaded_share": 0.0007338551859099804
+      "d_vehicle_hours_rel": 0.27401959207786647,
+      "overloaded_share": 0.002693437806072478
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.21030226421330375,
-      "overloaded_share": 0.0002446183953033268
+      "d_vehicle_hours_rel": 0.6376328722722497,
+      "overloaded_share": 0.009941234084231147
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.11482411746019099,
-      "overloaded_share": 4.8923679060665357e-05
+      "d_vehicle_hours_rel": 0.21045994240355687,
+      "overloaded_share": 0.002448579823702253
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.10571621670093409,
-      "overloaded_share": 0.00019569471624266143
+      "d_vehicle_hours_rel": 0.12468097307910483,
+      "overloaded_share": 0.0002448579823702252
     }
   },
   "flows": {
-    "vehicle_hours": 123.60067568673422,
+    "vehicle_hours": 136.2940516373477,
     "overloaded_share": 0.0,
     "overloaded_km_share": 0.0,
     "lost_trips": 0.0,

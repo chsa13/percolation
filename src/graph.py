@@ -1,8 +1,9 @@
 """Этап 1. Берём кусок города: загрузка графа из OSM, очистка, нарезка масштабов, характеристики.
 
-Модель: дорога = неориентированное ребро между перекрёстками. Перекрытие дороги закрывает
-оба направления; односторонние улицы при поиске пути не учитываются (ограничение модели,
-так же делают Li et al., PNAS 2015).
+Модель: дорога = ребро между перекрёстками (единица перекрытия: закрывается целиком, в обе стороны).
+На ребре хранится, в какие стороны по нему можно ехать: fwd — от узла с меньшим номером к большему,
+bwd — обратно. Односторонняя улица = только одно из направлений. Маршруты строятся по разрешённым
+направлениям, а связность участка — сильная: из основной части можно и выехать, и вернуться.
 """
 from __future__ import annotations
 
@@ -228,7 +229,7 @@ def _truthy(v) -> bool:
 
 
 def prepare_graph(G_multi, name: str = "", hwy_speeds: dict | None = None) -> nx.Graph:
-    """MultiDiGraph osmnx → простой неориентированный граф, крупнейшая компонента.
+    """MultiDiGraph osmnx → граф дорог (ребро = дорога, на нём разрешённые направления fwd/bwd), крупнейшая сильно связная часть.
 
     На ребре: length (м), travel_time (с), speed_kph, highway, name, ref, lanes (число или nan),
     oneway, bridge, tunnel, coords — полилиния [(lon, lat), …] от узла u к узлу v.
@@ -271,6 +272,8 @@ def prepare_graph(G_multi, name: str = "", hwy_speeds: dict | None = None) -> nx
             ref=_text(d.get("ref")),
             lanes=_number(d.get("lanes")) if d.get("lanes") is not None else float("nan"),
             oneway=not ((a, b) in directions and (b, a) in directions),
+            fwd=(a, b) in directions,          # можно ехать a → b (a < b по номеру OSM)
+            bwd=(b, a) in directions,          # можно ехать b → a
             bridge=_truthy(d.get("bridge")),
             tunnel=_truthy(d.get("tunnel")),
             coords=coords,
@@ -280,10 +283,24 @@ def prepare_graph(G_multi, name: str = "", hwy_speeds: dict | None = None) -> nx
     return H
 
 
+def arcs_digraph(G: nx.Graph) -> nx.DiGraph:
+    """Ориентированный граф разрешённых направлений движения (без атрибутов fwd/bwd — в обе стороны)."""
+    D = nx.DiGraph()
+    D.add_nodes_from(G.nodes)
+    for u, v, d in G.edges(data=True):
+        a, b = (u, v) if G.nodes[u].get("osmid", u) <= G.nodes[v].get("osmid", v) else (v, u)
+        if d.get("fwd", True):
+            D.add_edge(a, b, **{k: d[k] for k in ("length", "travel_time") if k in d})
+        if d.get("bwd", True):
+            D.add_edge(b, a, **{k: d[k] for k in ("length", "travel_time") if k in d})
+    return D
+
+
 def largest_component(G: nx.Graph) -> nx.Graph:
+    """Крупнейшая СИЛЬНО связная часть: учитывает односторонние улицы (из неё можно выехать и вернуться)."""
     if G.number_of_nodes() == 0:
         return G
-    comp = max(nx.connected_components(G), key=len)
+    comp = max(nx.strongly_connected_components(arcs_digraph(G)), key=len)
     return relabel(G.subgraph(comp).copy())
 
 
@@ -406,9 +423,11 @@ def base_stats(G: nx.Graph, area_km2: float | None = None) -> dict:
     blen = sum(G.edges[tuple(edges[b])]["length"] for b in bridges) / 1000
     if area_km2 is None:
         area_km2 = G.graph.get("area_km2") or hull_area_km2(G)
+    oneway = sum(1 for *_, d in G.edges(data=True) if not (d.get("fwd", True) and d.get("bwd", True)))
     return {
         "n_nodes": n,
         "n_edges": m,
+        "oneway_share": round(oneway / m, 4) if m else float("nan"),
         "length_km": round(length_km, 3),
         "area_km2": round(float(area_km2), 4),
         "road_density_km_km2": round(length_km / area_km2, 3) if area_km2 else float("nan"),

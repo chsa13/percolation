@@ -7,7 +7,9 @@
 Распределение   инкрементальная загрузка (спрос делим на части, после каждой пересчитываем время)
                 или равновесие Вардропа методом Франка–Вульфа.
 
-Граф неориентированный: V — поток в обе стороны, C — ёмкость в обе стороны.
+Расчёт идёт по дугам (направлениям движения, с учётом односторонних улиц): у двусторонней дороги
+ёмкость делится поровну между направлениями. На дорогу в результатах: поток = сумма направлений,
+загрузка V/C = худшее из направлений.
 Дома и цели укрупняются до max_zones зон (k-means), чтобы расчёт шёл секунды, а не часы.
 """
 from __future__ import annotations
@@ -65,8 +67,10 @@ class FlowModel:
         self.cfg = fcfg
         if net.capacity is None:
             add_capacity(net, fcfg)
-        self.C = net.capacity
-        self.t0 = net.travel_time
+        ndir = np.bincount(net.arc_road, minlength=net.m)          # 1 — односторонняя, 2 — двусторонняя
+        self.C = net.capacity[net.arc_road] / ndir[net.arc_road]  # ёмкость направления
+        self.t0 = net.travel_time[net.arc_road]
+        self.A = len(net.arc_road)
         self.alpha, self.beta = float(fcfg["bpr_alpha"]), float(fcfg["bpr_beta"])
         k = int(fcfg["max_zones"])
         # источники: дома
@@ -99,10 +103,11 @@ class FlowModel:
 
     # ------------------------------------------------------------------ all-or-nothing
     def _aon(self, t, kept, od):
+        """Всё-или-ничего по дугам: kept — id оставшихся дуг, t — время на каждой дуге."""
         g = self.net.g.subgraph_edges(kept.tolist(), delete_vertices=False)
-        emap = np.asarray(g.es["eid"], dtype=np.int64)
+        emap = np.asarray(g.es["aid"], dtype=np.int64)
         w = t[emap].tolist()
-        x = np.zeros(self.net.m)
+        x = np.zeros(self.A)
         lost = 0.0
         dl = self.D.tolist()
         with warnings.catch_warnings():
@@ -127,10 +132,10 @@ class FlowModel:
         keep = np.ones(self.net.m, dtype=bool)
         if len(removed):
             keep[np.asarray(removed, dtype=np.int64)] = False
-        kept = np.flatnonzero(keep)
+        kept = np.flatnonzero(keep[self.net.arc_road])
         if method == "incremental":
             parts = int(self.cfg["incremental_parts"])
-            x = np.zeros(self.net.m)
+            x = np.zeros(self.A)
             lost = 0.0
             for _ in range(parts):
                 y, l_ = self._aon(self.times(x), kept, self.od / parts)
@@ -160,10 +165,16 @@ class FlowModel:
         else:
             raise ValueError(method)
         t = self.times(x)
-        vc = x / self.C
+        ar = self.net.arc_road
+        vc_arc = x / self.C
+        flow = np.bincount(ar, weights=x, minlength=self.net.m)           # на дорогу: оба направления
+        vc = np.zeros(self.net.m)
+        np.maximum.at(vc, ar, vc_arc)                                     # худшее направление
+        tt = np.full(self.net.m, np.nan)
+        np.fmin.at(tt, ar, t)                                             # время по дороге (быстрее из направлений)
         used = keep
         return {
-            "flow": x, "time": t, "vc": vc,
+            "flow": flow, "time": tt, "vc": vc,
             "vehicle_hours": float(x @ t) / 3600,
             "overloaded_share": float((vc[used] > 1).mean()) if used.any() else 0.0,
             "overloaded_km_share": float(self.net.length[used][vc[used] > 1].sum() / self.net.length[used].sum())

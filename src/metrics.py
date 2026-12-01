@@ -24,6 +24,18 @@ import pandas as pd
 WEIGHTS = ("length", "travel_time")
 
 
+def main_component(membership: np.ndarray, home_nodes, pop, target_nodes=()) -> int:
+    """Главная часть города = кусок с наибольшим населением; при равенстве — где больше опорных
+    точек (школ, поликлиник), затем где больше перекрёстков. Правило не зависит от нумерации кусков."""
+    memb = np.asarray(membership)
+    k = int(memb.max()) + 1
+    score = np.bincount(memb[np.asarray(home_nodes, dtype=np.int64)], weights=pop, minlength=k)
+    for tn in target_nodes:
+        score = score + 1e-3 * np.bincount(memb[np.asarray(tn, dtype=np.int64)], minlength=k)
+    score = score + 1e-9 * np.bincount(memb, minlength=k)
+    return int(np.argmax(score))
+
+
 class Evaluator:
     """Быстрый подсчёт метрик для множества перекрытых рёбер (igraph, Дейкстра от виртуального
     источника «все цели типа t» — одна Дейкстра на тип и вес)."""
@@ -41,15 +53,14 @@ class Evaluator:
         tgt = self.net.home_nodes.tolist()
         for t in self.types:
             for w in WEIGHTS:
-                out[(t, w)] = np.array(ga[t].distances(source=[self.net.virt[t]], target=tgt, weights=w)[0])
+                # mode="in": расстояние ОТ каждого дома ДО виртуальной вершины = до ближайшей цели (по направлениям)
+                out[(t, w)] = np.array(ga[t].distances(source=[self.net.virt[t]], target=tgt, weights=w,
+                                                       mode="in")[0])
         return out
 
     def graphs(self, removed):
         """(граф реальных рёбер, {тип: расширенный граф}) после перекрытия."""
-        keep = np.ones(self.net.m, dtype=bool)
-        if len(removed):
-            keep[np.asarray(removed, dtype=np.int64)] = False
-        kept = np.flatnonzero(keep).tolist()
+        kept = self.net.kept_arcs(removed).tolist()
         gr = self.net.g.subgraph_edges(kept, delete_vertices=False)
         ga = {t: self.net.g_aug[t].subgraph_edges(kept + self.net.virtual_eids[t].tolist(), delete_vertices=False)
               for t in self.types}
@@ -58,7 +69,7 @@ class Evaluator:
     def evaluate(self, removed) -> dict:
         net = self.net
         gr, ga = self.graphs(removed)
-        comps = gr.connected_components()
+        comps = gr.connected_components(mode="strong")     # куски, внутри которых можно и доехать, и вернуться
         memb = np.asarray(comps.membership)
         ins = memb if net.inside is None else memb[net.inside]
         sizes = np.sort(np.bincount(ins))[::-1]
@@ -114,14 +125,14 @@ class Evaluator:
         comp = membership[self.net.home_nodes]
         if not len(comp):
             return np.zeros(0, dtype=bool)
-        main = int(np.argmax(np.bincount(comp, weights=self.pop)))
-        return comp != main
+        return comp != main_component(membership, self.net.home_nodes, self.pop,
+                                      [self.net.targets[t] for t in self.critical])
 
     def cut_homes(self, removed) -> np.ndarray:
         """Маска домов (по net.home_nodes), отрезанных от главной части города или хотя бы от одной опорной точки."""
         gr, ga = self.graphs(removed)
         dist = self._distances(ga)
-        cut = self._off_main(np.asarray(gr.connected_components().membership))
+        cut = self._off_main(np.asarray(gr.connected_components(mode="strong").membership))
         for t in self.critical:
             cut |= ~np.isfinite(dist[(t, "length")])
         return cut
@@ -136,24 +147,30 @@ def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=
     homes = pairs["homes"]
     pop = np.array(list(homes.values()), dtype=float)
     nodes = list(homes)
+    from .graph import arcs_digraph
+
+    D0, D1 = arcs_digraph(G_before), arcs_digraph(G_after)
     inside = {x for x in G_before.nodes if G_before.nodes[x].get("inside", True)}
-    comps = sorted((len(c & inside) for c in nx.connected_components(G_after)), reverse=True)
+    comps = sorted((len(c & inside) for c in nx.strongly_connected_components(D1)), reverse=True)
     comps = [c for c in comps if c > 0]
     n = len(inside)
     row = {"S": comps[0] / n, "S2": comps[1] / n if len(comps) > 1 else 0.0, "n_comp": len(comps)}
     num = {w: 0.0 for w in WEIGHTS}
     den = {w: 0.0 for w in WEIGHTS}
-    comp_of = {x: i for i, c in enumerate(nx.connected_components(G_after)) for x in c}
+    comp_of = {x: i for i, c in enumerate(nx.strongly_connected_components(D1)) for x in c}
     ci = np.array([comp_of[x] for x in nodes])
-    main = int(np.argmax(np.bincount(ci, weights=pop))) if len(ci) else 0
+    memb = np.array([comp_of[x] for x in range(n_all)]) if (n_all := G_before.number_of_nodes()) else ci
+    crit_nodes = [tn for t, tn in pairs["targets"].items() if t in critical_types and len(tn)]
+    main = main_component(memb, nodes, pop, crit_nodes) if len(ci) else 0
     cut_city = ci != main
     cut_any = cut_city.copy()
     for t, tnodes in pairs["targets"].items():
         if not len(tnodes):
             continue
         for w in WEIGHTS:
-            before = nx.multi_source_dijkstra_path_length(G_before, set(tnodes), weight=w)
-            after = nx.multi_source_dijkstra_path_length(G_after, set(tnodes), weight=w)
+            # путь дом → цель по направлениям = путь цель → дом по развёрнутому графу
+            before = nx.multi_source_dijkstra_path_length(D0.reverse(copy=False), set(tnodes), weight=w)
+            after = nx.multi_source_dijkstra_path_length(D1.reverse(copy=False), set(tnodes), weight=w)
             d0 = np.array([before.get(x, np.inf) for x in nodes])
             d1 = np.array([after.get(x, np.inf) for x in nodes])
             ok = np.isfinite(d0) & np.isfinite(d1)

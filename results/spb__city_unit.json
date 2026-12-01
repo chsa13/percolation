@@ -14,29 +14,30 @@
   "radius_m": 14000.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 112457,
-    "n_edges": 141210,
-    "length_km": 8099.924,
+    "n_nodes": 112061,
+    "n_edges": 140801,
+    "oneway_share": 0.2259,
+    "length_km": 8081.821,
     "area_km2": 615.7522,
-    "road_density_km_km2": 13.155,
-    "node_density_km2": 182.63,
-    "mean_degree": 2.5114,
-    "dead_end_share": 0.2354,
-    "meshedness": 0.1278,
-    "cyclomatic": 28754,
-    "graph_bridges": 37315,
-    "graph_bridges_share": 0.2643,
-    "graph_bridges_km": 1668.978,
-    "osm_bridges": 633,
-    "closable_edges": 43320,
-    "buffer_nodes": 15890,
+    "road_density_km_km2": 13.125,
+    "node_density_km2": 181.99,
+    "mean_degree": 2.5129,
+    "dead_end_share": 0.2344,
+    "meshedness": 0.1282,
+    "cyclomatic": 28741,
+    "graph_bridges": 36948,
+    "graph_bridges_share": 0.2624,
+    "graph_bridges_km": 1658.691,
+    "osm_bridges": 625,
+    "closable_edges": 43282,
+    "buffer_nodes": 15509,
     "population": 4999516,
-    "home_nodes": 20507,
+    "home_nodes": 20500,
     "poi_school": 918,
     "poi_kindergarten": 1469,
     "poi_university": 391,
     "poi_clinic": 1809,
-    "poi_shop": 36061,
+    "poi_shop": 36054,
     "poi_office": 4657
   },
   "osm": {
@@ -66,7 +67,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 128542,
     "n_edges_raw": 294809,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 36472,
+      "shop": 36067,
+      "office": 4671,
+      "clinic": 1811,
+      "kindergarten": 1469,
+      "school": 918,
+      "university": 393
+    }
   },
   "settings": {
     "repeats": 10,
@@ -88,134 +98,134 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.2237885846432282,
-      "pc_peak": 0.24,
+      "pc_half": 0.08281422892643764,
+      "pc_peak": 0.1,
       "pc_peak_reliable": true,
-      "R": 0.48013646104733365
+      "R": 0.21182011582977125
     },
     {
       "scenario": "random",
-      "pc_half": 0.3231778252290726,
-      "pc_peak": 0.34,
+      "pc_half": 0.15230596263710405,
+      "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.6402103915274283
+      "R": 0.31194133552261716
     },
     {
       "scenario": "repair",
-      "pc_half": 0.35999378091160067,
-      "pc_peak": 0.36,
+      "pc_half": 0.1993125845737483,
+      "pc_peak": 0.24,
       "pc_peak_reliable": true,
-      "R": 0.7031902149265942
+      "R": 0.40306857872051827
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.15997295648637658,
-      "pc_peak": 0.16,
+      "pc_half": 0.11544875417415874,
+      "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.46057479747814717
+      "R": 0.29729558008584617
     },
     {
       "scenario": "weather",
-      "pc_half": 0.4514752214685496,
-      "pc_peak": 0.46,
+      "pc_half": 0.3370547419329377,
+      "pc_peak": 0.42,
       "pc_peak_reliable": true,
-      "R": 0.7917397760921953
+      "R": 0.6589325635145145
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9567905955165085,
-      "dL": 0.08705453185645733,
-      "dT": 0.09074699032257791,
-      "iso_any": 0.02412802242052931
+      "S": 0.2745004952659712,
+      "dL": 0.16524309844525165,
+      "dT": 0.17227835630241103,
+      "iso_any": 0.6470082308727647
     },
     "random": {
-      "S": 0.9677850200521089,
-      "dL": 0.09255092632423308,
-      "dT": 0.09724159860182709,
-      "iso_any": 0.013837431383291956
+      "S": 0.8322333372002749,
+      "dL": 0.19445345032077715,
+      "dT": 0.19661640910923464,
+      "iso_any": 0.10282473919714694
     },
     "repair": {
-      "S": 0.9669206896858356,
-      "dL": 0.06813222764781035,
-      "dT": 0.0731122485381381,
-      "iso_any": 0.017134520910886058
+      "S": 0.8814145866983161,
+      "dL": 0.1285020969647278,
+      "dT": 0.12863847230592068,
+      "iso_any": 0.07198352520901735
     },
     "targeted": {
-      "S": 0.9590865842055185,
-      "dL": 0.05188919392167901,
-      "dT": 0.051906551911516274,
-      "iso_any": 0.02037332308964489
+      "S": 0.9025173789275484,
+      "dL": 0.06017344313759776,
+      "dT": 0.0693291859877716,
+      "iso_any": 0.05184325784399808
     },
     "weather": {
-      "S": 0.9471051157331246,
-      "dL": 0.03519040090481389,
-      "dT": 0.03563715430309389,
-      "iso_any": 0.03207892833590887
+      "S": 0.923322119202934,
+      "dL": 0.03492211535872099,
+      "dT": 0.03573312314098283,
+      "iso_any": 0.047307218042388535
     }
   },
   "iso_max_step": {
-    "accidents": 0.1318076594043372,
-    "random": 0.20983519659762168,
-    "repair": 0.24533516589685067,
-    "targeted": 0.35605710706087274,
-    "weather": 0.08576240888604242
+    "accidents": 0.30290223887717893,
+    "random": 0.3589355118621145,
+    "repair": 0.22425530645507835,
+    "targeted": 0.616352031260165,
+    "weather": 0.12976772991247237
   },
   "criticality": {
-    "n_exact": 1434,
-    "last_mile_edges": 41467,
+    "n_exact": 1407,
+    "last_mile_edges": 40928,
     "max_single_cut_people": 3485.2380415718812,
-    "max_single_cut_share": 0.0006971150356970537,
-    "max_single_cut_share_incl_last_mile": 0.0016790281128929092,
-    "edges_cutting_anyone": 112,
+    "max_single_cut_share": 0.0006971150356970535,
+    "max_single_cut_share_incl_last_mile": 0.001679028112892909,
+    "edges_cutting_anyone": 168,
     "top": [
       {
         "rank": 1,
-        "edge": 149514,
+        "edge": 148769,
         "name": "Пахомовская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 3485.2380415718812,
-        "person_hours": 246.92385641134194,
-        "extra_min": 1.1610083318312694
+        "person_hours": 343.7616528359625,
+        "extra_min": 1.6163288104563578
       },
       {
         "rank": 2,
-        "edge": 73677,
+        "edge": 73382,
         "name": "Пахомовская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 3485.2380415718812,
-        "person_hours": 246.92385641134194,
-        "extra_min": 1.1610083318312694
+        "person_hours": 343.7616528359625,
+        "extra_min": 1.6163288104563578
       },
       {
         "rank": 3,
-        "edge": 150906,
+        "edge": 150134,
         "name": "Пахомовская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 3485.2380415718812,
-        "person_hours": 246.92385641134194,
-        "extra_min": 1.1610083318312694
+        "person_hours": 343.7616528359625,
+        "extra_min": 1.6163288104563578
       },
       {
         "rank": 4,
-        "edge": 10679,
+        "edge": 10637,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 2922.0167173978225,
-        "person_hours": 21.226431710105278,
-        "extra_min": 0.40658558253141514
+        "person_hours": 38.00502726220347,
+        "extra_min": 0.5652181910215534
       },
       {
         "rank": 5,
-        "edge": 37268,
+        "edge": 10641,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -226,7 +236,7 @@
       },
       {
         "rank": 6,
-        "edge": 10683,
+        "edge": 71711,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -237,7 +247,7 @@
       },
       {
         "rank": 7,
-        "edge": 108938,
+        "edge": 10642,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -248,7 +258,7 @@
       },
       {
         "rank": 8,
-        "edge": 10684,
+        "edge": 37157,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -259,7 +269,7 @@
       },
       {
         "rank": 9,
-        "edge": 71968,
+        "edge": 108418,
         "name": "Вокзальная улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -270,7 +280,7 @@
       },
       {
         "rank": 10,
-        "edge": 135305,
+        "edge": 134651,
         "name": "Кушелевская дорога — дорога",
         "highway": "unclassified",
         "osm_bridge": false,
@@ -281,7 +291,7 @@
       },
       {
         "rank": 11,
-        "edge": 21378,
+        "edge": 21314,
         "name": "улица Красных Партизан",
         "highway": "unclassified",
         "osm_bridge": true,
@@ -292,7 +302,7 @@
       },
       {
         "rank": 12,
-        "edge": 2298,
+        "edge": 2285,
         "name": "Двинская улица",
         "highway": "tertiary",
         "osm_bridge": false,
@@ -303,7 +313,7 @@
       },
       {
         "rank": 13,
-        "edge": 2299,
+        "edge": 2286,
         "name": "Канонерский тоннель; Двинская улица",
         "highway": "tertiary",
         "osm_bridge": false,
@@ -314,7 +324,7 @@
       },
       {
         "rank": 14,
-        "edge": 135464,
+        "edge": 134808,
         "name": "Каранин переулок",
         "highway": "residential",
         "osm_bridge": false,
@@ -325,7 +335,7 @@
       },
       {
         "rank": 15,
-        "edge": 93317,
+        "edge": 92937,
         "name": "Орловский переулок",
         "highway": "residential",
         "osm_bridge": false,
@@ -336,7 +346,7 @@
       },
       {
         "rank": 16,
-        "edge": 93320,
+        "edge": 92940,
         "name": "Орловский переулок",
         "highway": "residential",
         "osm_bridge": false,
@@ -347,7 +357,7 @@
       },
       {
         "rank": 17,
-        "edge": 17455,
+        "edge": 17398,
         "name": "Порховская улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -358,7 +368,7 @@
       },
       {
         "rank": 18,
-        "edge": 17454,
+        "edge": 17397,
         "name": "Порховская улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -369,7 +379,7 @@
       },
       {
         "rank": 19,
-        "edge": 123696,
+        "edge": 123105,
         "name": "Идрицкая улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -380,14 +390,14 @@
       },
       {
         "rank": 20,
-        "edge": 18865,
+        "edge": 18808,
         "name": "Заводская улица",
         "highway": "unclassified",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 1824.3012827213997,
-        "person_hours": 0.18408901332923108,
-        "extra_min": 0.19023852589826204
+        "person_hours": 0.18016031382259662,
+        "extra_min": 0.18617858777744267
       }
     ],
     "top_osm_bridge_share": 0.05,

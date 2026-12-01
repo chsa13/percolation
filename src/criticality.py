@@ -104,7 +104,7 @@ def criticality(net, settings: dict, mc: pd.DataFrame | None = None, orders: dic
     df["rank"] = np.arange(1, len(df) + 1)
     # «последняя миля»: рёбра вне 2-ядра графа — тупиковые подъезды и деревья проездов.
     # Их перекрытие отрезает только дома в тупике; узкие места сети ищем среди остальных.
-    core = np.array(net.g.coreness()) >= 2
+    core = np.array(net.gu.coreness()) >= 2
     df["last_mile"] = ~(core[net.edges[df["edge"].to_numpy(), 0]] & core[net.edges[df["edge"].to_numpy(), 1]])
     closable = np.ones(net.m, bool) if net.closable is None else net.closable
     df["closable"] = closable[df["edge"].to_numpy()]

@@ -11,29 +11,30 @@
   "radius_m": null,
   "grid_size": null,
   "stats": {
-    "n_nodes": 14963,
-    "n_edges": 18035,
-    "length_km": 1263.752,
+    "n_nodes": 14956,
+    "n_edges": 18028,
+    "oneway_share": 0.0471,
+    "length_km": 1263.48,
     "area_km2": 133.196,
-    "road_density_km_km2": 9.488,
-    "node_density_km2": 112.34,
-    "mean_degree": 2.4106,
-    "dead_end_share": 0.2707,
-    "meshedness": 0.1027,
+    "road_density_km_km2": 9.486,
+    "node_density_km2": 112.29,
+    "mean_degree": 2.4108,
+    "dead_end_share": 0.271,
+    "meshedness": 0.1028,
     "cyclomatic": 3073,
-    "graph_bridges": 6192,
-    "graph_bridges_share": 0.3433,
-    "graph_bridges_km": 421.159,
+    "graph_bridges": 6185,
+    "graph_bridges_share": 0.3431,
+    "graph_bridges_km": 420.888,
     "osm_bridges": 14,
     "closable_edges": 5457,
-    "buffer_nodes": 2352,
+    "buffer_nodes": 2310,
     "population": 339969,
     "home_nodes": 4116,
     "poi_school": 58,
     "poi_kindergarten": 109,
     "poi_university": 71,
     "poi_clinic": 130,
-    "poi_shop": 3429,
+    "poi_shop": 3428,
     "poi_office": 630
   },
   "osm": {
@@ -54,7 +55,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -76,90 +86,90 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.17487894765158443,
-      "pc_peak": 0.16,
+      "pc_half": 0.11027523301997884,
+      "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.3710607632159326
+      "R": 0.2873775742177053
     },
     {
       "scenario": "random",
-      "pc_half": 0.25940341081507556,
-      "pc_peak": 0.28,
+      "pc_half": 0.17928808545603941,
+      "pc_peak": 0.2,
       "pc_peak_reliable": true,
-      "R": 0.5251633228630622
+      "R": 0.39926400106980475
     },
     {
       "scenario": "repair",
-      "pc_half": 0.3028095759149989,
-      "pc_peak": 0.34,
+      "pc_half": 0.2324438216824952,
+      "pc_peak": 0.26,
       "pc_peak_reliable": true,
-      "R": 0.5985275680010692
+      "R": 0.49134336721048405
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.15196962430055955,
-      "pc_peak": 0.16,
+      "pc_half": 0.12054993678887484,
+      "pc_peak": 0.14,
       "pc_peak_reliable": true,
-      "R": 0.3599238120697721
+      "R": 0.2973696175447981
     },
     {
       "scenario": "weather",
-      "pc_half": 0.37975842313181246,
-      "pc_peak": 0.42,
+      "pc_half": 0.34499674007181574,
+      "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.7147020918265053
+      "R": 0.660075434608184
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.710123638307826,
-      "dL": 0.16777075108384698,
-      "dT": 0.3285173783779793,
-      "iso_any": 0.21961538979235182
+      "S": 0.5344223054292592,
+      "dL": 0.19260969334292086,
+      "dT": 0.36234080261755286,
+      "iso_any": 0.37256572417550077
     },
     "random": {
-      "S": 0.888648666711221,
-      "dL": 0.16118780547631195,
-      "dT": 0.2838788702542223,
-      "iso_any": 0.07385037827177318
+      "S": 0.7711239636266382,
+      "dL": 0.17748006449443687,
+      "dT": 0.3223569717145203,
+      "iso_any": 0.15915587940211973
     },
     "repair": {
-      "S": 0.9184615384615384,
-      "dL": 0.10346198985884052,
-      "dT": 0.15362881519753088,
-      "iso_any": 0.06133270165587686
+      "S": 0.8725341000267451,
+      "dL": 0.12600110432380124,
+      "dT": 0.1823197638262689,
+      "iso_any": 0.08899816151486706
     },
     "targeted": {
-      "S": 0.7822629151908039,
-      "dL": 0.12843639233577586,
-      "dT": 0.1218424335561561,
-      "iso_any": 0.14169095258833755
+      "S": 0.5464696442899171,
+      "dL": 0.11994797351718423,
+      "dT": 0.14718406332398426,
+      "iso_any": 0.3923653093134745
     },
     "weather": {
-      "S": 0.9335541001136136,
-      "dL": 0.05283916848716277,
-      "dT": 0.0699382729369987,
-      "iso_any": 0.06122189625257163
+      "S": 0.9202099491842739,
+      "dL": 0.05469814051151073,
+      "dT": 0.0727681100083444,
+      "iso_any": 0.06848895646797933
     }
   },
   "iso_max_step": {
-    "accidents": 0.08260116521171407,
-    "random": 0.08126902619206339,
-    "repair": 0.06688779729357341,
-    "targeted": 0.4970664803913753,
-    "weather": 0.06706592781860088
+    "accidents": 0.09166950433613608,
+    "random": 0.07201910640566656,
+    "repair": 0.07555837460738174,
+    "targeted": 0.23877144099540593,
+    "weather": 0.07246935556152095
   },
   "criticality": {
     "n_exact": 5457,
-    "last_mile_edges": 6843,
+    "last_mile_edges": 6824,
     "max_single_cut_people": 14438.68060370579,
     "max_single_cut_share": 0.04247063806708376,
     "max_single_cut_share_incl_last_mile": 0.04247063806708376,
-    "edges_cutting_anyone": 71,
+    "edges_cutting_anyone": 256,
     "top": [
       {
         "rank": 1,
-        "edge": 193,
+        "edge": 191,
         "name": "Судогодское шоссе",
         "highway": "primary",
         "osm_bridge": false,
@@ -170,7 +180,7 @@
       },
       {
         "rank": 2,
-        "edge": 194,
+        "edge": 192,
         "name": "Судогодское шоссе; Муромская улица",
         "highway": "primary",
         "osm_bridge": true,
@@ -181,84 +191,95 @@
       },
       {
         "rank": 3,
-        "edge": 213,
+        "edge": 211,
         "name": "Судогодское шоссе",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 14345.093402967126,
-        "person_hours": 20.24247440437272,
-        "extra_min": 2.59554395189986
+        "person_hours": 21.30794407451157,
+        "extra_min": 2.7321613091960724
       },
       {
         "rank": 4,
-        "edge": 19670,
+        "edge": 19613,
         "name": "Опольевская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4991.130731872624,
-        "person_hours": 2.954189582067816,
-        "extra_min": 0.40109161763362267
+        "person_hours": 0.6053570557837644,
+        "extra_min": 0.12578883796715262
       },
       {
         "rank": 5,
-        "edge": 2920,
+        "edge": 18882,
+        "name": "улица Куйбышева — дорога",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 4991.130731872624,
+        "person_hours": 0.5452837264972928,
+        "extra_min": 0.22661206527010053
+      },
+      {
+        "rank": 6,
+        "edge": 2899,
         "name": "Опольевская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4846.756143737424,
-        "person_hours": 5.239610401930638,
-        "extra_min": 0.22887170501367718
+        "person_hours": 4.712733885447679,
+        "extra_min": 0.23169403548689568
       },
       {
-        "rank": 6,
-        "edge": 16507,
+        "rank": 7,
+        "edge": 16452,
         "name": "улица 9 Октября",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4829.245498506652,
-        "person_hours": 19.209104541642763,
-        "extra_min": 3.6331817724082205
+        "person_hours": 19.453420333083024,
+        "extra_min": 3.6793913017617603
       },
       {
-        "rank": 7,
-        "edge": 14929,
+        "rank": 8,
+        "edge": 14875,
         "name": "Опольевская улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4846.756143737424,
-        "person_hours": 0.5268765164829603,
-        "extra_min": 0.20638456142619976
+        "person_hours": 0.0,
+        "extra_min": 0.0
       },
       {
-        "rank": 8,
-        "edge": 2605,
+        "rank": 9,
+        "edge": 2598,
         "name": "улица 9 Октября",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4692.065015116942,
-        "person_hours": 65.88601784832234,
-        "extra_min": 4.565116083330874
+        "person_hours": 66.55293667802458,
+        "extra_min": 4.611325612684413
       },
       {
-        "rank": 9,
-        "edge": 2603,
+        "rank": 10,
+        "edge": 2596,
         "name": "улица 9 Октября",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
         "cut_people": 4632.686912249773,
-        "person_hours": 87.97891048314655,
-        "extra_min": 4.783793116229533
+        "person_hours": 88.82875159200863,
+        "extra_min": 4.830002645583071
       },
       {
-        "rank": 10,
-        "edge": 5784,
+        "rank": 11,
+        "edge": 5755,
         "name": "улица Нижняя Дуброва",
         "highway": "tertiary",
         "osm_bridge": false,
@@ -268,8 +289,30 @@
         "extra_min": 0.16491244943869704
       },
       {
-        "rank": 11,
-        "edge": 16899,
+        "rank": 12,
+        "edge": 16882,
+        "name": "дорога без названия",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3532.198790367329,
+        "person_hours": 26.693849046830596,
+        "extra_min": 1.6821155889668804
+      },
+      {
+        "rank": 13,
+        "edge": 16761,
+        "name": "дорога без названия",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3319.5055084403366,
+        "person_hours": 105.16235504363115,
+        "extra_min": 3.1304233981093383
+      },
+      {
+        "rank": 14,
+        "edge": 16844,
         "name": "Луневская улица",
         "highway": "tertiary",
         "osm_bridge": false,
@@ -279,8 +322,8 @@
         "extra_min": 9.966397061962335
       },
       {
-        "rank": 12,
-        "edge": 8357,
+        "rank": 15,
+        "edge": 8322,
         "name": "Луневская улица",
         "highway": "tertiary",
         "osm_bridge": false,
@@ -290,8 +333,8 @@
         "extra_min": 10.459694403805708
       },
       {
-        "rank": 13,
-        "edge": 10449,
+        "rank": 16,
+        "edge": 10414,
         "name": "Студенческая улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -301,41 +344,8 @@
         "extra_min": 0.0
       },
       {
-        "rank": 14,
-        "edge": 10534,
-        "name": "Студенческая улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 1907.0997673976694,
-        "person_hours": 0.4935883311008455,
-        "extra_min": 0.13530119356072803
-      },
-      {
-        "rank": 15,
-        "edge": 18462,
-        "name": "Студенческая улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 1907.0997673976694,
-        "person_hours": 0.4935883311008455,
-        "extra_min": 0.13530119356072803
-      },
-      {
-        "rank": 16,
-        "edge": 10533,
-        "name": "Студенческая улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 1907.0997673976694,
-        "person_hours": 0.4935883311008455,
-        "extra_min": 0.13530119356072803
-      },
-      {
         "rank": 17,
-        "edge": 930,
+        "edge": 10499,
         "name": "Студенческая улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -346,7 +356,7 @@
       },
       {
         "rank": 18,
-        "edge": 929,
+        "edge": 10498,
         "name": "Студенческая улица",
         "highway": "residential",
         "osm_bridge": false,
@@ -357,25 +367,25 @@
       },
       {
         "rank": 19,
-        "edge": 8242,
-        "name": "улица Михалькова",
+        "edge": 18406,
+        "name": "Студенческая улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
-        "cut_people": 1370.083068543936,
-        "person_hours": 3.6273021958358913,
-        "extra_min": 0.16843453909079295
+        "cut_people": 1907.0997673976694,
+        "person_hours": 0.4935883311008455,
+        "extra_min": 0.13530119356072803
       },
       {
         "rank": 20,
-        "edge": 3092,
-        "name": "улица Нижняя Дуброва",
-        "highway": "tertiary",
+        "edge": 924,
+        "name": "Студенческая улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": true,
-        "cut_people": 1358.692043317911,
-        "person_hours": 0.0,
-        "extra_min": 0.0
+        "cut_people": 1907.0997673976694,
+        "person_hours": 0.4935883311008455,
+        "extra_min": 0.13530119356072803
       }
     ],
     "top_osm_bridge_share": 0.05,

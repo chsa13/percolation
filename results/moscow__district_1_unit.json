@@ -1,0 +1,441 @@
+{
+  "id": "moscow__district_1",
+  "city": "moscow",
+  "scale": "district_1",
+  "scale_kind": "district",
+  "title": "Москва, район 1",
+  "city_title": "Москва",
+  "city_type": "радиально-кольцевой",
+  "color": "#257de0",
+  "center": [
+    55.752,
+    37.6175
+  ],
+  "radius_m": 1500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 3321,
+    "n_edges": 3715,
+    "oneway_share": 0.3561,
+    "length_km": 142.876,
+    "area_km2": 7.0686,
+    "road_density_km_km2": 20.213,
+    "node_density_km2": 469.83,
+    "mean_degree": 2.2373,
+    "dead_end_share": 0.1082,
+    "meshedness": 0.0595,
+    "cyclomatic": 395,
+    "graph_bridges": 1495,
+    "graph_bridges_share": 0.4024,
+    "graph_bridges_km": 39.767,
+    "osm_bridges": 13,
+    "closable_edges": 1742,
+    "buffer_nodes": 7954,
+    "population": 67780,
+    "home_nodes": 603,
+    "poi_school": 76,
+    "poi_kindergarten": 51,
+    "poi_university": 69,
+    "poi_clinic": 348,
+    "poi_shop": 3724,
+    "poi_office": 1156
+  },
+  "osm": {
+    "name": "moscow",
+    "query": {
+      "point": [
+        55.7539,
+        37.6208
+      ],
+      "radius_m": 17000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "moscow-latest.osm.pbf",
+      "moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+    "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+    "area_km2": 907.92,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 185106,
+    "n_edges_raw": 428651,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 79302,
+      "shop": 55748,
+      "office": 7086,
+      "clinic": 3274,
+      "kindergarten": 2807,
+      "school": 1995,
+      "university": 680
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.09858037578288101,
+      "pc_peak": 0.16,
+      "pc_peak_reliable": true,
+      "R": 0.28595744253738836
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.10179625292740047,
+      "pc_peak": 0.12,
+      "pc_peak_reliable": true,
+      "R": 0.27438361939174943
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.17426838514025778,
+      "pc_peak": 0.24,
+      "pc_peak_reliable": true,
+      "R": 0.4052452072668875
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.17668171557562076,
+      "pc_peak": 0.18,
+      "pc_peak_reliable": true,
+      "R": 0.42166214995483287
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.3761786996410052,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.6628561678209375
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.49283348389039444,
+      "dL": 0.18334244350772375,
+      "dT": 0.2056937943754868,
+      "iso_any": 0.41617137215980293
+    },
+    "random": {
+      "S": 0.5076984843922513,
+      "dL": 0.26410390266853506,
+      "dT": 0.24647399199069703,
+      "iso_any": 0.4465153687339676
+    },
+    "repair": {
+      "S": 0.737990565090836,
+      "dL": 0.14185607593120414,
+      "dT": 0.12518674482528222,
+      "iso_any": 0.24175875391953786
+    },
+    "targeted": {
+      "S": 0.7648298705209274,
+      "dL": 0.10094668721749023,
+      "dT": 0.11360338673249837,
+      "iso_any": 0.14778965560373108
+    },
+    "weather": {
+      "S": 0.8631135200240891,
+      "dL": 0.025296278383967773,
+      "dT": 0.024413066480513185,
+      "iso_any": 0.1362587695777066
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.09375538339800138,
+    "random": 0.0982985469419726,
+    "repair": 0.06677512629435589,
+    "targeted": 0.15876724713611134,
+    "weather": 0.032298257587549145
+  },
+  "criticality": {
+    "n_exact": 1742,
+    "last_mile_edges": 4532,
+    "max_single_cut_people": 3694.757558944348,
+    "max_single_cut_share": 0.054510831967105704,
+    "max_single_cut_share_incl_last_mile": 0.054510831967105704,
+    "edges_cutting_anyone": 669,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 959,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3694.757558944348,
+        "person_hours": 2.042855848923251,
+        "extra_min": 0.11244412538118669
+      },
+      {
+        "rank": 2,
+        "edge": 77,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3694.757558944348,
+        "person_hours": 2.042855848923251,
+        "extra_min": 0.11244412538118669
+      },
+      {
+        "rank": 3,
+        "edge": 6868,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 8.942966939492287,
+        "extra_min": 0.23544157016111322
+      },
+      {
+        "rank": 4,
+        "edge": 968,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 8.942966939492287,
+        "extra_min": 0.23544157016111322
+      },
+      {
+        "rank": 5,
+        "edge": 78,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 6,
+        "edge": 8591,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 7,
+        "edge": 5360,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 8,
+        "edge": 8587,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 9,
+        "edge": 8590,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 10,
+        "edge": 3762,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 11,
+        "edge": 3761,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 12,
+        "edge": 5361,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 13,
+        "edge": 8588,
+        "name": "улица Большая Дмитровка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3130.4011115103067,
+        "person_hours": 1.7130488531141757,
+        "extra_min": 0.14819317584642608
+      },
+      {
+        "rank": 14,
+        "edge": 8522,
+        "name": "улица Большая Ордынка",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1701.831640318393,
+        "person_hours": 109.41047783047914,
+        "extra_min": 0.5136556241407922
+      },
+      {
+        "rank": 15,
+        "edge": 9170,
+        "name": "улица Большая Ордынка",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1701.831640318393,
+        "person_hours": 109.41047783047914,
+        "extra_min": 0.5136556241407922
+      },
+      {
+        "rank": 16,
+        "edge": 9172,
+        "name": "улица Большая Ордынка",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1701.831640318393,
+        "person_hours": 109.41047783047914,
+        "extra_min": 0.5136556241407922
+      },
+      {
+        "rank": 17,
+        "edge": 8523,
+        "name": "улица Большая Ордынка",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1701.831640318393,
+        "person_hours": 109.41047783047914,
+        "extra_min": 0.5136556241407922
+      },
+      {
+        "rank": 18,
+        "edge": 1625,
+        "name": "улица Большая Ордынка",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1701.831640318393,
+        "person_hours": 109.41047783047914,
+        "extra_min": 0.5136556241407922
+      },
+      {
+        "rank": 19,
+        "edge": 82,
+        "name": "Тверская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1692.386021460176,
+        "person_hours": 73.79758279259913,
+        "extra_min": 0.4604513400278273
+      },
+      {
+        "rank": 20,
+        "edge": 482,
+        "name": "Тверская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1692.386021460176,
+        "person_hours": 58.273544976098414,
+        "extra_min": 1.1132678461639718
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.1
+  },
+  "flows_vs_connectivity": {
+    "top_n": 20,
+    "overlap": 0,
+    "jaccard": 0.0
+  },
+  "flows_at_p": {
+    "random": {
+      "d_vehicle_hours_rel": 0.518466400566338,
+      "overloaded_share": 0.0007521153243497336
+    },
+    "accidents": {
+      "d_vehicle_hours_rel": 0.6706045797799759,
+      "overloaded_share": 0.0010341585709808838
+    },
+    "repair": {
+      "d_vehicle_hours_rel": 0.3056586670643669,
+      "overloaded_share": 0.0005875900971482294
+    },
+    "weather": {
+      "d_vehicle_hours_rel": 0.09763443740525893,
+      "overloaded_share": 0.00042306486994672513
+    }
+  },
+  "flows": {
+    "vehicle_hours": 497.2739265746187,
+    "overloaded_share": 0.0,
+    "overloaded_km_share": 0.0,
+    "lost_trips": 0.0,
+    "iterations": 5,
+    "total_trips": 6778.024523958709,
+    "zones": [
+      150,
+      150
+    ]
+  }
+}

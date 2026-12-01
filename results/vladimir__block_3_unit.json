@@ -16,6 +16,7 @@
   "stats": {
     "n_nodes": 78,
     "n_edges": 95,
+    "oneway_share": 0.0,
     "length_km": 8.307,
     "area_km2": 0.7854,
     "road_density_km_km2": 10.576,
@@ -55,7 +56,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -271,7 +281,7 @@
       {
         "rank": 11,
         "edge": 149,
-        "name": "Вольная улица — дорога",
+        "name": "Всесвятская улица — дорога",
         "highway": "unclassified",
         "osm_bridge": false,
         "graph_bridge": false,

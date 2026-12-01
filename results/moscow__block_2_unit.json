@@ -1,0 +1,406 @@
+{
+  "id": "moscow__block_2",
+  "city": "moscow",
+  "scale": "block_2",
+  "scale_kind": "block",
+  "title": "Москва, квартал 2",
+  "city_title": "Москва",
+  "city_type": "радиально-кольцевой",
+  "color": "#257de0",
+  "center": [
+    55.73,
+    37.58
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 238,
+    "n_edges": 273,
+    "oneway_share": 0.2381,
+    "length_km": 14.35,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 18.271,
+    "node_density_km2": 303.03,
+    "mean_degree": 2.2941,
+    "dead_end_share": 0.0656,
+    "meshedness": 0.0764,
+    "cyclomatic": 36,
+    "graph_bridges": 90,
+    "graph_bridges_share": 0.3297,
+    "graph_bridges_km": 4.418,
+    "osm_bridges": 0,
+    "closable_edges": 107,
+    "buffer_nodes": 802,
+    "population": 11675,
+    "home_nodes": 50,
+    "poi_school": 11,
+    "poi_kindergarten": 11,
+    "poi_university": 14,
+    "poi_clinic": 38,
+    "poi_shop": 351,
+    "poi_office": 77
+  },
+  "osm": {
+    "name": "moscow",
+    "query": {
+      "point": [
+        55.7539,
+        37.6208
+      ],
+      "radius_m": 17000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "moscow-latest.osm.pbf",
+      "moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+    "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+    "area_km2": 907.92,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 185106,
+    "n_edges_raw": 428651,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 79302,
+      "shop": 55748,
+      "office": 7086,
+      "clinic": 3274,
+      "kindergarten": 2807,
+      "school": 1995,
+      "university": 680
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.4009937888198758,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.6937787114845939
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.42771084337349397,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7215266106442577
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.49482866043613705,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7705966386554621
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": NaN,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.820420168067227
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8191512605042017
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9026610644257703,
+      "dL": 0.11679369191953454,
+      "dT": 0.1217984145225818,
+      "iso_any": 0.11442096282024682
+    },
+    "random": {
+      "S": 0.926750700280112,
+      "dL": 0.10890612384168001,
+      "dT": 0.10441023132979697,
+      "iso_any": 0.0871346497001529
+    },
+    "repair": {
+      "S": 0.9326330532212885,
+      "dL": 0.052757395689513244,
+      "dT": 0.05881596795763725,
+      "iso_any": 0.05173660282751475
+    },
+    "targeted": {
+      "S": 0.9537815126050421,
+      "dL": 0.07850809869157738,
+      "dT": 0.08002738289870015,
+      "iso_any": 0.058093517085694456
+    },
+    "weather": {
+      "S": 0.9231092436974789,
+      "dL": 0.03167924908395584,
+      "dT": 0.03872168030175714,
+      "iso_any": 0.057347612907589086
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.05146990653294106,
+    "random": 0.044533098461363385,
+    "repair": 0.053546779545273204,
+    "targeted": 0.1208202000401431,
+    "weather": 0.026423262921465324
+  },
+  "criticality": {
+    "n_exact": 107,
+    "last_mile_edges": 333,
+    "max_single_cut_people": 1254.4693150858752,
+    "max_single_cut_share": 0.1074537414522527,
+    "max_single_cut_share_incl_last_mile": 0.1074537414522527,
+    "edges_cutting_anyone": 18,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 1221,
+        "name": "Трубецкая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1254.4693150858752,
+        "person_hours": 43.52165527995087,
+        "extra_min": 0.6912851371302882
+      },
+      {
+        "rank": 2,
+        "edge": 1212,
+        "name": "Трубецкая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1254.4693150858752,
+        "person_hours": 43.52165527995087,
+        "extra_min": 0.6912851371302882
+      },
+      {
+        "rank": 3,
+        "edge": 72,
+        "name": "Трубецкая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1254.4693150858752,
+        "person_hours": 43.52165527995087,
+        "extra_min": 0.6912851371302882
+      },
+      {
+        "rank": 4,
+        "edge": 471,
+        "name": "Трубецкая улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1254.4693150858752,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 5,
+        "edge": 312,
+        "name": "Несвижский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 523.6194052017321,
+        "person_hours": 1.3992138576543767,
+        "extra_min": 0.10407943187447374
+      },
+      {
+        "rank": 6,
+        "edge": 52,
+        "name": "Несвижский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 523.6194052017321,
+        "person_hours": 1.3992138576543767,
+        "extra_min": 0.10407943187447374
+      },
+      {
+        "rank": 7,
+        "edge": 298,
+        "name": "Оболенский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 347.1987703625022,
+        "person_hours": 2.006430329899366,
+        "extra_min": 0.09148400964398266
+      },
+      {
+        "rank": 8,
+        "edge": 290,
+        "name": "Оболенский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 347.1987703625022,
+        "person_hours": 2.006430329899366,
+        "extra_min": 0.09148400964398266
+      },
+      {
+        "rank": 9,
+        "edge": 24,
+        "name": "Оболенский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 347.1987703625022,
+        "person_hours": 2.0033974097754936,
+        "extra_min": 0.0914479232588195
+      },
+      {
+        "rank": 10,
+        "edge": 41,
+        "name": "Комсомольский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 331.0143249144413,
+        "person_hours": 0.17515595787889196,
+        "extra_min": 0.06381924238583803
+      },
+      {
+        "rank": 11,
+        "edge": 692,
+        "name": "Пуговишников переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 254.3021110580143,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 12,
+        "edge": 693,
+        "name": "Пуговишников переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 254.3021110580143,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 13,
+        "edge": 722,
+        "name": "Пуговишников переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 254.3021110580143,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 14,
+        "edge": 759,
+        "name": "Языковский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 163.95223826587727,
+        "person_hours": 1.8639429135396008,
+        "extra_min": 0.1527398647068454
+      },
+      {
+        "rank": 15,
+        "edge": 51,
+        "name": "Языковский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 163.95223826587727,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 16,
+        "edge": 437,
+        "name": "Пуговишников переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 145.23513870532602,
+        "person_hours": 11.651047039437001,
+        "extra_min": 0.32676824627982726
+      },
+      {
+        "rank": 17,
+        "edge": 245,
+        "name": "Оболенский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 147.446724394112,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 18,
+        "edge": 125,
+        "name": "Комсомольский проспект",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 52.739071761031376,
+        "extra_min": 0.9788903095581494
+      },
+      {
+        "rank": 19,
+        "edge": 26,
+        "name": "переулок Хользунова",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 27.073523034567334,
+        "extra_min": 0.25610806411075976
+      },
+      {
+        "rank": 20,
+        "edge": 121,
+        "name": "Оболенский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 25.456710480834033,
+        "extra_min": 0.2705404867465357
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.05
+  }
+}

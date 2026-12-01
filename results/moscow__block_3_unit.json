@@ -1,0 +1,406 @@
+{
+  "id": "moscow__block_3",
+  "city": "moscow",
+  "scale": "block_3",
+  "scale_kind": "block",
+  "title": "Москва, квартал 3",
+  "city_title": "Москва",
+  "city_type": "радиально-кольцевой",
+  "color": "#257de0",
+  "center": [
+    55.79,
+    37.68
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 330,
+    "n_edges": 380,
+    "oneway_share": 0.2658,
+    "length_km": 17.2,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 21.899,
+    "node_density_km2": 420.17,
+    "mean_degree": 2.303,
+    "dead_end_share": 0.113,
+    "meshedness": 0.0779,
+    "cyclomatic": 51,
+    "graph_bridges": 136,
+    "graph_bridges_share": 0.3579,
+    "graph_bridges_km": 4.951,
+    "osm_bridges": 0,
+    "closable_edges": 189,
+    "buffer_nodes": 570,
+    "population": 22575,
+    "home_nodes": 47,
+    "poi_school": 8,
+    "poi_kindergarten": 9,
+    "poi_university": 6,
+    "poi_clinic": 19,
+    "poi_shop": 274,
+    "poi_office": 64
+  },
+  "osm": {
+    "name": "moscow",
+    "query": {
+      "point": [
+        55.7539,
+        37.6208
+      ],
+      "radius_m": 17000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "moscow-latest.osm.pbf",
+      "moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+    "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+    "area_km2": 907.92,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 185106,
+    "n_edges_raw": 428651,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 79302,
+      "shop": 55748,
+      "office": 7086,
+      "clinic": 3274,
+      "kindergarten": 2807,
+      "school": 1995,
+      "university": 680
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.2242970822281167,
+      "pc_peak": 0.3,
+      "pc_peak_reliable": true,
+      "R": 0.5513616161616163
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.2637333333333334,
+      "pc_peak": 0.34,
+      "pc_peak_reliable": true,
+      "R": 0.5831818181818182
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.3595454545454545,
+      "pc_peak": 0.38,
+      "pc_peak_reliable": true,
+      "R": 0.6863353535353536
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.14333333333333334,
+      "pc_peak": 0.1,
+      "pc_peak_reliable": true,
+      "R": 0.45406060606060605
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.7878787878787878
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.867979797979798,
+      "dL": 0.13064895997328996,
+      "dT": 0.23095996669045044,
+      "iso_any": 0.31266416387834767
+    },
+    "random": {
+      "S": 0.8909090909090909,
+      "dL": 0.10965001872925823,
+      "dT": 0.20079549742938207,
+      "iso_any": 0.1755893657705028
+    },
+    "repair": {
+      "S": 0.9111111111111111,
+      "dL": 0.06406654924308786,
+      "dT": 0.1063799665324806,
+      "iso_any": 0.1277236618761423
+    },
+    "targeted": {
+      "S": 0.5363636363636364,
+      "dL": 0.08452089855536671,
+      "dT": 0.0940162511872975,
+      "iso_any": 1.0
+    },
+    "weather": {
+      "S": 0.9124242424242424,
+      "dL": 0.030276529934110733,
+      "dT": 0.061918062863251445,
+      "iso_any": 0.12185164402700285
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.07825927783988854,
+    "random": 0.08030684387027404,
+    "repair": 0.09987019654763124,
+    "targeted": 0.61575634173189,
+    "weather": 0.07564578769589786
+  },
+  "criticality": {
+    "n_exact": 189,
+    "last_mile_edges": 321,
+    "max_single_cut_people": 8674.218357048228,
+    "max_single_cut_share": 0.38424365826811,
+    "max_single_cut_share_incl_last_mile": 0.38424365826811,
+    "edges_cutting_anyone": 17,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 284,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 8674.218357048228,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 954,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 8674.218357048228,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 3,
+        "edge": 780,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 8674.218357048228,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 4,
+        "edge": 877,
+        "name": "Большая Остроумовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 948.7554057112086,
+        "person_hours": 30.386576099577375,
+        "extra_min": 0.18448355421810486
+      },
+      {
+        "rank": 5,
+        "edge": 872,
+        "name": "Большая Остроумовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 948.7554057112086,
+        "person_hours": 28.855751380923014,
+        "extra_min": 0.19959666814803873
+      },
+      {
+        "rank": 6,
+        "edge": 82,
+        "name": "Большая Остроумовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 948.7554057112086,
+        "person_hours": 1.7440905403761782,
+        "extra_min": 0.1975847881538413
+      },
+      {
+        "rank": 7,
+        "edge": 764,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 564.4641159672681,
+        "person_hours": 31.602927099191366,
+        "extra_min": 0.10929950964462096
+      },
+      {
+        "rank": 8,
+        "edge": 115,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 564.4641159672681,
+        "person_hours": 31.602927099191366,
+        "extra_min": 0.10929950964462096
+      },
+      {
+        "rank": 9,
+        "edge": 285,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 122.37571160187862,
+        "extra_min": 0.28215962883259066
+      },
+      {
+        "rank": 10,
+        "edge": 3,
+        "name": "улица Гастелло",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 98.59811174387248,
+        "extra_min": 0.34100402255987716
+      },
+      {
+        "rank": 11,
+        "edge": 117,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 90.63233530715554,
+        "extra_min": 0.31345418656718155
+      },
+      {
+        "rank": 12,
+        "edge": 574,
+        "name": "Маленковская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 73.87832701901979,
+        "extra_min": 0.20912500621734342
+      },
+      {
+        "rank": 13,
+        "edge": 224,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 67.87474061203055,
+        "extra_min": 0.22109713868681907
+      },
+      {
+        "rank": 14,
+        "edge": 222,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 67.87474061203055,
+        "extra_min": 0.22109713868681907
+      },
+      {
+        "rank": 15,
+        "edge": 8,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 67.87474061203055,
+        "extra_min": 0.22109713868681907
+      },
+      {
+        "rank": 16,
+        "edge": 1036,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 67.87474061203055,
+        "extra_min": 0.22109713868681907
+      },
+      {
+        "rank": 17,
+        "edge": 6,
+        "name": "Русаковская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 65.86011655754199,
+        "extra_min": 0.22777885169570605
+      },
+      {
+        "rank": 18,
+        "edge": 383,
+        "name": "3-я Сокольническая улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 56.745312842475656,
+        "person_hours": 6.039130913921318,
+        "extra_min": 0.16523543088137413
+      },
+      {
+        "rank": 19,
+        "edge": 39,
+        "name": "3-я Сокольническая улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 56.745312842475656,
+        "person_hours": 6.039130913921318,
+        "extra_min": 0.16523543088137413
+      },
+      {
+        "rank": 20,
+        "edge": 738,
+        "name": "Маленковская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 59.84548935572269,
+        "extra_min": 0.14955120507723774
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.6
+  }
+}

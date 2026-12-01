@@ -1,0 +1,441 @@
+{
+  "id": "moscow__district_2",
+  "city": "moscow",
+  "scale": "district_2",
+  "scale_kind": "district",
+  "title": "Москва, район 2",
+  "city_title": "Москва",
+  "city_type": "радиально-кольцевой",
+  "color": "#257de0",
+  "center": [
+    55.7,
+    37.53
+  ],
+  "radius_m": 1500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 1075,
+    "n_edges": 1407,
+    "oneway_share": 0.3433,
+    "length_km": 107.303,
+    "area_km2": 7.0686,
+    "road_density_km_km2": 15.18,
+    "node_density_km2": 152.08,
+    "mean_degree": 2.6177,
+    "dead_end_share": 0.0646,
+    "meshedness": 0.1552,
+    "cyclomatic": 333,
+    "graph_bridges": 277,
+    "graph_bridges_share": 0.1969,
+    "graph_bridges_km": 16.754,
+    "osm_bridges": 0,
+    "closable_edges": 570,
+    "buffer_nodes": 1991,
+    "population": 59951,
+    "home_nodes": 115,
+    "poi_school": 60,
+    "poi_kindergarten": 70,
+    "poi_university": 24,
+    "poi_clinic": 75,
+    "poi_shop": 1015,
+    "poi_office": 159
+  },
+  "osm": {
+    "name": "moscow",
+    "query": {
+      "point": [
+        55.7539,
+        37.6208
+      ],
+      "radius_m": 17000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "moscow-latest.osm.pbf",
+      "moscow_oblast-latest.osm.pbf"
+    ],
+    "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+    "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+    "area_km2": 907.92,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 185106,
+    "n_edges_raw": 428651,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 79302,
+      "shop": 55748,
+      "office": 7086,
+      "clinic": 3274,
+      "kindergarten": 2807,
+      "school": 1995,
+      "university": 680
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.28856846473029046,
+      "pc_peak": 0.36,
+      "pc_peak_reliable": true,
+      "R": 0.6229879069767442
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.27935624184428015,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.6093023255813954
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.3518525021949078,
+      "pc_peak": 0.42,
+      "pc_peak_reliable": true,
+      "R": 0.6805544186046512
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.45740740740740743,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.7654883720930233
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8366536434108527
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.939813953488372,
+      "dL": 0.1163394974219645,
+      "dT": 0.11604509130328082,
+      "iso_any": 0.04177658056483348
+    },
+    "random": {
+      "S": 0.9387286821705427,
+      "dL": 0.09736381360932755,
+      "dT": 0.0961318764988748,
+      "iso_any": 0.044218674583122126
+    },
+    "repair": {
+      "S": 0.9446821705426357,
+      "dL": 0.07350742071287698,
+      "dT": 0.06524178535915443,
+      "iso_any": 0.03955906822405201
+    },
+    "targeted": {
+      "S": 0.9646511627906976,
+      "dL": 0.06886323231497227,
+      "dT": 0.04918726016380126,
+      "iso_any": 0.02278852662911773
+    },
+    "weather": {
+      "S": 0.9494573643410853,
+      "dL": 0.028029336473864977,
+      "dT": 0.02769769777722479,
+      "iso_any": 0.05009187169532959
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.10444536395417542,
+    "random": 0.06965659898081045,
+    "repair": 0.0903759135768914,
+    "targeted": 0.3641855396304716,
+    "weather": 0.042032716207100085
+  },
+  "criticality": {
+    "n_exact": 570,
+    "last_mile_edges": 712,
+    "max_single_cut_people": 7192.953314289077,
+    "max_single_cut_share": 0.11997970659727637,
+    "max_single_cut_share_incl_last_mile": 0.11997970659727637,
+    "edges_cutting_anyone": 13,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 2127,
+        "name": "Ломоносовский проспект (дублёр)",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 7192.953314289077,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 1069,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 607.497527737792,
+        "person_hours": 27.272836526452537,
+        "extra_min": 0.22333788496196352
+      },
+      {
+        "rank": 3,
+        "edge": 1168,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 607.497527737792,
+        "person_hours": 1.5743797617562787,
+        "extra_min": 0.1987165261209549
+      },
+      {
+        "rank": 4,
+        "edge": 1147,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 607.497527737792,
+        "person_hours": 1.5743797617562787,
+        "extra_min": 0.1987165261209549
+      },
+      {
+        "rank": 5,
+        "edge": 1026,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 607.497527737792,
+        "person_hours": 1.5743797617562787,
+        "extra_min": 0.1987165261209549
+      },
+      {
+        "rank": 6,
+        "edge": 854,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 567.4531284247565,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 7,
+        "edge": 132,
+        "name": "Мичуринский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 567.4531284247565,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 8,
+        "edge": 3582,
+        "name": "улица Косыгина",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 519.5547784635937,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 9,
+        "edge": 2067,
+        "name": "улица Косыгина",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 519.5547784635937,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 10,
+        "edge": 3584,
+        "name": "проспект Вернадского (дублёр)",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 442.21927284663485,
+        "person_hours": 40.56539173841758,
+        "extra_min": 0.8435534662877459
+      },
+      {
+        "rank": 11,
+        "edge": 2064,
+        "name": "проспект Вернадского (дублёр)",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 442.21927284663485,
+        "person_hours": 40.56539173841758,
+        "extra_min": 0.8435534662877459
+      },
+      {
+        "rank": 12,
+        "edge": 2119,
+        "name": "Ломоносовский проспект (дублёр)",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 194.51117207409524,
+        "extra_min": 0.49401455211605844
+      },
+      {
+        "rank": 13,
+        "edge": 1129,
+        "name": "Менделеевская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 175.7025603141542,
+        "person_hours": 7.27504364759873,
+        "extra_min": 0.3526442179375318
+      },
+      {
+        "rank": 14,
+        "edge": 1131,
+        "name": "Менделеевская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 175.7025603141542,
+        "person_hours": 7.27504364759873,
+        "extra_min": 0.3526442179375318
+      },
+      {
+        "rank": 15,
+        "edge": 189,
+        "name": "улица Светланова",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 170.73474689652903,
+        "extra_min": 0.7046238352338404
+      },
+      {
+        "rank": 16,
+        "edge": 2815,
+        "name": "улица Светланова",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 170.73474689652903,
+        "extra_min": 0.7046238352338404
+      },
+      {
+        "rank": 17,
+        "edge": 1424,
+        "name": "проспект Вернадского (дублёр)",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 140.99356039023024,
+        "extra_min": 0.4977187897344026
+      },
+      {
+        "rank": 18,
+        "edge": 1423,
+        "name": "проспект Вернадского (дублёр)",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 140.99356039023024,
+        "extra_min": 0.4977187897344026
+      },
+      {
+        "rank": 19,
+        "edge": 1765,
+        "name": "проспект Вернадского (дублёр)",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 126.00501033006236,
+        "extra_min": 0.48857748224353104
+      },
+      {
+        "rank": 20,
+        "edge": 45,
+        "name": "Менделеевская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 119.56082869921866,
+        "extra_min": 0.9848003091392902
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.3
+  },
+  "flows_vs_connectivity": {
+    "top_n": 20,
+    "overlap": 0,
+    "jaccard": 0.0
+  },
+  "flows_at_p": {
+    "random": {
+      "d_vehicle_hours_rel": 0.3095447065883389,
+      "overloaded_share": 0.0034907081868407836
+    },
+    "accidents": {
+      "d_vehicle_hours_rel": 0.555275588053291,
+      "overloaded_share": 0.008538422903063787
+    },
+    "repair": {
+      "d_vehicle_hours_rel": 0.15152160925671482,
+      "overloaded_share": 0.0014063284781516826
+    },
+    "weather": {
+      "d_vehicle_hours_rel": 0.09534131145953142,
+      "overloaded_share": 0.0005022601707684581
+    }
+  },
+  "flows": {
+    "vehicle_hours": 372.99831061469,
+    "overloaded_share": 0.0002475860361475613,
+    "overloaded_km_share": 0.00026306488813659636,
+    "lost_trips": 0.0,
+    "iterations": 5,
+    "total_trips": 5995.141610433279,
+    "zones": [
+      115,
+      150
+    ]
+  }
+}

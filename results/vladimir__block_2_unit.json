@@ -16,12 +16,13 @@
   "stats": {
     "n_nodes": 220,
     "n_edges": 257,
+    "oneway_share": 0.0039,
     "length_km": 14.14,
     "area_km2": 0.7854,
     "road_density_km_km2": 18.004,
     "node_density_km2": 280.11,
     "mean_degree": 2.3364,
-    "dead_end_share": 0.0736,
+    "dead_end_share": 0.0737,
     "meshedness": 0.0874,
     "cyclomatic": 38,
     "graph_bridges": 91,
@@ -29,7 +30,7 @@
     "graph_bridges_km": 5.102,
     "osm_bridges": 0,
     "closable_edges": 55,
-    "buffer_nodes": 649,
+    "buffer_nodes": 648,
     "population": 9988,
     "home_nodes": 62,
     "poi_school": 5,
@@ -57,7 +58,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 17383,
     "n_edges_raw": 41592,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 18960,
+      "shop": 3431,
+      "office": 633,
+      "clinic": 130,
+      "kindergarten": 110,
+      "university": 71,
+      "school": 59
+    }
   },
   "settings": {
     "repeats": 100,
@@ -82,79 +92,79 @@
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.9559872727272728
+      "R": 0.9542645454545454
     },
     {
       "scenario": "random",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.96826
+      "R": 0.9671927272727272
     },
     {
       "scenario": "repair",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.9582072727272726
+      "R": 0.9576254545454546
     },
     {
       "scenario": "targeted",
       "pc_half": NaN,
       "pc_peak": 0.3,
       "pc_peak_reliable": true,
-      "R": 0.9532727272727274
+      "R": 0.9523636363636364
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.9588145454545455
+      "R": 0.9584963636363636
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9948636363636364,
-      "dL": 0.055753599067877774,
-      "dT": 0.12215833283318547,
+      "S": 0.9945454545454545,
+      "dL": 0.056667716988853936,
+      "dT": 0.1239922739259404,
       "iso_any": 0.0025478871334258407
     },
     "random": {
-      "S": 0.9951363636363637,
-      "dL": 0.07033219473752289,
-      "dT": 0.12707437409536948,
+      "S": 0.995,
+      "dL": 0.07154700288696544,
+      "dT": 0.12868952075311813,
       "iso_any": 0.002275226845655822
     },
     "repair": {
-      "S": 0.9838181818181819,
-      "dL": 0.06736506853289521,
-      "dT": 0.08987878540904866,
+      "S": 0.9836363636363636,
+      "dL": 0.06812977202077451,
+      "dT": 0.09008321148454293,
       "iso_any": 0.008560386693938398
     },
     "targeted": {
       "S": 1.0,
-      "dL": 0.2024819960001878,
-      "dT": 0.2251898820736571,
+      "dL": 0.2328742714627019,
+      "dT": 0.22830675977386816,
       "iso_any": 0.0
     },
     "weather": {
-      "S": 0.9857272727272728,
-      "dL": 0.04479602397541689,
-      "dT": 0.07868043603532077,
+      "S": 0.9856818181818183,
+      "dL": 0.04518607160862746,
+      "dT": 0.07929549865657454,
       "iso_any": 0.008644813295922753
     }
   },
   "iso_max_step": {
-    "accidents": 0.014925603013034777,
-    "random": 0.012856544818417998,
+    "accidents": 0.015753658609595378,
+    "random": 0.013780175699381843,
     "repair": 0.008354932875185996,
     "targeted": 0.03820993333063231,
     "weather": 0.010251356331265886
   },
   "criticality": {
     "n_exact": 55,
-    "last_mile_edges": 355,
+    "last_mile_edges": 354,
     "max_single_cut_people": 0.0,
     "max_single_cut_share": 0.0,
     "max_single_cut_share_incl_last_mile": 0.0,
@@ -162,47 +172,47 @@
     "top": [
       {
         "rank": 1,
-        "edge": 247,
+        "edge": 246,
         "name": "Восточная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 96.89648442024738,
-        "extra_min": 0.4386920997324527
+        "person_hours": 97.6465171806903,
+        "extra_min": 0.44208782093447063
       },
       {
         "rank": 2,
-        "edge": 484,
+        "edge": 483,
         "name": "Восточная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 77.77203594365817,
-        "extra_min": 0.36777558815434536
+        "person_hours": 77.88025925576515,
+        "extra_min": 0.368287364550311
       },
       {
         "rank": 3,
-        "edge": 478,
+        "edge": 477,
         "name": "Восточная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 65.70344411423316,
-        "extra_min": 0.3323859422505281
+        "person_hours": 65.81166742634015,
+        "extra_min": 0.33293343116915486
       },
       {
         "rank": 4,
-        "edge": 96,
+        "edge": 95,
         "name": "Суздальский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 62.70526925795764,
-        "extra_min": 0.34878766471613376
+        "person_hours": 62.813492570064625,
+        "extra_min": 0.34938963894803376
       },
       {
         "rank": 5,
@@ -212,8 +222,8 @@
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 44.472550960818644,
-        "extra_min": 0.38859463805907557
+        "person_hours": 44.70058566171219,
+        "extra_min": 0.3905871718837421
       },
       {
         "rank": 6,
@@ -223,74 +233,74 @@
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 43.6800986753768,
-        "extra_min": 0.289055045844051
+        "person_hours": 41.83361836937851,
+        "extra_min": 0.29988110678533647
       },
       {
         "rank": 7,
+        "edge": 225,
+        "name": "Фестивальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 37.60725508039225,
+        "extra_min": 0.4805376848748835
+      },
+      {
+        "rank": 8,
+        "edge": 227,
+        "name": "Фестивальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 37.60725508039225,
+        "extra_min": 0.4805376848748835
+      },
+      {
+        "rank": 9,
+        "edge": 98,
+        "name": "Юбилейная улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 37.21697665880604,
+        "extra_min": 0.40065701160022643
+      },
+      {
+        "rank": 10,
         "edge": 13,
         "name": "Суздальский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 37.51143017794886,
-        "extra_min": 0.3111589901130876
-      },
-      {
-        "rank": 8,
-        "edge": 226,
-        "name": "Фестивальная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 37.01492547387665,
-        "extra_min": 0.47296902033955934
-      },
-      {
-        "rank": 9,
-        "edge": 228,
-        "name": "Фестивальная улица",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 37.01492547387665,
-        "extra_min": 0.47296902033955934
-      },
-      {
-        "rank": 10,
-        "edge": 99,
-        "name": "Юбилейная улица",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 36.87839429815018,
-        "extra_min": 0.39701202458141044
+        "person_hours": 37.09140448700252,
+        "extra_min": 0.3076748582312474
       },
       {
         "rank": 11,
-        "edge": 1016,
+        "edge": 1015,
         "name": "Восточная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 34.267071715107825,
-        "extra_min": 0.2801005619033011
+        "person_hours": 34.37529502721482,
+        "extra_min": 0.2809851840497229
       },
       {
         "rank": 12,
-        "edge": 471,
+        "edge": 470,
         "name": "Восточная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 33.72623000367062,
-        "extra_min": 0.2880416677270571
+        "person_hours": 33.83445331577761,
+        "extra_min": 0.28896595791018304
       },
       {
         "rank": 13,
@@ -300,89 +310,89 @@
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 32.367854575750435,
-        "extra_min": 0.3230521264982746
+        "person_hours": 32.59588927664399,
+        "extra_min": 0.32532806032226824
       },
       {
         "rank": 14,
-        "edge": 711,
+        "edge": 710,
         "name": "Суздальский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 31.821034975815913,
-        "extra_min": 0.23064418457015173
+        "person_hours": 30.818318826138942,
+        "extra_min": 0.22337633018158976
       },
       {
         "rank": 15,
-        "edge": 319,
+        "edge": 318,
         "name": "Фестивальная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 28.572026378206616,
-        "extra_min": 0.36508741142147466
+        "person_hours": 29.110281734083486,
+        "extra_min": 0.3719651264270411
       },
       {
         "rank": 16,
-        "edge": 229,
+        "edge": 97,
         "name": "Суздальский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 26.515148091383153,
-        "extra_min": 0.16767162514321898
+        "person_hours": 24.668667785384876,
+        "extra_min": 0.16835852603845447
       },
       {
         "rank": 17,
-        "edge": 231,
+        "edge": 228,
         "name": "Суздальский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 24.262864046981267,
-        "extra_min": 0.17586129733698136
+        "person_hours": 24.668667785384876,
+        "extra_min": 0.16835852603845447
       },
       {
         "rank": 18,
-        "edge": 217,
+        "edge": 216,
         "name": "Юбилейная улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 24.20779905814038,
-        "extra_min": 0.7712702219004515
+        "person_hours": 24.546381418796248,
+        "extra_min": 0.7820575921941095
       },
       {
         "rank": 19,
-        "edge": 207,
+        "edge": 206,
         "name": "Юбилейная улица",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 24.20779905814038,
-        "extra_min": 0.7712702219004515
+        "person_hours": 24.546381418796248,
+        "extra_min": 0.7820575921941095
       },
       {
         "rank": 20,
-        "edge": 305,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
+        "edge": 230,
+        "name": "Суздальский проспект",
+        "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 23.635875499389254,
-        "extra_min": 0.18727917955567322
+        "person_hours": 24.04523642692944,
+        "extra_min": 0.17428389594180532
       }
     ],
     "top_osm_bridge_share": 0.0,
-    "top_trunk_primary_share": 0.25
+    "top_trunk_primary_share": 0.3
   },
   "flows": null
 }

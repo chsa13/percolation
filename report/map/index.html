@@ -280,6 +280,16 @@
     d._nIn = nin;
     d._crit = e.crit ? Float32Array.from(e.crit, v => v / 1000) : new Float32Array(m);
     d._bridge = new Set(e.bridge);
+    // дуги (разрешённые направления) в виде списков смежности — для сильно связных кусков
+    const deg = new Int32Array(d.n + 1);
+    for (let j = 0; j < m; j++) { if (e.dir[j] & 1) deg[e.u[j] + 1]++; if (e.dir[j] & 2) deg[e.v[j] + 1]++; }
+    for (let i = 0; i < d.n; i++) deg[i + 1] += deg[i];
+    const fill = deg.slice(0, d.n), to = new Int32Array(deg[d.n]), road = new Int32Array(deg[d.n]);
+    for (let j = 0; j < m; j++) {
+      if (e.dir[j] & 1) { const a = fill[e.u[j]]++; to[a] = e.v[j]; road[a] = j; }
+      if (e.dir[j] & 2) { const a = fill[e.v[j]]++; to[a] = e.u[j]; road[a] = j; }
+    }
+    d._adj = { st: deg, to, road };
     d._rankOf = {};
     for (const [k, order] of Object.entries(d.orders)) {
       const r = new Int32Array(m).fill(2147483647);
@@ -338,20 +348,13 @@
     const t0 = performance.now();
     const m = d.m, n = d.n, e = d.edges, rank = d._rankOf[state.scen];
     const k = state.mode === 'perc' ? Math.round(state.p * (d.mc || m)) : 0;
-    const parent = new Int32Array(n), size = new Int32Array(n).fill(1);
-    for (let i = 0; i < n; i++) parent[i] = i;
-    const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
     const removed = new Uint8Array(m);
-    for (let j = 0; j < m; j++) {
-      if (rank[j] < k) { removed[j] = 1; continue; }
-      let a = find(e.u[j]), b = find(e.v[j]);
-      if (a === b) continue;
-      if (size[a] < size[b]) [a, b] = [b, a];
-      parent[b] = a; size[a] += size[b];
-    }
+    for (let j = 0; j < m; j++) if (rank[j] < k) removed[j] = 1;
+    // куски = сильно связные компоненты (учтены односторонние улицы: из куска можно и выехать, и вернуться)
+    const root = scc(n, d._adj, removed);
     // размеры кусков считаем только по перекрёсткам внутри участка (буфер за границей — для объездов)
-    const root = new Int32Array(n), cnt = new Map();
-    for (let i = 0; i < n; i++) { root[i] = find(i); if (d._inside[i]) cnt.set(root[i], (cnt.get(root[i]) || 0) + 1); }
+    const cnt = new Map();
+    for (let i = 0; i < n; i++) if (d._inside[i]) cnt.set(root[i], (cnt.get(root[i]) || 0) + 1);
     const ranked = [...cnt.entries()].sort((a, b) => b[1] - a[1]);
     const crank = new Map(ranked.map(([r], i) => [r, i]));
     const has = {};
@@ -367,6 +370,33 @@
     renderPerc(); render(); saveHash();
     if (H.bench) console.log(`bench recompute ${state.unit} k=${k}: ${(performance.now() - t0).toFixed(1)} ms`);
   }
+  // Тарьян без рекурсии: O(перекрёстков + дуг), перекрытые дороги пропускаются
+  function scc(n, adj, removed) {
+    const { st, to, road } = adj;
+    const index = new Int32Array(n).fill(-1), low = new Int32Array(n), comp = new Int32Array(n);
+    const stack = new Int32Array(n), onStack = new Uint8Array(n), cs = new Int32Array(n), ci = new Int32Array(n);
+    let sp = 0, idx = 0, nc = 0;
+    for (let s = 0; s < n; s++) {
+      if (index[s] !== -1) continue;
+      let t = 0; cs[0] = s; ci[0] = st[s]; index[s] = low[s] = idx++; stack[sp++] = s; onStack[s] = 1;
+      while (t >= 0) {
+        const v = cs[t];
+        if (ci[t] < st[v + 1]) {
+          const a = ci[t]++;
+          if (removed[road[a]]) continue;
+          const w = to[a];
+          if (index[w] === -1) { index[w] = low[w] = idx++; stack[sp++] = w; onStack[w] = 1; t++; cs[t] = w; ci[t] = st[w]; }
+          else if (onStack[w] && index[w] < low[v]) low[v] = index[w];
+        } else {
+          if (low[v] === index[v]) { let w; do { w = stack[--sp]; onStack[w] = 0; comp[w] = nc; } while (w !== v); nc++; }
+          t--;
+          if (t >= 0 && low[v] < low[cs[t]]) low[cs[t]] = low[v];
+        }
+      }
+    }
+    return comp;
+  }
+
   // перерисовка: обновляем только массивы цветов и толщин, геометрия уже в видеокарте
   function paintCore() {
     const d = state.data, P = state.perc, S = d._core, e = d.edges, crit = state.mode === 'crit';
@@ -435,6 +465,7 @@
     else if (e.cut && !(e.cut[j] >= 1)) h += `<div class="tt-m">Есть объезды: перекрытие почти незаметно</div>`;
     if (e.flow && e.flow[j] > 0) h += `<div class="tt-m">В час пик: ${fmt(e.flow[j])} машин/ч, загрузка ${fmt(e.vc[j])} %</div>`;
     if (d._bridge.has(j)) h += `<div class="tt-m">Мост</div>`;
+    if (e.dir && e.dir[j] !== 3) h += `<div class="tt-m">Одностороннее движение</div>`;
     return { html: h };
   }
   function getTooltip({ object, layer, index }) {

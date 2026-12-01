@@ -1,0 +1,38 @@
+{
+  "name": "moscow",
+  "query": {
+    "point": [
+      55.7539,
+      37.6208
+    ],
+    "radius_m": 17000
+  },
+  "network_type": "drive_service",
+  "downloaded_at_utc": "2026-12-01T13:11:45+00:00",
+  "osmnx_version": "2.2.0",
+  "source": "pbf",
+  "pbf_url": [
+    "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf",
+    "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow_oblast-latest.osm.pbf"
+  ],
+  "pbf_file": [
+    "moscow-latest.osm.pbf",
+    "moscow_oblast-latest.osm.pbf"
+  ],
+  "pbf_osm_timestamp": "2026-12-01T00:07:19Z",
+  "pbf_file_mtime_utc": "2026-12-01T13:09:20+00:00",
+  "area_km2": 907.92,
+  "download_buffer_m": 3000.0,
+  "n_nodes_raw": 185106,
+  "n_edges_raw": 428651,
+  "license": "© OpenStreetMap contributors, ODbL",
+  "pois_counts": {
+    "home": 79302,
+    "shop": 55748,
+    "office": 7086,
+    "clinic": 3274,
+    "kindergarten": 2807,
+    "school": 1995,
+    "university": 680
+  }
+}
