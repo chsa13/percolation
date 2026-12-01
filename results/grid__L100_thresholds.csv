@@ -1,0 +1,3 @@
+scenario,pc_half,pc_peak,pc_peak_reliable,R
+random,0.49377320261042595,0.5,True,0.5424156666666666
+targeted,0.5630337078651686,0.86,True,0.5924377777777778

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Критичные дороги города — перколяция</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js"></script>
+<script src="data/index.js"></script>
+<style>
+  :root {
+    --bg: #0e1117; --panel: rgba(18, 21, 28, 0.92); --line: #2a2f3a;
+    --text: #e8e8e8; --text2: #9aa0aa; --accent: #fcb045;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  .panel { position: absolute; top: 12px; left: 12px; width: 320px; max-height: calc(100% - 24px);
+    overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px; backdrop-filter: blur(6px); }
+  h1 { font-size: 17px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--text2); font-size: 12px; margin-bottom: 14px; }
+  label.f { display: block; color: var(--text2); font-size: 12px; margin: 12px 0 4px; }
+  select { width: 100%; background: #1b1f28; color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .seg button { flex: 1 1 auto; background: #1b1f28; color: var(--text2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+  .seg button.on { color: #111; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .prow { display: flex; align-items: center; gap: 8px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  #play { background: #1b1f28; color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+    width: 34px; height: 28px; cursor: pointer; font-size: 13px; }
+  .pval { font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+  .stats { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+  .stats div:nth-child(odd) { color: var(--text2); }
+  .stats div:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+  .legend { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text2); }
+  .ramp { height: 10px; border-radius: 3px; margin: 6px 0 2px;
+    background: linear-gradient(90deg, #000004, #320a5e, #781b6c, #bb3754, #ec6824, #fbb41a, #fcffa4); }
+  .ramp-l { display: flex; justify-content: space-between; }
+  .li { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1.5px solid #0e1117; }
+  .bar { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
+  .top { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+  .top ol { margin: 6px 0 0; padding-left: 22px; color: var(--text); }
+  .top li { cursor: pointer; margin: 2px 0; }
+  .top li:hover { color: var(--accent); }
+  .top .m { color: var(--text2); }
+  .note { color: var(--text2); font-size: 11px; margin-top: 10px; }
+  .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text2); }
+  .deck-tooltip { font: 12px/1.45 system-ui, sans-serif !important; background: rgba(14,17,23,.95) !important;
+    border: 1px solid #333; border-radius: 6px; padding: 8px 10px !important; max-width: 300px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Критичные дороги города</h1>
+  <div class="sub">Перколяционный анализ дорожной сети · данные OpenStreetMap</div>
+
+  <label class="f" for="city">Город</label>
+  <select id="city"></select>
+  <label class="f" for="unit">Масштаб</label>
+  <select id="unit"></select>
+
+  <label class="f">Сценарий перекрытий</label>
+  <div class="seg" id="scen"></div>
+
+  <label class="f" for="p">Доля перекрытых дорог p</label>
+  <div class="prow">
+    <button id="play" title="Анимация распада">▶</button>
+    <input id="p" type="range" min="0" max="0.5" step="0.005" value="0">
+    <span class="pval" id="pval">0.00</span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="legend" id="legend"></div>
+  <div class="top" id="top"></div>
+  <div class="note">При p = 0 цвет дороги — её критичность (насколько хуже станет городу, если перекрыть только её).
+    При p &gt; 0 — куски, на которые распалась сеть: светлый — крупнейший, цветные — отрезанные.</div>
+</div>
+
+<script>
+(() => {
+  const UNITS = window.PERCOLATION_UNITS || [];
+  window.PERCOLATION_DATA = window.PERCOLATION_DATA || {};
+  const $ = (id) => document.getElementById(id);
+  if (!UNITS.length) {
+    document.body.insertAdjacentHTML('beforeend', '<div class="empty">Нет данных: запустите python run.py</div>');
+    return;
+  }
+
+  // inferno: тёмные — неважные, ярко-жёлтые — критичные
+  const INFERNO = [[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],[245,125,21],[250,193,39],[252,255,164]];
+  function inferno(t) {
+    t = Math.max(0, Math.min(1, t)) * (INFERNO.length - 1);
+    const i = Math.min(Math.floor(t), INFERNO.length - 2), f = t - i, a = INFERNO[i], b = INFERNO[i + 1];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  }
+  const COMP = [[244,114,48],[0,184,148],[242,166,0],[238,127,172],[37,125,224],[10,172,35],[152,135,239],[235,98,99]];
+  const GIANT = [220,220,220], REMOVED = [110,30,30, 150], LAST_MILE = [70, 76, 90];
+  const POI_STYLE = { school: { c: [127,219,255], name: 'школы' }, clinic: { c: [124,252,154], name: 'поликлиники' } };
+  const fmt = (x, d = 0) => Number(x).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+  const state = { unit: null, data: null, scen: null, p: 0, playing: false, perc: null };
+  // состояние в адресе: index.html#unit=kirishi__city&scen=random&p=0.2 — ссылка на нужный вид для слайда
+  const H = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+  if (H.scen) state.scen = H.scen;
+  if (H.p) state.p = +H.p;
+  function saveHash() {
+    history.replaceState(null, '', '#' + new URLSearchParams({ unit: state.unit, scen: state.scen, p: (+state.p).toFixed(3) }));
+  }
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+    center: [30, 59.9], zoom: 11, attributionControl: { compact: true },
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  const overlay = new deck.MapboxOverlay({ interleaved: false, layers: [], getTooltip });
+  map.addControl(overlay);
+
+  // ---------- выбор участка
+  const cities = [...new Map(UNITS.map(u => [u.city, u.city_title])).entries()];
+  $('city').innerHTML = cities.map(([c, t]) => `<option value="${c}">${t}</option>`).join('');
+  const SCALE_RU = { city: 'весь город', district: 'район', block: 'квартал' };
+  function scaleName(u) {
+    if (u.scale.startsWith('L')) return u.title;
+    const [k, n] = u.scale.split('_');
+    return (SCALE_RU[k] || k) + (n ? ' ' + n : '') + ` · ${fmt(u.m)} дорог`;
+  }
+  function fillUnits(pref) {
+    const c = $('city').value;
+    $('unit').innerHTML = UNITS.filter(u => u.city === c).map(u => `<option value="${u.id}">${scaleName(u)}</option>`).join('');
+    if (pref && UNITS.some(u => u.id === pref && u.city === c)) $('unit').value = pref;
+    loadUnit($('unit').value);
+  }
+  $('city').onchange = () => fillUnits();
+  $('unit').onchange = () => loadUnit($('unit').value);
+
+  function loadUnit(id) {
+    if (window.PERCOLATION_DATA[id]) return setUnit(id);
+    const s = document.createElement('script');
+    s.src = `data/${id}.js`;
+    s.onload = () => setUnit(id);
+    document.head.appendChild(s);
+  }
+
+  function setUnit(id) {
+    const d = window.PERCOLATION_DATA[id];
+    state.unit = id; state.data = d;
+    // предвычисления
+    const e = d.edges;
+    d._mid = e.path.map(p => p[Math.floor(p.length / 2)] && p.length > 2 ? p[Math.floor(p.length / 2)]
+      : [(p[0][0] + p[p.length - 1][0]) / 2, (p[0][1] + p[p.length - 1][1]) / 2]);
+    d._flowMax = e.flow ? Math.max(...e.flow) : 0;
+    d._homes = d.homes.lon.map((lon, i) => ({ i, lon, lat: d.homes.lat[i], node: d.homes.node[i], pop: d.homes.pop[i] }));
+    d._pois = Object.entries(d.pois).flatMap(([t, P]) => P.lon.map((lon, i) => ({ t, lon, lat: P.lat[i], node: P.node[i], name: P.name[i] })));
+    d._roads = e.u.map((_, i) => i);
+    d._totalPop = d.homes.pop.reduce((a, b) => a + b, 0);
+    const scens = Object.keys(d.orders);
+    if (!scens.includes(state.scen)) state.scen = scens[0];
+    $('scen').innerHTML = scens.map(k => `<button data-k="${k}" class="${k === state.scen ? 'on' : ''}">${d.scenario_names[k]}</button>`).join('');
+    $('scen').querySelectorAll('button').forEach(b => b.onclick = () => {
+      state.scen = b.dataset.k;
+      $('scen').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      recompute();
+    });
+    $('p').max = d.p_max;
+    if (state.p > d.p_max) setP(d.p_max);
+    map.fitBounds(d.bounds, { padding: { top: 40, bottom: 40, left: 360, right: 40 }, duration: 600 });
+    renderTop(); renderLegend(); recompute();
+  }
+
+  // ---------- перколяция в браузере (union-find)
+  function recompute() {
+    const d = state.data; if (!d) return;
+    const m = d.m, n = d.n, pos = d.orders[state.scen], k = Math.round(state.p * m);
+    const parent = new Int32Array(n), size = new Int32Array(n).fill(1);
+    for (let i = 0; i < n; i++) parent[i] = i;
+    const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    const removed = new Uint8Array(m);
+    for (let j = 0; j < m; j++) {
+      if (pos[j] < k) { removed[j] = 1; continue; }
+      let a = find(d.edges.u[j]), b = find(d.edges.v[j]);
+      if (a === b) continue;
+      if (size[a] < size[b]) [a, b] = [b, a];
+      parent[b] = a; size[a] += size[b];
+    }
+    const roots = new Map();
+    for (let i = 0; i < n; i++) { const r = find(i); roots.set(r, (roots.get(r) || 0) + 1); }
+    const ranked = [...roots.entries()].sort((a, b) => b[1] - a[1]);
+    const crank = new Map(ranked.map(([r], i) => [r, i]));
+    const root = new Int32Array(n); for (let i = 0; i < n; i++) root[i] = find(i);
+    // куски, где есть каждая опорная точка
+    const has = {};
+    for (const t of d.critical_types) { has[t] = new Set(d.pois[t].node.map(x => root[x])); }
+    const cut = new Uint8Array(d._homes.length); let cutPop = 0;
+    d._homes.forEach((h, i) => {
+      if (d.critical_types.some(t => !has[t].has(root[h.node]))) { cut[i] = 1; cutPop += h.pop; }
+    });
+    state.perc = { k, removed, root, crank, cut, cutPop, giant: ranked[0][1] / n, ncomp: ranked.length };
+    renderStats(); render(); saveHash();
+  }
+
+  // ---------- слои
+  function roadColor(j) {
+    const d = state.data, P = state.perc;
+    if (P.removed[j]) return REMOVED;
+    if (state.p === 0 || P.k === 0) {
+      if (!d.edges.crit) return [180, 180, 180];
+      if (d.edges.lm && d.edges.lm[j]) return LAST_MILE;
+      return inferno(0.08 + 0.92 * d.edges.crit[j]);
+    }
+    const r = P.crank.get(P.root[d.edges.u[j]]);
+    return r === 0 ? GIANT : COMP[(r - 1) % COMP.length];
+  }
+  function roadWidth(j) {
+    const d = state.data;
+    if (state.perc.removed[j]) return 1;
+    if (state.p === 0 && d.edges.lm && d.edges.lm[j]) return 1;
+    if (d._flowMax > 0) return 1 + 7 * Math.sqrt(d.edges.flow[j] / d._flowMax);
+    return 1 + 2.5 * (d.edges.crit ? d.edges.crit[j] : 0);
+  }
+
+  function render() {
+    const d = state.data, P = state.perc, trig = [state.unit, state.scen, P.k];
+    const topSet = new Set(d.top);
+    const layers = [
+      new deck.PathLayer({
+        id: 'top-halo', data: d.top, getPath: j => d.edges.path[j], widthUnits: 'pixels',
+        getWidth: j => roadWidth(j) + 8, getColor: [252, 255, 164, 55], capRounded: true, jointRounded: true,
+        updateTriggers: { getWidth: trig }, visible: P.k === 0,
+      }),
+      new deck.PathLayer({
+        id: 'roads', data: d._roads, getPath: j => d.edges.path[j], widthUnits: 'pixels',
+        getColor: roadColor, getWidth: roadWidth, capRounded: true, jointRounded: true, pickable: true,
+        autoHighlight: true, highlightColor: [255, 255, 255, 120],
+        updateTriggers: { getColor: trig, getWidth: trig },
+      }),
+      new deck.ScatterplotLayer({
+        id: 'homes', data: d._homes, getPosition: h => [h.lon, h.lat], radiusUnits: 'meters',
+        getRadius: h => 6 + 1.2 * Math.sqrt(h.pop), radiusMinPixels: 1, radiusMaxPixels: 6,
+        getFillColor: h => P.cut[h.i] ? [255, 59, 59, 230] : [150, 160, 175, 70],
+        updateTriggers: { getFillColor: trig }, pickable: true,
+      }),
+      new deck.ScatterplotLayer({
+        id: 'pois', data: d._pois, getPosition: x => [x.lon, x.lat], radiusUnits: 'pixels', getRadius: 5,
+        getFillColor: x => POI_STYLE[x.t].c, stroked: true, getLineColor: [14, 17, 23], lineWidthUnits: 'pixels',
+        getLineWidth: 1.5, pickable: true,
+      }),
+      new deck.TextLayer({
+        id: 'top-labels', data: d.top, getPosition: j => d._mid[j], getText: j => String(d.edges.rank_core ? d.edges.rank_core[j] : d.edges.rank[j]),
+        getSize: 12, getColor: [20, 20, 20], fontWeight: 700, background: true, getBackgroundColor: [252, 255, 164, 235],
+        backgroundPadding: [4, 2], fontFamily: 'system-ui, sans-serif', visible: P.k === 0, pickable: false,
+        characterSet: '0123456789',
+      }),
+    ];
+    overlay.setProps({ layers });
+  }
+
+  function getTooltip({ object, layer }) {
+    if (object == null || !layer) return null;
+    const d = state.data;
+    if (layer.id === 'roads') {
+      const j = object, e = d.edges;
+      let h = `<b>${e.name[j]}</b><br>`;
+      if (e.lm && e.lm[j]) h += `<span style="color:#9aa0aa">тупиковый подъезд («последняя миля»), вне рейтинга сети</span><br>`;
+      else if (e.rank_core) h += `Место в рейтинге критичности: <b>${fmt(e.rank_core[j])}</b> из ${fmt(e.n_core)}<br>`;
+      if (e.xmin && e.xmin[j] >= 0) {
+        h += `При перекрытии: +${fmt(e.xmin[j], 1)} мин у тех, кому дальше ехать<br>`;
+        h += `Суммарно +${fmt(e.ph[j], 0)} человеко-часов<br>`;
+        h += `Отрезано жителей: <b>${fmt(e.cut[j])}</b><br>`;
+      } else if (e.rank) h += `<span style="color:#9aa0aa">оценка по Монте-Карло</span><br>`;
+      if (e.flow) h += `Поток: ${fmt(e.flow[j])} авт/ч, загрузка V/C = ${fmt(e.vc[j], 2)}<br>`;
+      h += `<span style="color:#9aa0aa">${e.hw[j]}${e.bridge[j] ? ' · мост' : ''} · ${fmt(e.len[j])} м</span>`;
+      if (state.perc.removed[j]) h += `<br><span style="color:#ff6b6b">перекрыта в этом сценарии</span>`;
+      return { html: h };
+    }
+    if (layer.id === 'homes') return { html: `Жилой дом · ≈${fmt(object.pop)} жит.${state.perc.cut[object.i] ? '<br><span style="color:#ff6b6b">отрезан от школы или поликлиники</span>' : ''}` };
+    if (layer.id === 'pois') return { html: `${object.t === 'school' ? 'Школа' : 'Поликлиника / больница'}${object.name ? ': ' + object.name : ''}` };
+    return null;
+  }
+
+  // ---------- панель
+  function renderStats() {
+    const d = state.data, P = state.perc;
+    const thr = d.thresholds[state.scen];
+    $('stats').innerHTML = [
+      ['Перекрыто дорог', `${fmt(P.k)} из ${fmt(d.m)}`],
+      ['Крупнейший кусок', `${fmt(P.giant * 100, 1)} % перекрёстков`],
+      ['Кусков сети', fmt(P.ncomp)],
+      ['Отрезано жителей', `${fmt(P.cutPop)} (${fmt(100 * P.cutPop / Math.max(d._totalPop, 1), 1)} %)`],
+      ['Порог распада p<sub>c</sub>', thr == null ? '—' : fmt(thr, 2)],
+    ].map(([a, b]) => `<div>${a}</div><div>${b}</div>`).join('');
+  }
+  function renderLegend() {
+    const d = state.data;
+    let h = `<div>Критичность дороги (при p = 0)</div><div class="ramp"></div><div class="ramp-l"><span>неважная</span><span>критичная</span></div>`;
+    h += d.has_flows ? `<div class="li"><span class="bar" style="height:2px;background:#888"></span><span class="bar" style="height:7px;background:#888"></span> толщина — поток машин в час пик</div>`
+                     : `<div class="li"><span class="bar" style="height:2px;background:#888"></span><span class="bar" style="height:5px;background:#888"></span> толщина — критичность</div>`;
+    if (d.edges.lm) h += `<div class="li"><span class="bar" style="height:2px;background:rgb(70,76,90)"></span> тупиковые подъезды (вне рейтинга)</div>`;
+    h += `<div class="li"><span class="bar" style="background:rgb(220,220,220)"></span> крупнейший кусок (p &gt; 0)</div>`;
+    h += `<div class="li"><span class="bar" style="background:rgb(244,114,48)"></span><span class="bar" style="background:rgb(0,184,148)"></span> отрезанные куски</div>`;
+    h += `<div class="li"><span class="bar" style="background:rgb(110,30,30)"></span> перекрытая дорога</div>`;
+    for (const [t, s] of Object.entries(POI_STYLE)) if (d.pois[t]) h += `<div class="li"><span class="dot" style="background:rgb(${s.c})"></span> ${s.name}</div>`;
+    h += `<div class="li"><span class="dot" style="background:#ff3b3b"></span> дом, отрезанный от школы или поликлиники</div>`;
+    $('legend').innerHTML = h;
+  }
+  function renderTop() {
+    const d = state.data, e = d.edges;
+    if (!d.top.length) { $('top').innerHTML = ''; return; }
+    $('top').innerHTML = `<b>Топ-${d.top.length} критичных дорог</b><ol>` + d.top.map(j =>
+      `<li data-j="${j}">${e.name[j]} <span class="m">${e.cut && e.cut[j] >= 1 ? '· отрезает ' + fmt(e.cut[j]) + ' жит.' : e.ph ? '· +' + fmt(e.ph[j]) + ' чел·ч' : ''}</span></li>`).join('') + '</ol>';
+    $('top').querySelectorAll('li').forEach(li => li.onclick = () => {
+      const p = e.path[+li.dataset.j];
+      const lons = p.map(x => x[0]), lats = p.map(x => x[1]);
+      map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
+        { padding: { top: 120, bottom: 120, left: 460, right: 120 }, maxZoom: 16, duration: 700 });
+    });
+  }
+
+  // ---------- слайдер и анимация
+  function setP(v) { state.p = +v; $('p').value = v; $('pval').textContent = (+v).toFixed(2); }
+  $('p').oninput = (ev) => { setP(ev.target.value); recompute(); };
+  $('play').onclick = () => {
+    if (state.playing) { state.playing = false; $('play').textContent = '▶'; return; }
+    state.playing = true; $('play').textContent = '❚❚';
+    const pmax = state.data.p_max, dur = 12000; let t0 = null;
+    if (state.p >= pmax) setP(0);
+    const start = state.p;
+    const step = (ts) => {
+      if (!state.playing) return;
+      if (t0 === null) t0 = ts;
+      const v = Math.min(pmax, start + (ts - t0) / dur * pmax);
+      setP(v.toFixed(3)); recompute();
+      if (v < pmax) requestAnimationFrame(step); else { state.playing = false; $('play').textContent = '▶'; }
+    };
+    requestAnimationFrame(step);
+  };
+
+  // не ждём тайлы подложки: слои deck.gl рисуются сразу
+  const startUnit = UNITS.find(u => u.id === H.unit);
+  if (startUnit) $('city').value = startUnit.city;
+  setP(state.p);
+  fillUnits(H.unit);
+})();
+</script>
+</body>
+</html>

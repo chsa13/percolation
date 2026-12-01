@@ -1,0 +1,212 @@
+# Единый конфиг проекта «Критичные дороги города (перколяция)».
+# Всё, что влияет на результат, задаётся здесь; код берёт значения только отсюда.
+# Любое поле можно переопределить у конкретного города (cities.<город>.<поле>)
+# и у конкретного масштаба (cities.<город>.scales.<масштаб>.<поле>).
+
+seed: 42                 # базовый seed; seed каждого прогона выводится из него детерминированно
+n_jobs: -1               # процессов для Монте-Карло (-1 = все ядра)
+
+paths:
+  data: data             # графы GraphML, точки интереса, дата выгрузки OSM
+  results: results       # parquet с прогонами
+  figures: results/figures
+  map: report/map        # интерактивная карта (index.html + data/*.js)
+  osm_cache: data/cache  # кэш ответов Overpass/Nominatim (в git не идёт)
+
+# drive_service: улицы + дворовые проезды (highway=service без парковок и частных дорог).
+# В российских микрорайонах подъезды к домам — это service; с «drive» от города остаются одни магистрали.
+network_type: drive_service
+
+# Серверы Overpass API для скачивания OSM. При ошибке (429/502/504, таймаут) программа сразу
+# переключается на следующий сервер по кругу, а не ждёт 55 с, как osmnx по умолчанию.
+osm:
+  overpass_urls:
+    - https://maps.mail.ru/osm/tools/overpass/api
+    - https://overpass-api.de/api
+    - https://overpass.private.coffee/api
+    - https://overpass.kumi.systems/api
+  retry_pause_s: 5
+  request_timeout_s: 180      # сколько ждать ответа одного сервера
+  overpass_rate_limit: false   # не спрашивать /status (у зеркал его нет)
+
+# --- Этап 3: сценарии перекрытий ---------------------------------------------
+p_grid: {start: 0.0, stop: 0.5, step: 0.02}   # доля перекрытых дорог
+repeats: 100                                  # повторов на каждое p (у целевой атаки всегда 1)
+scenarios: [random, accidents, repair, weather, targeted]
+scenario_params:
+  repair_chunk: [3, 5]        # ремонт: связный кусок из 3–5 соседних рёбер
+  weather_radius_m: 300       # погода: перекрываем всё в круге этого радиуса
+  accidents_eps: 0.01         # аварии: вероятность ∝ betweenness + eps·среднее (чтобы у всех рёбер был шанс)
+
+# --- Этап 2: точки интереса и население --------------------------------------
+poi:
+  snap_max_dist_m: 300        # точка дальше от дороги не привязывается
+  critical_types: [school, clinic]   # опорные точки для «доли отрезанных жителей»
+  target_types: [school, kindergarten, university, clinic, shop, office]
+population:
+  persons_per_flat: 2.3
+  m2_per_person: 30           # жилой площади на человека
+  living_ratio: 0.7           # доля жилой площади в общей площади этажа
+  default_levels:             # этажность, если нет тега building:levels
+    yes: 3                    # building=yes внутри жилой зоны (landuse=residential)
+    apartments: 5
+    residential: 3
+    dormitory: 4
+    terrace: 2
+    house: 1
+    detached: 1
+    semidetached_house: 1
+    bungalow: 1
+    cabin: 1
+
+# --- Этап 4: метрики ----------------------------------------------------------
+betweenness:
+  weight: travel_time
+  exact_max_nodes: 6000       # больше — считаем по выборке источников
+  samples: 600
+criticality:
+  enabled: true
+  exact_max_edges: 6000       # до стольких рёбер считаем одиночное перекрытие каждого
+  top_k: 500                  # иначе — точно только для топ-500 по betweenness (+ мосты графа)
+  approx_p_max: 0.1           # остальным — оценка по прогонам случайных отказов с p ≤ этого
+  cut_penalty_hours: 1.0      # один отрезанный житель = столько человеко-часов задержки в общем балле
+  top_n: 20
+compare_p: 0.1                # при какой доле перекрытий сравниваем города
+
+# --- Модель потоков (пропускная способность + BPR) ---------------------------
+flows:
+  enabled: false              # включается на уровне масштаба (обычно «район»)
+  method: incremental         # incremental | frank_wolfe
+  incremental_parts: 5
+  fw_max_iter: 40
+  fw_gap: 0.001
+  bpr_alpha: 0.15
+  bpr_beta: 4
+  trips_per_resident: 0.1     # поездок на автомобиле на жителя в утренний час пик
+  gravity_beta_per_min: 0.1   # гравитационная модель: вес цели × exp(-beta·время)
+  max_zones: 150              # дома и цели укрупняем до стольких зон (k-means)
+  attraction:                 # «притягательность» цели утром
+    office: 10
+    shop: 3
+    school: 5
+    kindergarten: 3
+    university: 8
+    clinic: 2
+  lanes_per_direction:        # если нет тега lanes
+    motorway: 3
+    trunk: 2
+    primary: 2
+    secondary: 2
+    tertiary: 1
+    default: 1
+  lane_capacity:              # авт/ч на полосу; ориентиры из плана (1500–1800 магистрали, 600–900 улицы)
+    motorway: 1800
+    trunk: 1700
+    primary: 1500
+    secondary: 1200
+    tertiary: 900
+    unclassified: 600
+    residential: 600
+    living_street: 300
+    service: 400
+    default: 600
+  scenario_p: [0.0, 0.02, 0.05, 0.1, 0.15, 0.2]
+  scenario_repeats: 10
+  scenarios: [random, accidents, repair, weather]
+  critical_top_k: 30          # для скольких самых загруженных рёбер считаем «критичность по потокам»
+
+# --- Масштабы по умолчанию ---------------------------------------------------
+# Участки одного масштаба — круги одного радиуса во всех городах (правило сравнения).
+# centers: auto — k-means по перекрёсткам (разные части города), или список [lat, lon].
+default_scales:
+  block:    {radius_m: 500,  centers: auto, n_centers: 3}
+  district: {radius_m: 1500, centers: auto, n_centers: 2, flows: {enabled: true}}
+  city:     {}                # весь загруженный город
+
+# --- Города -------------------------------------------------------------------
+cities:
+  grid:
+    enabled: true
+    kind: grid                # эталон: квадратная решётка, порог связей 0,5
+    title: Решётка
+    color: "#8c8c8c"
+    sizes: [20, 50, 100]
+    spacing_m: 100
+    p_grid: {start: 0.0, stop: 0.9, step: 0.02}
+    repeats: 60
+    scenarios: [random, targeted]
+    criticality: {enabled: false}
+
+  kirishi:
+    enabled: true
+    title: Кириши
+    type: малый город
+    color: "#00b894"
+    place: "Кириши, Ленинградская область, Россия"
+    population_total: 49600   # ≈ перепись 2021; уточнить по Росстату
+    scales:
+      district: {flows: {enabled: true}}
+      city:     {flows: {enabled: true}}
+
+  vladimir:
+    enabled: false
+    title: Владимир
+    type: малый / средний город
+    color: "#f2a600"
+    place: "Владимир, Россия"
+    population_total: 340000
+    scales:
+      block:    {centers: [[56.1285, 40.4066], [56.1420, 40.3950], [56.1500, 40.4550]]}
+      district: {centers: [[56.1300, 40.4000]], n_centers: 1}
+
+  moscow:
+    enabled: false
+    title: Москва
+    type: радиально-кольцевой
+    color: "#257de0"
+    point: [55.7539, 37.6208] # «внутри МКАД» ≈ круг 17 км от центра
+    radius_m: 17000
+    population_total: 10500000
+    repeats: 30
+    scales:
+      block:    {centers: [[55.7600, 37.6180], [55.7300, 37.5800], [55.7900, 37.6800]]}
+      district: {centers: [[55.7520, 37.6175], [55.7000, 37.5300]]}
+      city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
+
+  spb:
+    enabled: false
+    title: Санкт-Петербург
+    type: сетка, реки и мосты
+    color: "#f47230"
+    point: [59.9390, 30.3158] # «в пределах КАД» ≈ круг 14 км от Дворцовой
+    radius_m: 14000
+    population_total: 5600000
+    repeats: 30
+    scales:
+      block:    {centers: [[59.9418, 30.2780], [59.9300, 30.3500], [59.9600, 30.3150]]}  # Васильевский, центр, Петроградка
+      district: {centers: [[59.9400, 30.3000], [59.9200, 30.3400]]}                   # центр с островами
+      city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
+
+  novosibirsk:
+    enabled: false
+    title: Новосибирск
+    type: город на двух берегах
+    color: "#ee7fac"
+    place: "Новосибирск, Россия"
+    population_total: 1630000
+    repeats: 30
+    scales:
+      block:    {centers: [[55.0300, 82.9200], [55.0000, 82.9300]]}
+      district: {centers: [[55.0130, 82.9300]], n_centers: 1}   # у Октябрьского моста
+      city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
+
+  barcelona:
+    enabled: false
+    title: Барселона (Эшампле)
+    type: регулярная сетка
+    color: "#6a4ce2"
+    point: [41.3917, 2.1649]
+    radius_m: 2500
+    scales:
+      block:    {centers: [[41.3917, 2.1649], [41.3880, 2.1590], [41.3960, 2.1700]]}
+      district: {centers: [[41.3917, 2.1649]], n_centers: 1}

@@ -1,0 +1,86 @@
+{
+  "id": "grid__L20",
+  "city": "grid",
+  "scale": "L20",
+  "scale_kind": "grid",
+  "title": "Решётка 20×20",
+  "city_title": "Решётка",
+  "city_type": "",
+  "color": "#8c8c8c",
+  "center": null,
+  "radius_m": null,
+  "grid_size": 20,
+  "stats": {
+    "n_nodes": 400,
+    "n_edges": 760,
+    "length_km": 76.0,
+    "area_km2": 3.61,
+    "road_density_km_km2": 21.053,
+    "node_density_km2": 110.8,
+    "mean_degree": 3.8,
+    "dead_end_share": 0.0,
+    "meshedness": 0.4541,
+    "cyclomatic": 361,
+    "graph_bridges": 0,
+    "graph_bridges_share": 0.0,
+    "graph_bridges_km": 0.0,
+    "osm_bridges": 0,
+    "population": 40000,
+    "home_nodes": 400,
+    "poi_school": 4,
+    "poi_kindergarten": 4,
+    "poi_clinic": 1,
+    "poi_shop": 8,
+    "poi_office": 4
+  },
+  "osm": {},
+  "settings": {
+    "repeats": 60,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.9,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "random",
+      "pc_half": 0.4985442435775452,
+      "pc_peak": 0.52,
+      "pc_peak_reliable": true,
+      "R": 0.561751388888889
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.668888888888889,
+      "pc_peak": 0.8,
+      "pc_peak_reliable": true,
+      "R": 0.6265555555555556
+    }
+  ],
+  "at_p": {
+    "random": {
+      "S": 0.9995833333333334,
+      "dL": 0.034347164521087215,
+      "dT": 0.034347164521087215,
+      "iso_any": 0.0004166666666666667
+    },
+    "targeted": {
+      "S": 0.94,
+      "dL": 0.048193679764688246,
+      "dT": 0.048193679764688246,
+      "iso_any": 0.06
+    }
+  },
+  "iso_max_step": {
+    "random": 0.15608333333333335,
+    "targeted": 0.78
+  },
+  "flows": null
+}

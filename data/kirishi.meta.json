@@ -1,0 +1,24 @@
+{
+  "name": "kirishi",
+  "query": {
+    "place": "Кириши, Ленинградская область, Россия",
+    "osm_display_name": "Kirishi, Киришское городское поселение, Kirishsky District, Leningrad Oblast, Northwestern Federal District, Russia"
+  },
+  "network_type": "drive_service",
+  "downloaded_at_utc": "2026-12-01T09:36:38+00:00",
+  "osmnx_version": "2.2.0",
+  "overpass_url": "https://maps.mail.ru/osm/tools/overpass/api",
+  "area_km2": 30.245,
+  "n_nodes_raw": 2726,
+  "n_edges_raw": 6623,
+  "license": "© OpenStreetMap contributors, ODbL",
+  "pois_counts": {
+    "home": 683,
+    "shop": 280,
+    "office": 36,
+    "kindergarten": 20,
+    "school": 10,
+    "clinic": 8,
+    "university": 2
+  }
+}

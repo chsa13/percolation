@@ -1,0 +1,115 @@
+"""Санити-чеки: эталонная решётка, мост к острову, воспроизводимость сценариев, сверка метрик."""
+import networkx as nx
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import graph as gr
+from src import poi
+from src.metrics import Evaluator, evaluate, find_threshold, summarize, thresholds
+from src.network import Network
+from src.scenarios import KINDS, n_remove, removal_order, scenario, scenario_graph
+from src.simulate import run_monte_carlo
+
+
+def grid_net(L=12, seed=0):
+    G = gr.make_grid(L)
+    pts = poi.grid_pois(G, seed)
+    net = Network.build(G, pts, f"grid{L}")
+    net.compute_betweenness()
+    return net, pts
+
+
+def island_net():
+    """Две решётки 4×4, соединённые единственным мостом; школа и поликлиника только на «материке»."""
+    A = gr.make_grid(4)
+    B = nx.relabel_nodes(gr.make_grid(4), lambda x: x + 16)
+    for n in B.nodes:
+        B.nodes[n]["x"] += 0.01
+        B.nodes[n]["osmid"] = n
+    G = nx.union(A, B)
+    G.add_edge(3, 16, length=100.0, travel_time=9.0, speed_kph=40.0, highway="primary", name="Мост",
+               ref="", lanes=2.0, oneway=False, bridge=True, tunnel=False,
+               coords=[(G.nodes[3]["x"], G.nodes[3]["y"]), (G.nodes[16]["x"], G.nodes[16]["y"])])
+    homes = pd.DataFrame({"node": list(range(32)), "pop": 10.0, "lon": 0.0, "lat": 0.0})
+    tg = {t: pd.DataFrame({"node": [0], "lon": [0.0], "lat": [0.0], "name": [t]}) for t in ("school", "clinic")}
+    net = Network.build(G, {"homes": homes, "targets": tg}, "island")
+    net.compute_betweenness()
+    return net
+
+
+def test_grid_threshold_near_half():
+    net, _ = grid_net(40)
+    p = np.round(np.arange(0.3, 0.71, 0.02), 3)
+    df, _ = run_monte_carlo(net, ["random"], p, repeats=30, seed=1, n_jobs=1)
+    thr = thresholds(summarize(df)).set_index("scenario").loc["random"]
+    assert abs(thr["pc_peak"] - 0.5) <= 0.06
+    assert abs(thr["pc_half"] - 0.5) <= 0.08
+
+
+def test_single_bridge_cuts_island():
+    net = island_net()
+    bridge = int(np.flatnonzero(net.edge_attr["name"] == "Мост")[0])
+    assert bridge in set(net.graph_bridges().tolist())
+    r = Evaluator(net).evaluate([bridge])
+    assert r["iso_any"] == pytest.approx(0.5)          # половина жителей на острове
+    assert r["S"] == pytest.approx(0.5)
+    assert r["cut_people"] == pytest.approx(160)
+
+
+def test_scenarios_reproducible_and_nested():
+    net, _ = grid_net(15)
+    for kind in KINDS:
+        a = removal_order(net, kind, seed=7, rep=3, limit=net.m // 2)
+        b = removal_order(net, kind, seed=7, rep=3, limit=net.m // 2)
+        assert np.array_equal(a, b), kind
+        assert len(np.unique(a)) == len(a), kind
+        s1 = scenario(net, kind, 0.1, seed=7, rep=3)
+        s2 = scenario(net, kind, 0.2, seed=7, rep=3)
+        assert len(s1) == n_remove(net.m, 0.1)
+        assert set(s1) <= set(s2), kind
+    assert not np.array_equal(removal_order(net, "random", 7, 0), removal_order(net, "random", 7, 1))
+
+
+def test_repair_chunks_are_connected():
+    net, _ = grid_net(15)
+    order = removal_order(net, "repair", seed=1, params={"repair_chunk": [5, 5]}, limit=5)
+    H = nx.Graph([tuple(net.edges[e]) for e in order])
+    assert nx.is_connected(H)
+
+
+def test_fast_metrics_match_networkx_reference():
+    net, pts = grid_net(10)
+    ev = Evaluator(net, ("school", "clinic"))
+    removed = scenario(net, "random", 0.25, seed=3)
+    fast = ev.evaluate(removed)
+    pairs = {"homes": dict(zip(net.home_nodes.tolist(), net.home_pop.tolist())),
+             "targets": {t: net.targets[t].tolist() for t in net.targets}}
+    ref = evaluate(net.G, scenario_graph(net, "random", 0.25, seed=3), pairs)
+    for k in ("S", "S2", "dL", "dT", "iso_any"):
+        assert fast[k] == pytest.approx(ref[k], rel=1e-9, abs=1e-12), k
+
+
+def test_threshold_helper():
+    p = np.linspace(0, 1, 11)
+    S = 1 - p
+    S2 = np.exp(-((p - 0.6) ** 2) / 0.01)
+    t = find_threshold(p, S, S2)
+    assert t["pc_half"] == pytest.approx(0.5)
+    assert t["pc_peak"] == pytest.approx(0.6)
+
+
+def test_flows_conservation_and_bpr():
+    from src.flows import FlowModel
+
+    net, _ = grid_net(8)
+    cfg = {"method": "incremental", "incremental_parts": 4, "fw_max_iter": 20, "fw_gap": 1e-3,
+           "bpr_alpha": 0.15, "bpr_beta": 4, "trips_per_resident": 0.1, "gravity_beta_per_min": 0.1,
+           "max_zones": 30, "attraction": {"office": 10, "shop": 3, "school": 5},
+           "lanes_per_direction": {"default": 1}, "lane_capacity": {"default": 600}}
+    m = FlowModel(net, cfg)
+    r = m.assign()
+    assert r["lost_trips"] == pytest.approx(0)
+    assert np.all(r["time"] >= net.travel_time - 1e-9)
+    fw = m.assign(method="frank_wolfe")
+    assert fw["vehicle_hours"] <= r["vehicle_hours"] * 1.05     # равновесие не хуже инкрементальной

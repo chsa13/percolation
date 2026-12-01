@@ -1,0 +1,205 @@
+"""Этап 4. Считаем последствия: метрики перколяции и доступности.
+
+Все метрики взвешены жителями. «Пара» = дом → ближайшая цель данного типа. После перекрытия
+житель идёт к ближайшей ДОСТУПНОЙ цели того же типа (если ближайшая школа отрезана, а другая
+доступна — он не отрезан, но путь вырос). Недостижимые пары в рост пути не входят,
+а считаются отдельно как отрезанные.
+
+  ΔL(p) = Σ w_i d'_i / Σ w_i d_i − 1          по парам, достижимым после перекрытия (длина)
+  ΔT(p) — то же по времени в пути (travel_time)
+  I(p)  = Σ w_i [d'_i = ∞] / Σ w_i             доля отрезанных жителей (по типу и «хоть от одной опорной»)
+  S(p), S2(p) — доли узлов в крупнейшей и второй компонентах; порог p_c по S < 0,5 и по пику S2
+"""
+from __future__ import annotations
+
+import networkx as nx
+import numpy as np
+import pandas as pd
+
+WEIGHTS = ("length", "travel_time")
+
+
+class Evaluator:
+    """Быстрый подсчёт метрик для множества перекрытых рёбер (igraph, Дейкстра от виртуального
+    источника «все цели типа t» — одна Дейкстра на тип и вес)."""
+
+    def __init__(self, net, critical_types=("school", "clinic"), base: dict | None = None):
+        self.net = net
+        self.types = list(net.targets)
+        self.critical = [t for t in critical_types if t in net.targets]
+        self.pop = net.home_pop
+        self.total = float(self.pop.sum())
+        self.base = base if base is not None else self._distances(net.g_aug)
+
+    def _distances(self, ga: dict) -> dict:
+        out = {}
+        tgt = self.net.home_nodes.tolist()
+        for t in self.types:
+            for w in WEIGHTS:
+                out[(t, w)] = np.array(ga[t].distances(source=[self.net.virt[t]], target=tgt, weights=w)[0])
+        return out
+
+    def graphs(self, removed):
+        """(граф реальных рёбер, {тип: расширенный граф}) после перекрытия."""
+        keep = np.ones(self.net.m, dtype=bool)
+        if len(removed):
+            keep[np.asarray(removed, dtype=np.int64)] = False
+        kept = np.flatnonzero(keep).tolist()
+        gr = self.net.g.subgraph_edges(kept, delete_vertices=False)
+        ga = {t: self.net.g_aug[t].subgraph_edges(kept + self.net.virtual_eids[t].tolist(), delete_vertices=False)
+              for t in self.types}
+        return gr, ga
+
+    def evaluate(self, removed) -> dict:
+        net = self.net
+        gr, ga = self.graphs(removed)
+        sizes = sorted(gr.connected_components().sizes(), reverse=True)
+        row = {
+            "S": sizes[0] / net.n,
+            "S2": (sizes[1] / net.n) if len(sizes) > 1 else 0.0,
+            "n_comp": len(sizes),
+        }
+        if not self.types or self.total == 0:
+            return row
+        dist = self._distances(ga)
+        num = {w: 0.0 for w in WEIGHTS}
+        den = {w: 0.0 for w in WEIGHTS}
+        cut_any = np.zeros(len(self.pop), dtype=bool)
+        extra_s = 0.0          # Σ w·Δt, с
+        affected_w = 0.0       # Σ w по поездкам, ставшим дольше
+        affected_home = np.zeros(len(self.pop), dtype=bool)
+        for t in self.types:
+            for w in WEIGHTS:
+                d0, d1 = self.base[(t, w)], dist[(t, w)]
+                ok = np.isfinite(d1) & np.isfinite(d0)
+                n_ = float(self.pop[ok] @ d1[ok])
+                d_ = float(self.pop[ok] @ d0[ok])
+                num[w] += n_
+                den[w] += d_
+                key = "dL" if w == "length" else "dT"
+                row[f"{key}_{t}"] = n_ / d_ - 1 if d_ > 0 else 0.0
+                if w == "travel_time":
+                    delta = np.where(ok, d1 - d0, 0.0)
+                    hit = delta > 1.0
+                    extra_s += float(self.pop @ delta)
+                    affected_w += float(self.pop[hit].sum())
+                    affected_home |= hit
+            cut = ~np.isfinite(dist[(t, "length")])
+            row[f"iso_{t}"] = float(self.pop[cut].sum()) / self.total
+            if t in self.critical:
+                cut_any |= cut
+        row["dL"] = num["length"] / den["length"] - 1 if den["length"] > 0 else 0.0
+        row["dT"] = num["travel_time"] / den["travel_time"] - 1 if den["travel_time"] > 0 else 0.0
+        row["iso_any"] = float(self.pop[cut_any].sum()) / self.total
+        row["cut_people"] = float(self.pop[cut_any].sum())
+        row["person_hours"] = extra_s / 3600            # +человеко-часов (по одной поездке к каждому типу цели)
+        row["affected_people"] = float(self.pop[affected_home].sum())
+        row["extra_min"] = extra_s / affected_w / 60 if affected_w > 0 else 0.0   # мин на «задетую» поездку
+        return row
+
+    def cut_homes(self, removed) -> np.ndarray:
+        """Маска домов (по net.home_nodes), отрезанных хотя бы от одной опорной точки."""
+        _, ga = self.graphs(removed)
+        dist = self._distances(ga)
+        cut = np.zeros(len(self.pop), dtype=bool)
+        for t in self.critical:
+            cut |= ~np.isfinite(dist[(t, "length")])
+        return cut
+
+
+def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=("school", "clinic")) -> dict:
+    """Эталонная (медленная, networkx) реализация тех же метрик — для проверки быстрой версии
+    и для работы с графами напрямую в ноутбуках.
+
+    pairs = {"homes": {узел: жители}, "targets": {тип: [узлы]}}.
+    """
+    homes = pairs["homes"]
+    pop = np.array(list(homes.values()), dtype=float)
+    nodes = list(homes)
+    comps = sorted((len(c) for c in nx.connected_components(G_after)), reverse=True)
+    n = G_before.number_of_nodes()
+    row = {"S": comps[0] / n, "S2": comps[1] / n if len(comps) > 1 else 0.0, "n_comp": len(comps)}
+    num = {w: 0.0 for w in WEIGHTS}
+    den = {w: 0.0 for w in WEIGHTS}
+    cut_any = np.zeros(len(nodes), dtype=bool)
+    for t, tnodes in pairs["targets"].items():
+        if not len(tnodes):
+            continue
+        for w in WEIGHTS:
+            before = nx.multi_source_dijkstra_path_length(G_before, set(tnodes), weight=w)
+            after = nx.multi_source_dijkstra_path_length(G_after, set(tnodes), weight=w)
+            d0 = np.array([before.get(x, np.inf) for x in nodes])
+            d1 = np.array([after.get(x, np.inf) for x in nodes])
+            ok = np.isfinite(d0) & np.isfinite(d1)
+            num[w] += pop[ok] @ d1[ok]
+            den[w] += pop[ok] @ d0[ok]
+            if w == "length":
+                cut = ~np.isfinite(d1)
+                row[f"iso_{t}"] = pop[cut].sum() / pop.sum()
+                if t in critical_types:
+                    cut_any |= cut
+    row["dL"] = num["length"] / den["length"] - 1
+    row["dT"] = num["travel_time"] / den["travel_time"] - 1
+    row["iso_any"] = pop[cut_any].sum() / pop.sum()
+    return row
+
+
+# --------------------------------------------------------------------------- статистика
+
+METRICS = ("S", "S2", "dL", "dT", "iso_any")
+
+
+def summarize(df: pd.DataFrame, by=("scenario", "p"), metrics=None) -> pd.DataFrame:
+    """Среднее и 95 % доверительный интервал (нормальное приближение) по повторам."""
+    metrics = [c for c in (metrics or df.columns) if c not in (*by, "rep") and pd.api.types.is_numeric_dtype(df[c])]
+    g = df.groupby(list(by))[metrics]
+    mean, std, cnt = g.mean(), g.std(ddof=1).fillna(0.0), g.count()
+    half = 1.96 * std / np.sqrt(cnt.clip(lower=1))
+    out = []
+    for c in metrics:
+        part = pd.DataFrame({"metric": c, "mean": mean[c], "lo": mean[c] - half[c],
+                             "hi": mean[c] + half[c], "n": cnt[c]})
+        out.append(part.reset_index())
+    return pd.concat(out, ignore_index=True)
+
+
+def wide(summary: pd.DataFrame, metric: str) -> pd.DataFrame:
+    return summary[summary["metric"] == metric].sort_values(["scenario", "p"])
+
+
+def find_threshold(p: np.ndarray, S: np.ndarray, S2: np.ndarray) -> dict:
+    """Порог перколяции двумя способами:
+    pc_half — где средний S впервые падает ниже 0,5 (линейная интерполяция);
+    pc_peak — где максимален средний размер второй компоненты (классический признак перехода)."""
+    p, S, S2 = map(np.asarray, (p, S, S2))
+    pc_half = float("nan")
+    below = np.flatnonzero(S < 0.5)
+    if len(below):
+        i = below[0]
+        if i == 0:
+            pc_half = float(p[0])
+        else:
+            pc_half = float(p[i - 1] + (S[i - 1] - 0.5) * (p[i] - p[i - 1]) / (S[i - 1] - S[i]))
+    j = int(np.argmax(S2))
+    pc_peak = float(p[j]) if S2[j] > 0 else float("nan")
+    # интегральная устойчивость R = средний S на интервале p (Schneider et al., PNAS 2011)
+    auc = float(np.trapezoid(S, p) / (p[-1] - p[0])) if len(p) > 1 else float("nan")
+    return {"pc_half": pc_half, "pc_peak": pc_peak, "pc_peak_reliable": bool(0 < j < len(p) - 1),
+            "R": auc}
+
+
+def thresholds(summary: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for kind in summary["scenario"].unique():
+        s = wide(summary[summary["scenario"] == kind], "S")
+        s2 = wide(summary[summary["scenario"] == kind], "S2")
+        rows.append({"scenario": kind, **find_threshold(s["p"].to_numpy(), s["mean"].to_numpy(),
+                                                        s2["mean"].to_numpy())})
+    return pd.DataFrame(rows)
+
+
+def value_at(summary: pd.DataFrame, metric: str, scenario: str, p: float) -> float:
+    s = summary[(summary["metric"] == metric) & (summary["scenario"] == scenario)].sort_values("p")
+    if s.empty:
+        return float("nan")
+    return float(np.interp(p, s["p"], s["mean"]))
