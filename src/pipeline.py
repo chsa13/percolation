@@ -30,27 +30,15 @@ from .simulate import run_monte_carlo
 
 log = logging.getLogger(__name__)
 
-CITY_STAGES = ("download", "simulate", "criticality", "flows", "plots", "map")
+CITY_STAGES = ("download", "simulate", "criticality", "flows", "plots", "map", "sample")
 ALL_STAGES = CITY_STAGES + ("compare",)
 
 
 # --------------------------------------------------------------------------- участки
 
-def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=None):
-    """Генератор (Unit, Network, points) для всех масштабов города."""
+def load_city_context(cfg: dict, city: str, force_download: bool = False) -> dict:
+    """Граф города (с запасом за границей), точки интереса, граница и множитель населения."""
     ccfg = cfg["cities"][city]
-    seed = int(cfg["seed"])
-    if ccfg.get("kind") == "grid":
-        s = city_settings(cfg, city)
-        for L in ccfg["sizes"]:
-            unit = Unit(city, f"L{L}", "grid", s, ccfg, grid_size=int(L))
-            if only_scales and unit.scale not in only_scales and "grid" not in only_scales:
-                continue
-            G = gr.make_grid(int(L), float(ccfg.get("spacing_m", 100)))
-            pts = poi.grid_pois(G, seed)
-            yield unit, Network.build(G, pts, unit.id), pts
-        return
-
     data = path_of(cfg, "data")
     cache = path_of(cfg, "osm_cache")
     gr.configure_osm(cfg.get("osm"))
@@ -84,6 +72,29 @@ def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=
     pois_meta.write_text(str(dl_buffer))
     area = ({"center": point, "radius_m": radius} if point is not None else {"polygon": boundary})
     factor = poi.population_factor(pois, s0, ccfg.get("population_total"), **area)
+
+    return {"G_city": G_city, "pois": pois, "boundary": boundary, "factor": factor, "area": area,
+            "meta": meta, "specs": specs, "point": point, "radius": radius, "settings": s0}
+
+
+def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=None, ctx: dict | None = None):
+    """Генератор (Unit, Network, points) для всех масштабов города."""
+    ccfg = cfg["cities"][city]
+    seed = int(cfg["seed"])
+    if ccfg.get("kind") == "grid":
+        s = city_settings(cfg, city)
+        for L in ccfg["sizes"]:
+            unit = Unit(city, f"L{L}", "grid", s, ccfg, grid_size=int(L))
+            if only_scales and unit.scale not in only_scales and "grid" not in only_scales:
+                continue
+            G = gr.make_grid(int(L), float(ccfg.get("spacing_m", 100)))
+            pts = poi.grid_pois(G, seed)
+            yield unit, Network.build(G, pts, unit.id), pts
+        return
+
+    ctx = ctx or load_city_context(cfg, city, force_download)
+    G_city, pois, boundary, factor = ctx["G_city"], ctx["pois"], ctx["boundary"], ctx["factor"]
+    area, meta, specs, point, radius = ctx["area"], ctx["meta"], ctx["specs"], ctx["point"], ctx["radius"]
 
     for name, spec in specs.items():
         s = scale_settings(cfg, city, spec)
@@ -340,8 +351,13 @@ def run_city(cfg: dict, city: str, stages=CITY_STAGES, n_jobs: int = -1, force_d
              only_scales=None):
     infos = []
     grid_summaries = {}
-    for unit, net, pts in build_units(cfg, city, force_download, only_scales):
-        if stages == ("download",):
+    if not stages:                          # например, только compare: город грузить не нужно
+        return infos
+    is_grid = cfg["cities"][city].get("kind") == "grid"
+    ctx = None if is_grid else load_city_context(cfg, city, force_download)   # город грузится один раз
+    unit_stages = tuple(x for x in stages if x != "sample")
+    for unit, net, pts in (build_units(cfg, city, force_download, only_scales, ctx=ctx) if unit_stages else []):
+        if unit_stages == ("download",):
             log.info("%s: %d узлов, %d рёбер", unit.id, net.n, net.m)
             continue
         info = process_unit(cfg, unit, net, pts, stages, n_jobs)
@@ -350,6 +366,10 @@ def run_city(cfg: dict, city: str, stages=CITY_STAGES, n_jobs: int = -1, force_d
             p = path_of(cfg, "results") / f"{unit.id}_summary.parquet"
             if p.exists():
                 grid_summaries[unit.grid_size] = pd.read_parquet(p)
+    if "sample" in stages and not is_grid and (cfg.get("sample") or {}).get("enabled"):
+        from .sample import run_samples
+
+        run_samples(cfg, city, ctx, n_jobs)
     if grid_summaries and "plots" in stages:
         peaks = plots.grid_validation(grid_summaries, path_of(cfg, "figures") / "grid_validation.png")
         (path_of(cfg, "results") / "grid_validation.json").write_text(

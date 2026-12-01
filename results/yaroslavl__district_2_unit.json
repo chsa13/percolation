@@ -1,0 +1,423 @@
+{
+  "id": "yaroslavl__district_2",
+  "city": "yaroslavl",
+  "scale": "district_2",
+  "scale_kind": "district",
+  "title": "Ярославль, район 2",
+  "city_title": "Ярославль",
+  "city_type": "средний город на Волге и Которосли",
+  "color": "#008a17",
+  "center": [
+    57.696146,
+    39.784029
+  ],
+  "radius_m": 1500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 1054,
+    "n_edges": 1346,
+    "oneway_share": 0.0394,
+    "length_km": 104.428,
+    "area_km2": 7.0686,
+    "road_density_km_km2": 14.774,
+    "node_density_km2": 149.11,
+    "mean_degree": 2.5541,
+    "dead_end_share": 0.0972,
+    "meshedness": 0.1393,
+    "cyclomatic": 293,
+    "graph_bridges": 283,
+    "graph_bridges_share": 0.2103,
+    "graph_bridges_km": 21.105,
+    "osm_bridges": 0,
+    "closable_edges": 400,
+    "buffer_nodes": 1014,
+    "population": 61270,
+    "home_nodes": 411,
+    "poi_school": 26,
+    "poi_kindergarten": 45,
+    "poi_university": 9,
+    "poi_clinic": 17,
+    "poi_shop": 701,
+    "poi_office": 28
+  },
+  "osm": {
+    "name": "yaroslavl",
+    "query": {
+      "place": "Ярославль, Россия",
+      "osm_display_name": "Yaroslavl, Yaroslavl Oblast, Central Federal District, 150000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:32:41+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf",
+    "pbf_file": "yaroslavl_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:10:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:32:32+00:00",
+    "area_km2": 214.884,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 21584,
+    "n_edges_raw": 53462,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.2946876932591218,
+      "pc_peak": 0.3,
+      "pc_peak_reliable": true,
+      "R": 0.6375592030360532
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.4450527009222662,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7634172675521822
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.45081272084805657,
+      "pc_peak": 0.44,
+      "pc_peak_reliable": true,
+      "R": 0.7699292220113853
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.193,
+      "pc_peak": 0.18,
+      "pc_peak_reliable": true,
+      "R": 0.5544402277039847
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8386455407969639
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9306356736242885,
+      "dL": 0.2439741106637367,
+      "dT": 0.3275969646287203,
+      "iso_any": 0.07599347920953849
+    },
+    "random": {
+      "S": 0.9598292220113852,
+      "dL": 0.15340168781549435,
+      "dT": 0.20276452304985873,
+      "iso_any": 0.03768707419039578
+    },
+    "repair": {
+      "S": 0.9541935483870968,
+      "dL": 0.09618207683521035,
+      "dT": 0.11529617835187299,
+      "iso_any": 0.04495981597647286
+    },
+    "targeted": {
+      "S": 0.8766603415559773,
+      "dL": 0.13783281355341193,
+      "dT": 0.17141228909428818,
+      "iso_any": 0.14224760931119718
+    },
+    "weather": {
+      "S": 0.9533206831119544,
+      "dL": 0.05715448694847872,
+      "dT": 0.06878720764255258,
+      "iso_any": 0.037781997192915084
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.06253548680078552,
+    "random": 0.04480487953908305,
+    "repair": 0.04898724770095858,
+    "targeted": 0.2943356403718259,
+    "weather": 0.030043556324688914
+  },
+  "criticality": {
+    "n_exact": 400,
+    "last_mile_edges": 566,
+    "max_single_cut_people": 4435.590452478294,
+    "max_single_cut_share": 0.07239433317516421,
+    "max_single_cut_share_incl_last_mile": 0.07239433317516421,
+    "edges_cutting_anyone": 9,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 684,
+        "name": "Тутаевское шоссе",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 4435.590452478294,
+        "person_hours": 50.34865391391939,
+        "extra_min": 0.4925750108358419
+      },
+      {
+        "rank": 2,
+        "edge": 2156,
+        "name": "Пашуковская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3813.7100588817457,
+        "person_hours": 1.03362533185348,
+        "extra_min": 0.2684236132800591
+      },
+      {
+        "rank": 3,
+        "edge": 2184,
+        "name": "Брагинская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3582.666600545973,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 4,
+        "edge": 542,
+        "name": "Спасская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1591.5033980503197,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 5,
+        "edge": 159,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1317.5362307907642,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 6,
+        "edge": 1832,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 855.186558778804,
+        "person_hours": 1.727986481193561,
+        "extra_min": 0.18956564627446887
+      },
+      {
+        "rank": 7,
+        "edge": 1719,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 826.9691386346881,
+        "person_hours": 1.497257430621139,
+        "extra_min": 0.1731891681190218
+      },
+      {
+        "rank": 8,
+        "edge": 1390,
+        "name": "23-я линия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 585.3196869459717,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 9,
+        "edge": 528,
+        "name": "улица Панина — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 482.0401902840577,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 10,
+        "edge": 531,
+        "name": "Тутаевское шоссе",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 381.45266130833227,
+        "extra_min": 0.5865303202578706
+      },
+      {
+        "rank": 11,
+        "edge": 345,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 312.85455983034734,
+        "extra_min": 0.5343010169348715
+      },
+      {
+        "rank": 12,
+        "edge": 1799,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 311.39416567737493,
+        "extra_min": 0.5183545654159502
+      },
+      {
+        "rank": 13,
+        "edge": 527,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 281.65518199605003,
+        "extra_min": 0.5422432361511583
+      },
+      {
+        "rank": 14,
+        "edge": 162,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 280.0527426073444,
+        "extra_min": 0.4727821278922456
+      },
+      {
+        "rank": 15,
+        "edge": 529,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 267.54069586218606,
+        "extra_min": 0.531511869019454
+      },
+      {
+        "rank": 16,
+        "edge": 2257,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 264.5788458024625,
+        "extra_min": 0.5341532073471292
+      },
+      {
+        "rank": 17,
+        "edge": 394,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 259.96460060692135,
+        "extra_min": 0.4235612268256961
+      },
+      {
+        "rank": 18,
+        "edge": 1695,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 259.4813494549766,
+        "extra_min": 0.5059556429703961
+      },
+      {
+        "rank": 19,
+        "edge": 1696,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 259.3859867310651,
+        "extra_min": 0.5060063637216994
+      },
+      {
+        "rank": 20,
+        "edge": 161,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 257.7818468526298,
+        "extra_min": 0.4403138377912318
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.1
+  },
+  "flows_vs_connectivity": {
+    "top_n": 20,
+    "overlap": 5,
+    "jaccard": 0.14285714285714285
+  },
+  "flows_at_p": {
+    "random": {
+      "d_vehicle_hours_rel": 0.31060249410362406,
+      "overloaded_share": 0.006986564299424185
+    },
+    "accidents": {
+      "d_vehicle_hours_rel": 0.6352504435959567,
+      "overloaded_share": 0.013013435700575815
+    },
+    "repair": {
+      "d_vehicle_hours_rel": 0.1506877424736061,
+      "overloaded_share": 0.0030326295585412664
+    },
+    "weather": {
+      "d_vehicle_hours_rel": 0.11286586603981374,
+      "overloaded_share": 0.0011900191938579653
+    }
+  },
+  "flows": {
+    "vehicle_hours": 270.4537826337989,
+    "overloaded_share": 0.0,
+    "overloaded_km_share": 0.0,
+    "lost_trips": 0.0,
+    "iterations": 5,
+    "total_trips": 6126.985715506224,
+    "zones": [
+      150,
+      150
+    ]
+  }
+}

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OVERRIDABLE = (
     "p_grid", "repeats", "scenarios", "scenario_params", "poi", "population",
     "betweenness", "criticality", "flows", "compare_p", "network_type", "closures",
-    "edge_buffer_m",
+    "edge_buffer_m", "sample",
 )
 
 

@@ -1,0 +1,29 @@
+{
+  "name": "novosibirsk",
+  "query": {
+    "place": "Новосибирск, Россия",
+    "osm_display_name": "Novosibirsk, Novosibirsk Oblast, Siberian Federal District, 630000, Russia"
+  },
+  "network_type": "drive_service",
+  "downloaded_at_utc": "2026-12-01T14:15:58+00:00",
+  "osmnx_version": "2.2.0",
+  "source": "pbf",
+  "pbf_url": "https://download.openstreetmap.fr/extracts/russia/siberian_federal_district/novosibirsk_oblast-latest.osm.pbf",
+  "pbf_file": "novosibirsk_oblast-latest.osm.pbf",
+  "pbf_osm_timestamp": "2026-12-01T00:13:12Z",
+  "pbf_file_mtime_utc": "2026-12-01T14:15:38+00:00",
+  "area_km2": 502.543,
+  "download_buffer_m": 3000.0,
+  "n_nodes_raw": 50857,
+  "n_edges_raw": 127357,
+  "license": "© OpenStreetMap contributors, ODbL",
+  "pois_counts": {
+    "home": 81823,
+    "shop": 7559,
+    "office": 901,
+    "clinic": 518,
+    "kindergarten": 415,
+    "school": 318,
+    "university": 91
+  }
+}

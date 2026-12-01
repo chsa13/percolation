@@ -230,6 +230,140 @@ def fig_curves_by_city(cfg, units, metric, scale_kind, path, scenario="random"):
     plots._save(fig, path)
 
 
+# --------------------------------------------------------------------------- значимость (бутстреп)
+
+def thresholds_ci(cfg: dict, units: list[dict], n_boot: int = 2000) -> tuple[pd.DataFrame, dict]:
+    """95 % интервалы p_c и R для всех участков + бутстреп-выборки для сравнений."""
+    from .metrics import bootstrap_thresholds
+
+    res = path_of(cfg, "results")
+    rows, boots = [], {}
+    for u in units:
+        p = res / f"{u['id']}_mc.parquet"
+        if not p.exists():
+            continue
+        b = bootstrap_thresholds(pd.read_parquet(p), n_boot, int(cfg["seed"]))
+        for r in b.itertuples():
+            boots[(u["id"], r.scenario)] = (r.pc_boot, r.R_boot)
+        b = b.drop(columns=["pc_boot", "R_boot"])
+        b.insert(0, "id", u["id"])
+        b.insert(1, "title", u["title"])
+        b.insert(2, "city", u["city"])
+        b.insert(3, "scale_kind", u["scale_kind"])
+        rows.append(b)
+    df = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+    df.to_csv(res / "thresholds_ci.csv", index=False)
+    return df, boots
+
+
+def significance(ci: pd.DataFrame, boots: dict) -> dict:
+    """Проверки, на которых держатся вердикты H1 и H2."""
+    from .metrics import diff_ci
+
+    out = {}
+    real = ci[ci["scale_kind"] != "grid"]
+    # H1: порог при случайных отказах выше целевой атаки, и это не шум?
+    sig = tot = 0
+    for uid, g in real.groupby("id"):
+        g = g.set_index("scenario")
+        if {"random", "targeted"} <= set(g.index) and np.isfinite(g.loc["targeted", "pc"]) \
+                and np.isfinite(g.loc["random", "pc_lo"]):
+            tot += 1
+            sig += int(g.loc["random", "pc_lo"] > g.loc["targeted", "pc"])
+    out["h1_random_above_targeted_significant"] = (sig, tot)
+    # H2: Петербург против Москвы на каждом масштабе (средний по участкам масштаба p_c и R)
+    h2 = {}
+    for sk in ("block", "district", "city"):
+        a = [boots[(i, "random")] for i in real[(real.city == "spb") & (real.scale_kind == sk)]["id"].unique()
+             if (i, "random") in boots]
+        b = [boots[(i, "random")] for i in real[(real.city == "moscow") & (real.scale_kind == sk)]["id"].unique()
+             if (i, "random") in boots]
+        if a and b:
+            h2[sk] = {"pc": diff_ci(np.nanmean([x[0] for x in a], axis=0), np.nanmean([x[0] for x in b], axis=0)),
+                      "R": diff_ci(np.nanmean([x[1] for x in a], axis=0), np.nanmean([x[1] for x in b], axis=0))}
+    out["h2_spb_minus_moscow"] = h2
+    return out
+
+
+# --------------------------------------------------------------------------- выборка кругов одного размера
+
+def samples_analysis(cfg: dict, n_boot: int = 2000) -> dict | None:
+    """Регрессия устойчивости R по характеристикам сети для кругов одного размера во всех городах."""
+    from .sample import FEATURES
+
+    res, figs = path_of(cfg, "results"), path_of(cfg, "figures")
+    files = sorted(res.glob("samples_*.parquet"))
+    if not files:
+        return None
+    d = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    d = d.dropna(subset=["R_random"])
+    d.to_csv(res / "samples.csv", index=False)
+    if len(d) < 10:
+        return {"n": len(d)}
+    d["log_pop_density"] = np.log10(d["pop_density_km2"].clip(lower=1))
+    reg_feats = ["road_density_km_km2", "meshedness", "oneway_share", "graph_bridges_share", "log_pop_density"]
+    names = {**FEATURES, "log_pop_density": "lg плотности населения"}
+    y = d["R_random"].to_numpy()
+    X = d[reg_feats].to_numpy(float)
+    Z = (X - X.mean(0)) / X.std(0)
+    ys = (y - y.mean()) / y.std()
+
+    def ols(Zm, yv):
+        A = np.column_stack([np.ones(len(Zm)), Zm])
+        coef, *_ = np.linalg.lstsq(A, yv, rcond=None)
+        pred = A @ coef
+        r2 = 1 - ((yv - pred) ** 2).sum() / ((yv - yv.mean()) ** 2).sum()
+        return coef[1:], r2
+
+    beta, r2_feat = ols(Z, ys)
+    rng = np.random.default_rng(int(cfg["seed"]))
+    B = np.array([ols(Z[i], ys[i])[0] for i in (rng.integers(0, len(d), len(d)) for _ in range(n_boot))])
+    coef = pd.DataFrame({"feature": reg_feats, "name": [names[f] for f in reg_feats], "beta": beta,
+                         "lo": np.percentile(B, 2.5, axis=0), "hi": np.percentile(B, 97.5, axis=0)})
+    coef.to_csv(res / "samples_regression.csv", index=False)
+    # вклад «города» (тип планировки, история, рельеф): R² признаков, R² города, R² вместе
+    D = pd.get_dummies(d["city"], drop_first=True).to_numpy(float)
+    _, r2_city = ols(D, ys) if D.shape[1] else (None, 0.0)
+    _, r2_both = ols(np.column_stack([Z, D]), ys) if D.shape[1] else (None, r2_feat)
+    spear = pd.DataFrame([{"feature": f, "name": names.get(f, f),
+                           "rho": spearmanr(d[f], d["R_random"])[0]}
+                          for f in list(FEATURES) if f in d and d[f].nunique() > 1])
+    spear.to_csv(res / "samples_spearman.csv", index=False)
+    by_city = d.groupby("city_title")["R_random"].agg(["mean", "std", "count"]).reset_index()
+    d["color"] = d["city"].map(lambda c: cfg["cities"].get(c, {}).get("color", "#888888"))   # цвет города — из конфига
+    fig_samples(d, coef, by_city, figs)
+    return {"n": int(len(d)), "n_cities": int(d["city"].nunique()), "r2_features": float(r2_feat),
+            "r2_city": float(r2_city), "r2_both": float(r2_both), "coef": coef.to_dict("records"),
+            "spearman": spear.to_dict("records"), "by_city": by_city.to_dict("records")}
+
+
+def fig_samples(d: pd.DataFrame, coef: pd.DataFrame, by_city: pd.DataFrame, figs):
+    plots.setup()
+    fig, axes = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1, 1.25]})
+    ax = axes[0]
+    c = coef.sort_values("beta")
+    yy = np.arange(len(c))
+    ax.axvline(0, color=plots.TEXT2, lw=1)
+    ax.hlines(yy, c["lo"], c["hi"], color=plots.PALETTE[0], lw=2)
+    ax.plot(c["beta"], yy, "o", color=plots.PALETTE[0], ms=8, mec="white", mew=1.5)
+    ax.set_yticks(yy, c["name"])
+    ax.set(xlabel="стандартизованный коэффициент (95 % бутстреп-интервал)", title="Что влияет на устойчивость R")
+    ax.grid(axis="y", visible=False)
+    ax = axes[1]
+    top = coef.iloc[coef["beta"].abs().argmax()]
+    for city, g in d.groupby("city"):
+        col = g["color"].iloc[0] if "color" in g else None
+        ax.scatter(g[top["feature"]] if top["feature"] in g else g["road_density_km_km2"], g["R_random"], s=36,
+                   label=g["city_title"].iloc[0], edgecolor="white", linewidth=1, color=col, zorder=3)
+    ax.set(xlabel=top["name"], ylabel="устойчивость R (случайные отказы)",
+           title=f"Круги радиусом 750 м: {len(d)} участков в {d['city'].nunique()} городах")
+    ax.legend(fontsize=8, loc="best")
+    fig.suptitle(f"При одинаковом размере сильнее всего влияет {top['name']}", x=0.01, ha="left",
+                 fontsize=12, fontweight="bold")
+    fig.tight_layout()
+    plots._save(fig, figs / "samples_regression.png")
+
+
 # --------------------------------------------------------------------------- запуск
 
 def run(cfg: dict):
@@ -245,6 +379,12 @@ def run(cfg: dict):
     hyp["H5"] = h5(df)
     if not corr.empty:
         corr.to_csv(res / "h4_correlations.csv", index=False)
+
+    ci, boots = thresholds_ci(cfg, units)
+    sig = significance(ci, boots) if len(ci) else {}
+    samp = samples_analysis(cfg)
+    (res / "significance.json").write_text(json.dumps({"significance": sig, "samples": samp}, ensure_ascii=False,
+                                                      indent=2, default=float), encoding="utf-8")
 
     fig_thresholds(df, figs / "compare_thresholds.png")
     fig_scatter(df, figs / "compare_scatter.png")
@@ -263,6 +403,27 @@ def run(cfg: dict):
              f"Участков посчитано: {len(df)} ({', '.join(sorted(df['city_title'].unique()))}).", ""]
     for h, txt in names.items():
         lines += [f"## {h}. {txt}", "", f"**Предварительный вердикт: {hyp[h]['verdict']}.** {hyp[h]['text']}", ""]
+    lines += ["## Значимость (бутстреп по повторам Монте-Карло, 95 % интервалы)", ""]
+    if sig:
+        s1, t1 = sig["h1_random_above_targeted_significant"]
+        lines += [f"- H1: порог при случайных отказах значимо выше целевой атаки в {s1} из {t1} участков.", ""]
+        for sk, v in sig["h2_spb_minus_moscow"].items():
+            p_ = v["pc"]
+            verdict = "значимо" if (p_["lo"] > 0 or p_["hi"] < 0) else "незначимо"
+            lines.append(f"- H2, {sk}: p_c(СПб) − p_c(Москва) = {p_['diff']:+.3f} [{p_['lo']:+.3f}; {p_['hi']:+.3f}] — {verdict}.")
+        lines += ["", "Интервалы для всех участков: `results/thresholds_ci.csv`.", ""]
+    if samp and "coef" in samp:
+        lines += ["## Главный вопрос: круги одного размера (r = 750 м)", "",
+                  f"{samp['n']} кругов в {samp['n_cities']} городах. Доля разброса устойчивости R, которую объясняют "
+                  f"характеристики сети: R² = {samp['r2_features']:.2f}; принадлежность к городу: R² = {samp['r2_city']:.2f}; "
+                  f"вместе: R² = {samp['r2_both']:.2f}.", "",
+                  "| Признак | Коэффициент (стандартизованный) | 95 % интервал |", "|---|---|---|"]
+        for r in sorted(samp["coef"], key=lambda r: -abs(r["beta"])):
+            lines.append(f"| {r['name']} | {r['beta']:+.2f} | [{r['lo']:+.2f}; {r['hi']:+.2f}] |")
+        lines += ["", "Средняя устойчивость R по городам:", "", "| Город | R | разброс (σ) | кругов |", "|---|---|---|---|"]
+        for r in sorted(samp["by_city"], key=lambda r: -r["mean"]):
+            lines.append(f"| {r['city_title']} | {r['mean']:.3f} | {r['std']:.3f} | {r['count']} |")
+        lines.append("")
     lines += ["## Таблица участков", "",
               _md(df[[c for c in ("title", "n_nodes", "n_edges", "area_km2", "road_density_km_km2", "mean_degree",
                                   "meshedness", "graph_bridges_share", "population", "pc_half_random",

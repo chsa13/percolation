@@ -1,0 +1,391 @@
+{
+  "id": "barcelona__city",
+  "city": "barcelona",
+  "scale": "city",
+  "scale_kind": "city",
+  "title": "Барселона (Эшампле), город",
+  "city_title": "Барселона (Эшампле)",
+  "city_type": "регулярная сетка",
+  "color": "#6a4ce2",
+  "center": [
+    41.3917,
+    2.1649
+  ],
+  "radius_m": 2500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 2767,
+    "n_edges": 4402,
+    "oneway_share": 0.8773,
+    "length_km": 365.318,
+    "area_km2": 19.635,
+    "road_density_km_km2": 18.605,
+    "node_density_km2": 140.92,
+    "mean_degree": 3.1818,
+    "dead_end_share": 0.0185,
+    "meshedness": 0.2959,
+    "cyclomatic": 1636,
+    "graph_bridges": 222,
+    "graph_bridges_share": 0.0504,
+    "graph_bridges_km": 15.448,
+    "osm_bridges": 10,
+    "closable_edges": 3414,
+    "buffer_nodes": 7605,
+    "population": 905802,
+    "home_nodes": 2058,
+    "poi_school": 504,
+    "poi_kindergarten": 148,
+    "poi_university": 150,
+    "poi_clinic": 358,
+    "poi_shop": 9721,
+    "poi_office": 2419
+  },
+  "osm": {
+    "name": "barcelona",
+    "query": {
+      "point": [
+        41.3917,
+        2.1649
+      ],
+      "radius_m": 2500
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:28:11+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
+    "pbf_file": "cataluna-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-11-30T21:26:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:27:49+00:00",
+    "area_km2": 19.635,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 10872,
+    "n_edges_raw": 20180,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.3037587747287811,
+      "pc_peak": 0.42,
+      "pc_peak_reliable": true,
+      "R": 0.5751048066498013
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.24453802488022866,
+      "pc_peak": 0.34,
+      "pc_peak_reliable": true,
+      "R": 0.48275229490422844
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.2888506497359521,
+      "pc_peak": 0.4,
+      "pc_peak_reliable": true,
+      "R": 0.5643801228767619
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.38993589743589746,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.6875822190097579
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.4543127962085308,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7326923021322732
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.8675605348753161,
+      "dL": 0.17481296282442804,
+      "dT": 0.28858275586155463,
+      "iso_any": 0.11017872181366242
+    },
+    "random": {
+      "S": 0.8844813877846043,
+      "dL": 0.18518712920552324,
+      "dT": 0.24606892866982155,
+      "iso_any": 0.10791157192954538
+    },
+    "repair": {
+      "S": 0.8808203830863751,
+      "dL": 0.12404420661760769,
+      "dT": 0.16003407382390036,
+      "iso_any": 0.11919118881716238
+    },
+    "targeted": {
+      "S": 0.8803758583303216,
+      "dL": 0.10829889575204188,
+      "dT": 0.16281591649841598,
+      "iso_any": 0.0869454271669966
+    },
+    "weather": {
+      "S": 0.8982652692446693,
+      "dL": 0.035777664108315725,
+      "dT": 0.050569928749944086,
+      "iso_any": 0.10087006830166353
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.0674272849173384,
+    "random": 0.10080858915116125,
+    "repair": 0.06740441403631359,
+    "targeted": 0.07490835618335434,
+    "weather": 0.029732494549568944
+  },
+  "criticality": {
+    "n_exact": 3414,
+    "last_mile_edges": 1251,
+    "max_single_cut_people": 8542.470008188919,
+    "max_single_cut_share": 0.009430839851244646,
+    "max_single_cut_share_incl_last_mile": 0.009430839851244646,
+    "edges_cutting_anyone": 817,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 1251,
+        "name": "Carrer dels Escudellers",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 8542.470008188919,
+        "person_hours": 326.35695196629626,
+        "extra_min": 1.5337343892912485
+      },
+      {
+        "rank": 2,
+        "edge": 3624,
+        "name": "Carrer del Torrent de l'Olla",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 8148.970547904809,
+        "person_hours": 158.87182369074694,
+        "extra_min": 0.40592491381220003
+      },
+      {
+        "rank": 3,
+        "edge": 3622,
+        "name": "Carrer del Torrent de l'Olla",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 7672.362485600072,
+        "person_hours": 115.75015141684894,
+        "extra_min": 0.40477683883558974
+      },
+      {
+        "rank": 4,
+        "edge": 1254,
+        "name": "Carrer de la Comtessa de Sobradiel",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 6718.46490142376,
+        "person_hours": 99.85106840326037,
+        "extra_min": 0.43818905024656346
+      },
+      {
+        "rank": 5,
+        "edge": 13831,
+        "name": "Avinguda de Francesc Cambó",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 6345.7157837784525,
+        "person_hours": 45.28839902951551,
+        "extra_min": 1.0647084205030548
+      },
+      {
+        "rank": 6,
+        "edge": 5466,
+        "name": "Plaça del Portal de la Pau",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 5788.63149366339,
+        "person_hours": 0.30005630635632713,
+        "extra_min": 0.14846551248510048
+      },
+      {
+        "rank": 7,
+        "edge": 1260,
+        "name": "Carrer de Palau",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 5154.918843753309,
+        "person_hours": 18.67654721781835,
+        "extra_min": 0.9129359351038803
+      },
+      {
+        "rank": 8,
+        "edge": 5099,
+        "name": "Carrer de Pelai",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 4310.45329657265,
+        "person_hours": 4.6429450903364495,
+        "extra_min": 0.26198132926351636
+      },
+      {
+        "rank": 9,
+        "edge": 5059,
+        "name": "Carrer de Pelai",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 4310.45329657265,
+        "person_hours": 4.6429450903364495,
+        "extra_min": 0.26198132926351636
+      },
+      {
+        "rank": 10,
+        "edge": 1981,
+        "name": "Carrer del Torrent de l'Olla",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 4102.249552813991,
+        "person_hours": 95.63312991451014,
+        "extra_min": 0.48021715265301074
+      },
+      {
+        "rank": 11,
+        "edge": 4061,
+        "name": "Carrer del Torrent de l'Olla",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 4102.249552813991,
+        "person_hours": 95.37565982709754,
+        "extra_min": 0.48397655508202747
+      },
+      {
+        "rank": 12,
+        "edge": 5021,
+        "name": "Carrer Gran de Gràcia",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3898.6677376991256,
+        "person_hours": 297.6391294222859,
+        "extra_min": 0.39167859431405744
+      },
+      {
+        "rank": 13,
+        "edge": 1933,
+        "name": "Plaça d'Urquinaona",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3564.7490872385665,
+        "person_hours": 600.6138057500265,
+        "extra_min": 0.42569504255713003
+      },
+      {
+        "rank": 14,
+        "edge": 1277,
+        "name": "Ronda de Sant Pau",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3734.1026095260463,
+        "person_hours": 84.40453629029122,
+        "extra_min": 0.6408412247544388
+      },
+      {
+        "rank": 15,
+        "edge": 6935,
+        "name": "Carrer de Tuset",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3738.563619776239,
+        "person_hours": 5.652626545461127,
+        "extra_min": 0.35355993197498137
+      },
+      {
+        "rank": 16,
+        "edge": 4052,
+        "name": "Carrer de Tuset",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3738.563619776239,
+        "person_hours": 5.652626545461127,
+        "extra_min": 0.35355993197498137
+      },
+      {
+        "rank": 17,
+        "edge": 94,
+        "name": "Plaça d'Urquinaona",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3497.772817111177,
+        "person_hours": 169.05705384673635,
+        "extra_min": 0.3428011509184641
+      },
+      {
+        "rank": 18,
+        "edge": 14251,
+        "name": "Avinguda de les Drassanes",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3380.167692027582,
+        "person_hours": 144.39934247961946,
+        "extra_min": 0.6644422799971488
+      },
+      {
+        "rank": 19,
+        "edge": 127,
+        "name": "Carrer Nou de la Rambla",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3380.167692027582,
+        "person_hours": 112.39383612987628,
+        "extra_min": 0.9210317882844035
+      },
+      {
+        "rank": 20,
+        "edge": 5465,
+        "name": "Passeig de Colom",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 3431.2980346171175,
+        "person_hours": 0.30005630635632713,
+        "extra_min": 0.14846551248510048
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

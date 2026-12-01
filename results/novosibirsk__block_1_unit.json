@@ -1,0 +1,388 @@
+{
+  "id": "novosibirsk__block_1",
+  "city": "novosibirsk",
+  "scale": "block_1",
+  "scale_kind": "block",
+  "title": "Новосибирск, квартал 1",
+  "city_title": "Новосибирск",
+  "city_type": "город на двух берегах",
+  "color": "#ee7fac",
+  "center": [
+    55.03,
+    82.92
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 273,
+    "n_edges": 329,
+    "oneway_share": 0.1945,
+    "length_km": 17.163,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 21.852,
+    "node_density_km2": 347.59,
+    "mean_degree": 2.4103,
+    "dead_end_share": 0.0716,
+    "meshedness": 0.1054,
+    "cyclomatic": 57,
+    "graph_bridges": 98,
+    "graph_bridges_share": 0.2979,
+    "graph_bridges_km": 3.551,
+    "osm_bridges": 0,
+    "closable_edges": 136,
+    "buffer_nodes": 790,
+    "population": 12971,
+    "home_nodes": 98,
+    "poi_school": 16,
+    "poi_kindergarten": 15,
+    "poi_university": 14,
+    "poi_clinic": 37,
+    "poi_shop": 358,
+    "poi_office": 108
+  },
+  "osm": {
+    "name": "novosibirsk",
+    "query": {
+      "place": "Новосибирск, Россия",
+      "osm_display_name": "Novosibirsk, Novosibirsk Oblast, Siberian Federal District, 630000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:15:58+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/siberian_federal_district/novosibirsk_oblast-latest.osm.pbf",
+    "pbf_file": "novosibirsk_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:13:12Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:15:38+00:00",
+    "area_km2": 502.543,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 50857,
+    "n_edges_raw": 127357,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8257313797313798
+    },
+    {
+      "scenario": "random",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8273528693528693
+    },
+    {
+      "scenario": "repair",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8574627594627594
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": NaN,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.8971428571428571
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.44,
+      "pc_peak_reliable": true,
+      "R": 0.831067155067155
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9597069597069597,
+      "dL": 0.07185756048043843,
+      "dT": 0.12530572841931467,
+      "iso_any": 0.03665557561348021
+    },
+    "random": {
+      "S": 0.9645909645909646,
+      "dL": 0.08427331851815004,
+      "dT": 0.12684464367317652,
+      "iso_any": 0.03665778565064453
+    },
+    "repair": {
+      "S": 0.9616605616605617,
+      "dL": 0.054552992931636256,
+      "dT": 0.0754538268813332,
+      "iso_any": 0.034968970327096886
+    },
+    "targeted": {
+      "S": 0.9487179487179487,
+      "dL": 0.024468446917336184,
+      "dT": 0.05961597918646633,
+      "iso_any": 0.029852002388103902
+    },
+    "weather": {
+      "S": 0.9495726495726496,
+      "dL": 0.050135265719436044,
+      "dT": 0.06274223735600316,
+      "iso_any": 0.041020812494596895
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.04204935559179096,
+    "random": 0.04113232784843224,
+    "repair": 0.057062286879073276,
+    "targeted": 0.07592933119552064,
+    "weather": 0.040359314415018055
+  },
+  "criticality": {
+    "n_exact": 136,
+    "last_mile_edges": 359,
+    "max_single_cut_people": 807.3462779878802,
+    "max_single_cut_share": 0.062242732611728004,
+    "max_single_cut_share_incl_last_mile": 0.062242732611728004,
+    "edges_cutting_anyone": 15,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 910,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 807.3462779878802,
+        "person_hours": 3.470611325880085,
+        "extra_min": 0.08681916136356085
+      },
+      {
+        "rank": 2,
+        "edge": 987,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 807.3462779878802,
+        "person_hours": 1.9664493501479219,
+        "extra_min": 0.06111433253927165
+      },
+      {
+        "rank": 3,
+        "edge": 1281,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 807.3462779878802,
+        "person_hours": 1.9664493501479219,
+        "extra_min": 0.06111433253927165
+      },
+      {
+        "rank": 4,
+        "edge": 245,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 807.3462779878802,
+        "person_hours": 0.6002363783197304,
+        "extra_min": 0.03620386742598049
+      },
+      {
+        "rank": 5,
+        "edge": 909,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 807.3462779878802,
+        "person_hours": 0.6002363783197304,
+        "extra_min": 0.03620386742598049
+      },
+      {
+        "rank": 6,
+        "edge": 448,
+        "name": "улица Максима Горького",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 284.5944026683845,
+        "person_hours": 4.957017613838698,
+        "extra_min": 0.2131616158494258
+      },
+      {
+        "rank": 7,
+        "edge": 929,
+        "name": "улица Максима Горького",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 284.5944026683845,
+        "person_hours": 4.957017613838698,
+        "extra_min": 0.2131616158494258
+      },
+      {
+        "rank": 8,
+        "edge": 545,
+        "name": "улица Мичурина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 157.86925230848297,
+        "person_hours": 56.13955416509112,
+        "extra_min": 0.733820513659074
+      },
+      {
+        "rank": 9,
+        "edge": 543,
+        "name": "улица Мичурина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 157.86925230848297,
+        "person_hours": 29.2184704674855,
+        "extra_min": 0.6116817517156072
+      },
+      {
+        "rank": 10,
+        "edge": 990,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 100.55894850887857,
+        "person_hours": 9.426055034085064,
+        "extra_min": 0.2613126037859907
+      },
+      {
+        "rank": 11,
+        "edge": 1229,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 100.55894850887857,
+        "person_hours": 9.426055034085064,
+        "extra_min": 0.2613126037859907
+      },
+      {
+        "rank": 12,
+        "edge": 1177,
+        "name": "улица Максима Горького",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 62.649450762470266,
+        "person_hours": 2.621059961405073,
+        "extra_min": 0.1282207527846006
+      },
+      {
+        "rank": 13,
+        "edge": 802,
+        "name": "улица Максима Горького",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 62.649450762470266,
+        "person_hours": 2.0509758251124914,
+        "extra_min": 0.10033256320392092
+      },
+      {
+        "rank": 14,
+        "edge": 904,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 14.928078637077176,
+        "person_hours": 30.0473347338808,
+        "extra_min": 0.5146073472132549
+      },
+      {
+        "rank": 15,
+        "edge": 903,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 14.928078637077176,
+        "person_hours": 30.0473347338808,
+        "extra_min": 0.5146073472132549
+      },
+      {
+        "rank": 16,
+        "edge": 416,
+        "name": "улица Урицкого",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 32.71641063545841,
+        "extra_min": 0.5253874272820612
+      },
+      {
+        "rank": 17,
+        "edge": 201,
+        "name": "Потанинская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 21.07206554681767,
+        "extra_min": 0.23245880860000767
+      },
+      {
+        "rank": 18,
+        "edge": 297,
+        "name": "улица Урицкого",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 18.26721607540637,
+        "extra_min": 0.25473620028452276
+      },
+      {
+        "rank": 19,
+        "edge": 986,
+        "name": "улица Чаплыгина",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 17.47979331015616,
+        "extra_min": 0.23886300537540747
+      },
+      {
+        "rank": 20,
+        "edge": 53,
+        "name": "Советская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 16.10924877907233,
+        "extra_min": 0.15929750365681883
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

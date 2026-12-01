@@ -1,0 +1,32 @@
+{
+  "name": "barcelona",
+  "query": {
+    "point": [
+      41.3917,
+      2.1649
+    ],
+    "radius_m": 2500
+  },
+  "network_type": "drive_service",
+  "downloaded_at_utc": "2026-12-01T14:28:11+00:00",
+  "osmnx_version": "2.2.0",
+  "source": "pbf",
+  "pbf_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
+  "pbf_file": "cataluna-latest.osm.pbf",
+  "pbf_osm_timestamp": "2026-11-30T21:26:17Z",
+  "pbf_file_mtime_utc": "2026-12-01T14:27:49+00:00",
+  "area_km2": 19.635,
+  "download_buffer_m": 3000.0,
+  "n_nodes_raw": 10872,
+  "n_edges_raw": 20180,
+  "license": "© OpenStreetMap contributors, ODbL",
+  "pois_counts": {
+    "home": 46632,
+    "shop": 9723,
+    "office": 2420,
+    "school": 507,
+    "clinic": 359,
+    "university": 150,
+    "kindergarten": 150
+  }
+}

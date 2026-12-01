@@ -1,0 +1,391 @@
+{
+  "id": "barcelona__block_2",
+  "city": "barcelona",
+  "scale": "block_2",
+  "scale_kind": "block",
+  "title": "Барселона (Эшампле), квартал 2",
+  "city_title": "Барселона (Эшампле)",
+  "city_type": "регулярная сетка",
+  "color": "#6a4ce2",
+  "center": [
+    41.388,
+    2.159
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 69,
+    "n_edges": 105,
+    "oneway_share": 0.981,
+    "length_km": 10.694,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 13.616,
+    "node_density_km2": 87.85,
+    "mean_degree": 3.0435,
+    "dead_end_share": 0.0196,
+    "meshedness": 0.2782,
+    "cyclomatic": 37,
+    "graph_bridges": 6,
+    "graph_bridges_share": 0.0571,
+    "graph_bridges_km": 0.522,
+    "osm_bridges": 0,
+    "closable_edges": 93,
+    "buffer_nodes": 241,
+    "population": 48678,
+    "home_nodes": 62,
+    "poi_school": 30,
+    "poi_kindergarten": 4,
+    "poi_university": 16,
+    "poi_clinic": 42,
+    "poi_shop": 1334,
+    "poi_office": 464
+  },
+  "osm": {
+    "name": "barcelona",
+    "query": {
+      "point": [
+        41.3917,
+        2.1649
+      ],
+      "radius_m": 2500
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:28:11+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
+    "pbf_file": "cataluna-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-11-30T21:26:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:27:49+00:00",
+    "area_km2": 19.635,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 10872,
+    "n_edges_raw": 20180,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.3657627118644068,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.678463768115942
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.3737724550898204,
+      "pc_peak": 0.38,
+      "pc_peak_reliable": true,
+      "R": 0.7013478260869567
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.4166153846153846,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.7183014492753623
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": NaN,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.7646376811594203
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7586608695652174
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9169565217391304,
+      "dL": 0.08689398190788929,
+      "dT": 0.15214635588173045,
+      "iso_any": 0.06363097207659531
+    },
+    "random": {
+      "S": 0.9368115942028986,
+      "dL": 0.08402762882166659,
+      "dT": 0.12683036945041473,
+      "iso_any": 0.04350840301276298
+    },
+    "repair": {
+      "S": 0.9040579710144928,
+      "dL": 0.06397234993011584,
+      "dT": 0.09812950183673942,
+      "iso_any": 0.07847589090738526
+    },
+    "targeted": {
+      "S": 0.8985507246376812,
+      "dL": 0.07571431780309767,
+      "dT": 0.1321054216227182,
+      "iso_any": 0.07324420382675265
+    },
+    "weather": {
+      "S": 0.9040579710144928,
+      "dL": 0.03424923460517369,
+      "dT": 0.06101931200547311,
+      "iso_any": 0.07118777793219136
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.037785571297528686,
+    "random": 0.0477751945512358,
+    "repair": 0.03567155058885668,
+    "targeted": 0.10616341553609568,
+    "weather": 0.02709968966716586
+  },
+  "criticality": {
+    "n_exact": 93,
+    "last_mile_edges": 10,
+    "max_single_cut_people": 1979.2686150623754,
+    "max_single_cut_share": 0.040660201373897045,
+    "max_single_cut_share_incl_last_mile": 0.040660201373897045,
+    "edges_cutting_anyone": 22,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 76,
+        "name": "Carrer d'Aribau",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1979.2686150623754,
+        "person_hours": 19.29286892236076,
+        "extra_min": 0.3472056356108405
+      },
+      {
+        "rank": 2,
+        "edge": 71,
+        "name": "Carrer d'Aragó",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1429.4609874880807,
+        "person_hours": 57.32510047379259,
+        "extra_min": 0.34639072650763403
+      },
+      {
+        "rank": 3,
+        "edge": 175,
+        "name": "Carrer de Mallorca",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1415.6290151529504,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 4,
+        "edge": 91,
+        "name": "Carrer de Muntaner",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1123.359834001526,
+        "person_hours": 42.731737601604756,
+        "extra_min": 0.665294232775212
+      },
+      {
+        "rank": 5,
+        "edge": 222,
+        "name": "Carrer de Balmes",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 1106.6844125225825,
+        "person_hours": 57.28201846220683,
+        "extra_min": 0.2681566327043046
+      },
+      {
+        "rank": 6,
+        "edge": 72,
+        "name": "Carrer d'Aribau",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 750.4515330268755,
+        "person_hours": 123.8696320087214,
+        "extra_min": 0.8679017542473719
+      },
+      {
+        "rank": 7,
+        "edge": 147,
+        "name": "Carrer de Villarroel",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 748.3909361071527,
+        "person_hours": 41.425219210883476,
+        "extra_min": 0.7612808049848889
+      },
+      {
+        "rank": 8,
+        "edge": 463,
+        "name": "Carrer de Balmes",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 730.2255898117568,
+        "person_hours": 58.20355485208982,
+        "extra_min": 1.577781909462888
+      },
+      {
+        "rank": 9,
+        "edge": 267,
+        "name": "Carrer de Casanova",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 698.0727401842172,
+        "person_hours": 25.9786212240663,
+        "extra_min": 0.23227995578699695
+      },
+      {
+        "rank": 10,
+        "edge": 433,
+        "name": "Carrer de Villarroel",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 690.4277595434139,
+        "person_hours": 22.930840075227177,
+        "extra_min": 0.2641100366230491
+      },
+      {
+        "rank": 11,
+        "edge": 88,
+        "name": "Carrer de Muntaner",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 564.1798133054059,
+        "person_hours": 6.0233568011915,
+        "extra_min": 0.3498931001428756
+      },
+      {
+        "rank": 12,
+        "edge": 347,
+        "name": "Plaça del Doctor Letamendi",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 489.7399694554594,
+        "person_hours": 27.60104930945827,
+        "extra_min": 0.44356384552151945
+      },
+      {
+        "rank": 13,
+        "edge": 223,
+        "name": "Carrer d'Aragó",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 431.4700741717286,
+        "person_hours": 29.724051164334313,
+        "extra_min": 0.2878370363907827
+      },
+      {
+        "rank": 14,
+        "edge": 432,
+        "name": "Carrer d'Aragó",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 378.95976138946907,
+        "person_hours": 3.679670314288465,
+        "extra_min": 0.051760019429200936
+      },
+      {
+        "rank": 15,
+        "edge": 268,
+        "name": "Carrer d'Aragó",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 378.95976138946907,
+        "person_hours": 3.3474640046844075,
+        "extra_min": 0.048337884139897334
+      },
+      {
+        "rank": 16,
+        "edge": 456,
+        "name": "Carrer d'Aragó",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 378.95976138946907,
+        "person_hours": 3.3474640046844075,
+        "extra_min": 0.048337884139897334
+      },
+      {
+        "rank": 17,
+        "edge": 345,
+        "name": "Plaça del Doctor Letamendi",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 280.5379837077093,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 18,
+        "edge": 364,
+        "name": "Carrer d'Aribau",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 270.08073669319555,
+        "person_hours": 1.066743792650533,
+        "extra_min": 0.09021784778003078
+      },
+      {
+        "rank": 19,
+        "edge": 110,
+        "name": "Carrer de Casanova",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 212.81520350321978,
+        "person_hours": 50.367475533143086,
+        "extra_min": 0.25363258945096934
+      },
+      {
+        "rank": 20,
+        "edge": 476,
+        "name": "Carrer de Casanova",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 205.3361239683289,
+        "person_hours": 25.9786212240663,
+        "extra_min": 0.23227995578699695
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.25
+  }
+}

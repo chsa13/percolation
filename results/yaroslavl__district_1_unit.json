@@ -1,0 +1,423 @@
+{
+  "id": "yaroslavl__district_1",
+  "city": "yaroslavl",
+  "scale": "district_1",
+  "scale_kind": "district",
+  "title": "Ярославль, район 1",
+  "city_title": "Ярославль",
+  "city_type": "средний город на Волге и Которосли",
+  "color": "#008a17",
+  "center": [
+    57.609946,
+    39.884722
+  ],
+  "radius_m": 1500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 805,
+    "n_edges": 997,
+    "oneway_share": 0.1464,
+    "length_km": 82.941,
+    "area_km2": 7.0686,
+    "road_density_km_km2": 11.734,
+    "node_density_km2": 113.88,
+    "mean_degree": 2.477,
+    "dead_end_share": 0.0851,
+    "meshedness": 0.1202,
+    "cyclomatic": 193,
+    "graph_bridges": 280,
+    "graph_bridges_share": 0.2808,
+    "graph_bridges_km": 21.929,
+    "osm_bridges": 5,
+    "closable_edges": 634,
+    "buffer_nodes": 1615,
+    "population": 21928,
+    "home_nodes": 356,
+    "poi_school": 13,
+    "poi_kindergarten": 17,
+    "poi_university": 22,
+    "poi_clinic": 22,
+    "poi_shop": 627,
+    "poi_office": 95
+  },
+  "osm": {
+    "name": "yaroslavl",
+    "query": {
+      "place": "Ярославль, Россия",
+      "osm_display_name": "Yaroslavl, Yaroslavl Oblast, Central Federal District, 150000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:32:41+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf",
+    "pbf_file": "yaroslavl_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:10:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:32:32+00:00",
+    "area_km2": 214.884,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 21584,
+    "n_edges_raw": 53462,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.12397230921377946,
+      "pc_peak": 0.14,
+      "pc_peak_reliable": true,
+      "R": 0.38104149068322984
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.2172168905950096,
+      "pc_peak": 0.24,
+      "pc_peak_reliable": true,
+      "R": 0.4943155279503106
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.27795366003690797,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.5730146583850932
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.06450819672131147,
+      "pc_peak": 0.06,
+      "pc_peak_reliable": true,
+      "R": 0.3327204968944099
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.3880665909950814,
+      "pc_peak": 0.42,
+      "pc_peak_reliable": true,
+      "R": 0.6951361490683231
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.6623229813664596,
+      "dL": 0.4902385617062388,
+      "dT": 0.502427798204704,
+      "iso_any": 0.2942115844793385
+    },
+    "random": {
+      "S": 0.9075403726708074,
+      "dL": 0.23793878236396837,
+      "dT": 0.25341556857971137,
+      "iso_any": 0.07569631121747863
+    },
+    "repair": {
+      "S": 0.9009565217391304,
+      "dL": 0.14690427539837167,
+      "dT": 0.15177325017975632,
+      "iso_any": 0.08893796155185943
+    },
+    "targeted": {
+      "S": 0.37888198757763975,
+      "dL": 0.6545009236402093,
+      "dT": 0.6798078500422124,
+      "iso_any": 0.45054970225741936
+    },
+    "weather": {
+      "S": 0.9048447204968945,
+      "dL": 0.08678514546185982,
+      "dT": 0.08702216125517744,
+      "iso_any": 0.08057470415075729
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.15500198830770962,
+    "random": 0.11173648871260777,
+    "repair": 0.07784596381409148,
+    "targeted": 0.4487136059100123,
+    "weather": 0.04670579072256498
+  },
+  "criticality": {
+    "n_exact": 634,
+    "last_mile_edges": 777,
+    "max_single_cut_people": 550.4448428313708,
+    "max_single_cut_share": 0.025102847583967032,
+    "max_single_cut_share_incl_last_mile": 0.025102847583967032,
+    "edges_cutting_anyone": 20,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 179,
+        "name": "Суздальское шоссе — дорога",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 550.4448428313708,
+        "person_hours": 0.035428617371491486,
+        "extra_min": 0.08020120618425099
+      },
+      {
+        "rank": 2,
+        "edge": 1042,
+        "name": "улица Ползунова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 471.5360612028944,
+        "person_hours": 0.423935342875288,
+        "extra_min": 0.24129832077367744
+      },
+      {
+        "rank": 3,
+        "edge": 1223,
+        "name": "Большая Фёдоровская улица",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 302.35651602052945,
+        "person_hours": 0.22200153820276228,
+        "extra_min": 0.07900483435948541
+      },
+      {
+        "rank": 4,
+        "edge": 2306,
+        "name": "Большая Фёдоровская улица",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 302.35651602052945,
+        "person_hours": 0.22200153820276228,
+        "extra_min": 0.07900483435948541
+      },
+      {
+        "rank": 5,
+        "edge": 1222,
+        "name": "Большая Фёдоровская улица",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 302.35651602052945,
+        "person_hours": 0.22200153820276228,
+        "extra_min": 0.07900483435948541
+      },
+      {
+        "rank": 6,
+        "edge": 1186,
+        "name": "Большая Фёдоровская улица — дорога",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 154.00659581788074,
+        "extra_min": 0.6447226754788334
+      },
+      {
+        "rank": 7,
+        "edge": 2549,
+        "name": "Ямская улица",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 142.5107064853358,
+        "person_hours": 2.4715049013297055,
+        "extra_min": 0.04843721121847947
+      },
+      {
+        "rank": 8,
+        "edge": 2546,
+        "name": "Ямская улица",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 142.5107064853358,
+        "person_hours": 2.4715049013297055,
+        "extra_min": 0.04843721121847947
+      },
+      {
+        "rank": 9,
+        "edge": 1185,
+        "name": "Большая Фёдоровская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 136.39880881921383,
+        "extra_min": 0.7237588709216879
+      },
+      {
+        "rank": 10,
+        "edge": 763,
+        "name": "Ямская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 123.77954159058355,
+        "person_hours": 0.20286856958896501,
+        "extra_min": 0.10697075692762188
+      },
+      {
+        "rank": 11,
+        "edge": 659,
+        "name": "Ямская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 123.77954159058355,
+        "person_hours": 0.20286856958896501,
+        "extra_min": 0.10697075692762188
+      },
+      {
+        "rank": 12,
+        "edge": 1221,
+        "name": "Московский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 117.72169400356576,
+        "extra_min": 0.6143219541863815
+      },
+      {
+        "rank": 13,
+        "edge": 1182,
+        "name": "улица Наумова — дорога",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 105.90826607520616,
+        "extra_min": 0.6539690016440811
+      },
+      {
+        "rank": 14,
+        "edge": 1155,
+        "name": "Малая Пролетарская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 104.49415114791759,
+        "extra_min": 0.37318974144747796
+      },
+      {
+        "rank": 15,
+        "edge": 2536,
+        "name": "Малая Пролетарская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 96.43472543997653,
+        "extra_min": 0.35689397820260266
+      },
+      {
+        "rank": 16,
+        "edge": 2535,
+        "name": "Мельничная улица; Малая Пролетарская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 95.60418832413207,
+        "extra_min": 0.35520926572836264
+      },
+      {
+        "rank": 17,
+        "edge": 2727,
+        "name": "Кирпичная улица — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 93.52616767301735,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 18,
+        "edge": 2656,
+        "name": "Кирпичная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 67.88872473715472,
+        "extra_min": 0.8219188516437542
+      },
+      {
+        "rank": 19,
+        "edge": 1153,
+        "name": "улица Наумова",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 66.99269459652915,
+        "extra_min": 0.32565868596005737
+      },
+      {
+        "rank": 20,
+        "edge": 1805,
+        "name": "улица Наумова",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 65.32689741852828,
+        "extra_min": 0.3210789717130464
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.05
+  },
+  "flows_vs_connectivity": {
+    "top_n": 20,
+    "overlap": 6,
+    "jaccard": 0.17647058823529413
+  },
+  "flows_at_p": {
+    "random": {
+      "d_vehicle_hours_rel": 0.24090171248923803,
+      "overloaded_share": 0.000671591672263264
+    },
+    "accidents": {
+      "d_vehicle_hours_rel": 0.619322556697306,
+      "overloaded_share": 0.0024513096037609133
+    },
+    "repair": {
+      "d_vehicle_hours_rel": 0.19191934451796688,
+      "overloaded_share": 0.00036937541974479515
+    },
+    "weather": {
+      "d_vehicle_hours_rel": 0.16495832059420296,
+      "overloaded_share": 0.0006044325050369375
+    }
+  },
+  "flows": {
+    "vehicle_hours": 115.05776695229028,
+    "overloaded_share": 0.0,
+    "overloaded_km_share": 0.0,
+    "lost_trips": 0.0,
+    "iterations": 5,
+    "total_trips": 2192.7585744612297,
+    "zones": [
+      150,
+      150
+    ]
+  }
+}

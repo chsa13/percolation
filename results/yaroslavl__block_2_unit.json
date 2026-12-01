@@ -1,0 +1,388 @@
+{
+  "id": "yaroslavl__block_2",
+  "city": "yaroslavl",
+  "scale": "block_2",
+  "scale_kind": "block",
+  "title": "Ярославль, квартал 2",
+  "city_title": "Ярославль",
+  "city_type": "средний город на Волге и Которосли",
+  "color": "#008a17",
+  "center": [
+    57.696878,
+    39.783718
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 124,
+    "n_edges": 142,
+    "oneway_share": 0.0,
+    "length_km": 11.486,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 14.624,
+    "node_density_km2": 157.88,
+    "mean_degree": 2.2903,
+    "dead_end_share": 0.0706,
+    "meshedness": 0.0782,
+    "cyclomatic": 19,
+    "graph_bridges": 56,
+    "graph_bridges_share": 0.3944,
+    "graph_bridges_km": 4.527,
+    "osm_bridges": 0,
+    "closable_edges": 59,
+    "buffer_nodes": 374,
+    "population": 10144,
+    "home_nodes": 65,
+    "poi_school": 4,
+    "poi_kindergarten": 8,
+    "poi_university": 1,
+    "poi_clinic": 6,
+    "poi_shop": 152,
+    "poi_office": 8
+  },
+  "osm": {
+    "name": "yaroslavl",
+    "query": {
+      "place": "Ярославль, Россия",
+      "osm_display_name": "Yaroslavl, Yaroslavl Oblast, Central Federal District, 150000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:32:41+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf",
+    "pbf_file": "yaroslavl_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:10:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:32:32+00:00",
+    "area_km2": 214.884,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 21584,
+    "n_edges_raw": 53462,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9042290322580645
+    },
+    {
+      "scenario": "random",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8947451612903226
+    },
+    {
+      "scenario": "repair",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8893854838709677
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": NaN,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.924516129032258
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.36,
+      "pc_peak_reliable": true,
+      "R": 0.8887758064516129
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.984516129032258,
+      "dL": 0.23201537679025705,
+      "dT": 0.3073105610212912,
+      "iso_any": 0.012748590539305044
+    },
+    "random": {
+      "S": 0.9646774193548387,
+      "dL": 0.14208455257552127,
+      "dT": 0.1720256380610289,
+      "iso_any": 0.025805756088781818
+    },
+    "repair": {
+      "S": 0.9549193548387097,
+      "dL": 0.10653503984381928,
+      "dT": 0.12096413944600475,
+      "iso_any": 0.03947425892096895
+    },
+    "targeted": {
+      "S": 1.0,
+      "dL": 0.23370080888973233,
+      "dT": 0.37080748918311435,
+      "iso_any": 0.0
+    },
+    "weather": {
+      "S": 0.9520967741935484,
+      "dL": 0.09687385577771188,
+      "dT": 0.09713524114995843,
+      "iso_any": 0.04001071364249608
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.043049337916439445,
+    "random": 0.025849423144586908,
+    "repair": 0.020104997478352288,
+    "targeted": 0.06889087398686275,
+    "weather": 0.021711304578559576
+  },
+  "criticality": {
+    "n_exact": 59,
+    "last_mile_edges": 142,
+    "max_single_cut_people": 585.3196869459717,
+    "max_single_cut_share": 0.05769912360127089,
+    "max_single_cut_share_incl_last_mile": 0.05769912360127089,
+    "edges_cutting_anyone": 1,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 343,
+        "name": "23-я линия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 585.3196869459717,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 26,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 136.2387092072608,
+        "extra_min": 0.4900393189314855
+      },
+      {
+        "rank": 3,
+        "edge": 405,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 122.8037247839555,
+        "extra_min": 0.5248457291128358
+      },
+      {
+        "rank": 4,
+        "edge": 406,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 122.72344332066514,
+        "extra_min": 0.5250408708355899
+      },
+      {
+        "rank": 5,
+        "edge": 25,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 103.39355525324699,
+        "extra_min": 0.37293617294372444
+      },
+      {
+        "rank": 6,
+        "edge": 577,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 101.434074443823,
+        "extra_min": 0.45203777373489745
+      },
+      {
+        "rank": 7,
+        "edge": 558,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 97.56602046865486,
+        "extra_min": 0.6110019308892337
+      },
+      {
+        "rank": 8,
+        "edge": 578,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 97.56602046865486,
+        "extra_min": 0.6110019308892337
+      },
+      {
+        "rank": 9,
+        "edge": 544,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 97.53261045687255,
+        "extra_min": 0.6109131405641081
+      },
+      {
+        "rank": 10,
+        "edge": 85,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 89.15379750762882,
+        "extra_min": 0.2917805004041253
+      },
+      {
+        "rank": 11,
+        "edge": 545,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 79.92859046207369,
+        "extra_min": 0.5459435059130457
+      },
+      {
+        "rank": 12,
+        "edge": 489,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 78.54666250465694,
+        "extra_min": 0.5365043979589358
+      },
+      {
+        "rank": 13,
+        "edge": 59,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 70.10585041717643,
+        "extra_min": 0.3426489286427374
+      },
+      {
+        "rank": 14,
+        "edge": 58,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 63.86455981192504,
+        "extra_min": 0.22272372972516488
+      },
+      {
+        "rank": 15,
+        "edge": 84,
+        "name": "улица Панина",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 59.53503038064245,
+        "extra_min": 0.20400197766649444
+      },
+      {
+        "rank": 16,
+        "edge": 487,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 55.7337556847821,
+        "extra_min": 0.37898382322837826
+      },
+      {
+        "rank": 17,
+        "edge": 250,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 45.56950209338707,
+        "extra_min": 0.3775711023717492
+      },
+      {
+        "rank": 18,
+        "edge": 484,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 37.87019412054589,
+        "extra_min": 0.2941730145692839
+      },
+      {
+        "rank": 19,
+        "edge": 352,
+        "name": "19-я линия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 32.73230669473524,
+        "extra_min": 0.30164526157173077
+      },
+      {
+        "rank": 20,
+        "edge": 248,
+        "name": "2-й Брагинский проезд",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 20.651227590151947,
+        "extra_min": 0.252282954503232
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

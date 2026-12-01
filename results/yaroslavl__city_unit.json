@@ -1,0 +1,385 @@
+{
+  "id": "yaroslavl__city",
+  "city": "yaroslavl",
+  "scale": "city",
+  "scale_kind": "city",
+  "title": "Ярославль, город",
+  "city_title": "Ярославль",
+  "city_type": "средний город на Волге и Которосли",
+  "color": "#008a17",
+  "center": null,
+  "radius_m": null,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 16698,
+    "n_edges": 21233,
+    "oneway_share": 0.0797,
+    "length_km": 1971.668,
+    "area_km2": 214.884,
+    "road_density_km_km2": 9.175,
+    "node_density_km2": 77.71,
+    "mean_degree": 2.5432,
+    "dead_end_share": 0.1914,
+    "meshedness": 0.1358,
+    "cyclomatic": 4536,
+    "graph_bridges": 5336,
+    "graph_bridges_share": 0.2513,
+    "graph_bridges_km": 521.479,
+    "osm_bridges": 76,
+    "closable_edges": 9356,
+    "buffer_nodes": 4715,
+    "population": 569983,
+    "home_nodes": 6013,
+    "poi_school": 137,
+    "poi_kindergarten": 212,
+    "poi_university": 68,
+    "poi_clinic": 180,
+    "poi_shop": 3381,
+    "poi_office": 299
+  },
+  "osm": {
+    "name": "yaroslavl",
+    "query": {
+      "place": "Ярославль, Россия",
+      "osm_display_name": "Yaroslavl, Yaroslavl Oblast, Central Federal District, 150000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:32:41+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf",
+    "pbf_file": "yaroslavl_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:10:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:32:32+00:00",
+    "area_km2": 214.884,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 21584,
+    "n_edges_raw": 53462,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.04846459774075258,
+      "pc_peak": 0.06,
+      "pc_peak_reliable": true,
+      "R": 0.18006363636363637
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.14574310797746118,
+      "pc_peak": 0.16,
+      "pc_peak_reliable": true,
+      "R": 0.34015116780452753
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.1851917932752994,
+      "pc_peak": 0.22,
+      "pc_peak_reliable": true,
+      "R": 0.41051747514672415
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.04,
+      "pc_peak": 0.04,
+      "pc_peak_reliable": true,
+      "R": 0.18547131392981195
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.2993023510914476,
+      "pc_peak": 0.36,
+      "pc_peak_reliable": true,
+      "R": 0.6064460294646066
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.209966463049467,
+      "dL": 0.281165030022551,
+      "dT": 0.3369840785232906,
+      "iso_any": 0.7480462143707178
+    },
+    "random": {
+      "S": 0.789156186369625,
+      "dL": 0.22725156719799122,
+      "dT": 0.27336239118636674,
+      "iso_any": 0.1654110121341625
+    },
+    "repair": {
+      "S": 0.8565876152832675,
+      "dL": 0.16565353234423374,
+      "dT": 0.1758021313065835,
+      "iso_any": 0.11403110135796313
+    },
+    "targeted": {
+      "S": 0.21571445682117618,
+      "dL": 0.204896540686077,
+      "dT": 0.20486944186122846,
+      "iso_any": 0.7274940912518348
+    },
+    "weather": {
+      "S": 0.9181902024194514,
+      "dL": 0.07846666040449453,
+      "dT": 0.078961418765968,
+      "iso_any": 0.07028314100489852
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.2714268770838097,
+    "random": 0.13154510576269907,
+    "repair": 0.10566906040138357,
+    "targeted": 0.4523535416691644,
+    "weather": 0.07067464781355015
+  },
+  "criticality": {
+    "n_exact": 1432,
+    "last_mile_edges": 6904,
+    "max_single_cut_people": 4613.006589473592,
+    "max_single_cut_share": 0.008093237083006037,
+    "max_single_cut_share_incl_last_mile": 0.008093237083006037,
+    "edges_cutting_anyone": 66,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 10593,
+        "name": "Пашуковская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 4613.006589473592,
+        "person_hours": 40.6220776605311,
+        "extra_min": 0.6260739972689653
+      },
+      {
+        "rank": 2,
+        "edge": 21593,
+        "name": "Пашуковская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 4285.297736448792,
+        "person_hours": 51.18431620709629,
+        "extra_min": 0.7277861079057443
+      },
+      {
+        "rank": 3,
+        "edge": 22437,
+        "name": "Пашуковская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 4164.770457846005,
+        "person_hours": 1.3583024360780547,
+        "extra_min": 0.16443147949974246
+      },
+      {
+        "rank": 4,
+        "edge": 25948,
+        "name": "Пашуковская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 4164.770457846005,
+        "person_hours": 0.13236213458377674,
+        "extra_min": 0.06589154062956605
+      },
+      {
+        "rank": 5,
+        "edge": 22870,
+        "name": "Брагинская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3582.666600545973,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 6,
+        "edge": 8351,
+        "name": "2-я Портовая улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2671.536770600768,
+        "person_hours": 81.39025912518937,
+        "extra_min": 0.610479768488492
+      },
+      {
+        "rank": 7,
+        "edge": 1156,
+        "name": "2-я Портовая улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2671.536770600768,
+        "person_hours": 79.88744827914029,
+        "extra_min": 0.6498341772223069
+      },
+      {
+        "rank": 8,
+        "edge": 4440,
+        "name": "Алмазная улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1782.2343920441097,
+        "person_hours": 60.33508898102115,
+        "extra_min": 0.19996456650740102
+      },
+      {
+        "rank": 9,
+        "edge": 4444,
+        "name": "Алмазная улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1782.2343920441097,
+        "person_hours": 60.33508898102115,
+        "extra_min": 0.19996456650740102
+      },
+      {
+        "rank": 10,
+        "edge": 4455,
+        "name": "Алмазная улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1782.2343920441097,
+        "person_hours": 60.33508898102115,
+        "extra_min": 0.19996456650740102
+      },
+      {
+        "rank": 11,
+        "edge": 9097,
+        "name": "Спасская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1591.5033980503197,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 12,
+        "edge": 22795,
+        "name": "Чернопрудная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1459.8262792229486,
+        "person_hours": 35.30590017653858,
+        "extra_min": 0.2638553250330857
+      },
+      {
+        "rank": 13,
+        "edge": 26612,
+        "name": "Чернопрудная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1459.8262792229486,
+        "person_hours": 35.30590017653858,
+        "extra_min": 0.2638553250330857
+      },
+      {
+        "rank": 14,
+        "edge": 2324,
+        "name": "Индустриальная улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1394.8882438242958,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 15,
+        "edge": 1444,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1317.5362307907642,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 16,
+        "edge": 20279,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 855.186558778804,
+        "person_hours": 1.727986481193561,
+        "extra_min": 0.18956564627446887
+      },
+      {
+        "rank": 17,
+        "edge": 24244,
+        "name": "Чернопрудная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 809.1119260209305,
+        "person_hours": 40.61553630010998,
+        "extra_min": 0.2807790069824224
+      },
+      {
+        "rank": 18,
+        "edge": 19372,
+        "name": "улица Батова",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 826.9691386346881,
+        "person_hours": 1.497257430621139,
+        "extra_min": 0.1731891681190218
+      },
+      {
+        "rank": 19,
+        "edge": 24242,
+        "name": "Чернопрудная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 809.1119260209305,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 20,
+        "edge": 5735,
+        "name": "улица 1905 года",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 64.83890809225704,
+        "person_hours": 726.4366715016632,
+        "extra_min": 1.2765864733206203
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "id": "novosibirsk__district_1",
+  "city": "novosibirsk",
+  "scale": "district_1",
+  "scale_kind": "district",
+  "title": "Новосибирск, район 1",
+  "city_title": "Новосибирск",
+  "city_type": "город на двух берегах",
+  "color": "#ee7fac",
+  "center": [
+    55.013,
+    82.93
+  ],
+  "radius_m": 1500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 1458,
+    "n_edges": 1761,
+    "oneway_share": 0.1607,
+    "length_km": 101.969,
+    "area_km2": 7.0686,
+    "road_density_km_km2": 14.426,
+    "node_density_km2": 206.26,
+    "mean_degree": 2.4156,
+    "dead_end_share": 0.1316,
+    "meshedness": 0.1044,
+    "cyclomatic": 304,
+    "graph_bridges": 517,
+    "graph_bridges_share": 0.2936,
+    "graph_bridges_km": 24.215,
+    "osm_bridges": 12,
+    "closable_edges": 730,
+    "buffer_nodes": 1697,
+    "population": 66275,
+    "home_nodes": 253,
+    "poi_school": 29,
+    "poi_kindergarten": 30,
+    "poi_university": 20,
+    "poi_clinic": 71,
+    "poi_shop": 779,
+    "poi_office": 170
+  },
+  "osm": {
+    "name": "novosibirsk",
+    "query": {
+      "place": "Новосибирск, Россия",
+      "osm_display_name": "Novosibirsk, Novosibirsk Oblast, Siberian Federal District, 630000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:15:58+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/siberian_federal_district/novosibirsk_oblast-latest.osm.pbf",
+    "pbf_file": "novosibirsk_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:13:12Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:15:38+00:00",
+    "area_km2": 502.543,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 50857,
+    "n_edges_raw": 127357,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.2647127659574468,
+      "pc_peak": 0.3,
+      "pc_peak_reliable": true,
+      "R": 0.5736360310928212
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.307697628458498,
+      "pc_peak": 0.4,
+      "pc_peak_reliable": true,
+      "R": 0.6188212162780065
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.3511503175723359,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.68206081390032
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.4043555555555556,
+      "pc_peak": 0.34,
+      "pc_peak_reliable": true,
+      "R": 0.691111111111111
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.48935130581297387,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.7813854595336077
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.8871284865112025,
+      "dL": 0.1740931577025574,
+      "dT": 0.2107349287042598,
+      "iso_any": 0.050781701104796496
+    },
+    "random": {
+      "S": 0.9311614083219022,
+      "dL": 0.1822124002888497,
+      "dT": 0.20577051872481805,
+      "iso_any": 0.054927653121406
+    },
+    "repair": {
+      "S": 0.9294238683127571,
+      "dL": 0.11382528881793869,
+      "dT": 0.1164870604609463,
+      "iso_any": 0.042688285597419794
+    },
+    "targeted": {
+      "S": 0.855281207133059,
+      "dL": 0.05357550710035297,
+      "dT": 0.06038645474929871,
+      "iso_any": 0.06083150696200148
+    },
+    "weather": {
+      "S": 0.9314814814814815,
+      "dL": 0.05305940024090913,
+      "dT": 0.05446601688932014,
+      "iso_any": 0.06926439823435114
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.07457898036946142,
+    "random": 0.0630062851790052,
+    "repair": 0.06348182342007086,
+    "targeted": 0.2465669957651052,
+    "weather": 0.03666668275729157
+  },
+  "criticality": {
+    "n_exact": 730,
+    "last_mile_edges": 1053,
+    "max_single_cut_people": 2681.4902552371714,
+    "max_single_cut_share": 0.04045981794069437,
+    "max_single_cut_share_incl_last_mile": 0.07885066039990303,
+    "edges_cutting_anyone": 18,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 2148,
+        "name": "Ипподромская улица",
+        "highway": "trunk",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2681.4902552371714,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 3237,
+        "name": "Ипподромская улица",
+        "highway": "trunk",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 2681.4902552371714,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 3,
+        "edge": 764,
+        "name": "улица Сибревкома",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 735.3881334575402,
+        "extra_min": 1.3092301587552055
+      },
+      {
+        "rank": 4,
+        "edge": 2888,
+        "name": "улица Сибревкома",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 735.3881334575402,
+        "extra_min": 1.3092301587552055
+      },
+      {
+        "rank": 5,
+        "edge": 527,
+        "name": "улица Кирова",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 543.9285772180402,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 6,
+        "edge": 2298,
+        "name": "улица Кирова",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 543.9285772180402,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 7,
+        "edge": 2602,
+        "name": "улица Кирова",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 543.9285772180402,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 8,
+        "edge": 1432,
+        "name": "Зыряновская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 507.33147657757104,
+        "person_hours": 1.566312140517432,
+        "extra_min": 0.16008661517342668
+      },
+      {
+        "rank": 9,
+        "edge": 2823,
+        "name": "Зыряновская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 507.33147657757104,
+        "person_hours": 1.566312140517432,
+        "extra_min": 0.16008661517342668
+      },
+      {
+        "rank": 10,
+        "edge": 812,
+        "name": "Большевистская улица — дорога",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 378.93138032039025,
+        "person_hours": 0.006067358540042589,
+        "extra_min": 0.024496789478623052
+      },
+      {
+        "rank": 11,
+        "edge": 2903,
+        "name": "Октябрьская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 297.17059296435696,
+        "person_hours": 3.7727878814640903,
+        "extra_min": 0.24134735250023856
+      },
+      {
+        "rank": 12,
+        "edge": 3723,
+        "name": "Октябрьская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 297.17059296435696,
+        "person_hours": 3.7727878814640903,
+        "extra_min": 0.24134735250023856
+      },
+      {
+        "rank": 13,
+        "edge": 2541,
+        "name": "Октябрьская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 297.17059296435696,
+        "person_hours": 3.7727878814640903,
+        "extra_min": 0.24134735250023856
+      },
+      {
+        "rank": 14,
+        "edge": 2884,
+        "name": "Ипподромская улица",
+        "highway": "trunk",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 289.11860812914176,
+        "extra_min": 0.4772490052889353
+      },
+      {
+        "rank": 15,
+        "edge": 2778,
+        "name": "Ипподромская улица",
+        "highway": "trunk",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 289.11860812914176,
+        "extra_min": 0.4772490052889353
+      },
+      {
+        "rank": 16,
+        "edge": 193,
+        "name": "Ипподромская улица",
+        "highway": "trunk",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 289.11860812914176,
+        "extra_min": 0.4772490052889353
+      },
+      {
+        "rank": 17,
+        "edge": 2777,
+        "name": "Ипподромская улица — дорога",
+        "highway": "trunk_link",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 289.11860812914176,
+        "extra_min": 0.4772490052889353
+      },
+      {
+        "rank": 18,
+        "edge": 520,
+        "name": "улица Белинского",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 239.9681647858153,
+        "extra_min": 0.7005590764186861
+      },
+      {
+        "rank": 19,
+        "edge": 513,
+        "name": "улица Белинского",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 157.88982836557778,
+        "extra_min": 0.4167158953777579
+      },
+      {
+        "rank": 20,
+        "edge": 3252,
+        "name": "улица Сибревкома — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 147.50093297135936,
+        "extra_min": 0.5073241369157401
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.45
+  },
+  "flows_vs_connectivity": {
+    "top_n": 20,
+    "overlap": 6,
+    "jaccard": 0.17647058823529413
+  },
+  "flows_at_p": {
+    "random": {
+      "d_vehicle_hours_rel": 0.39681574537613457,
+      "overloaded_share": 0.008137100994243852
+    },
+    "accidents": {
+      "d_vehicle_hours_rel": 0.9795737879984424,
+      "overloaded_share": 0.015698587127158554
+    },
+    "repair": {
+      "d_vehicle_hours_rel": 0.2862973688172817,
+      "overloaded_share": 0.008346415489272632
+    },
+    "weather": {
+      "d_vehicle_hours_rel": 0.14481650524045142,
+      "overloaded_share": 0.005442176870748299
+    }
+  },
+  "flows": {
+    "vehicle_hours": 342.2811344431127,
+    "overloaded_share": 0.0038510911424903724,
+    "overloaded_km_share": 0.0016321013670865232,
+    "lost_trips": 0.0,
+    "iterations": 5,
+    "total_trips": 6627.539103531498,
+    "zones": [
+      150,
+      150
+    ]
+  }
+}

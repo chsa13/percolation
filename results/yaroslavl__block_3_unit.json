@@ -1,0 +1,387 @@
+{
+  "id": "yaroslavl__block_3",
+  "city": "yaroslavl",
+  "scale": "block_3",
+  "scale_kind": "block",
+  "title": "Ярославль, квартал 3",
+  "city_title": "Ярославль",
+  "city_type": "средний город на Волге и Которосли",
+  "color": "#008a17",
+  "center": [
+    57.583215,
+    39.880834
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 57,
+    "n_edges": 60,
+    "oneway_share": 0.0,
+    "length_km": 6.393,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 8.14,
+    "node_density_km2": 72.57,
+    "mean_degree": 2.1053,
+    "dead_end_share": 0.0837,
+    "meshedness": 0.0367,
+    "cyclomatic": 4,
+    "graph_bridges": 29,
+    "graph_bridges_share": 0.4833,
+    "graph_bridges_km": 2.598,
+    "osm_bridges": 0,
+    "closable_edges": 50,
+    "buffer_nodes": 194,
+    "population": 1721,
+    "home_nodes": 38,
+    "poi_school": 1,
+    "poi_kindergarten": 3,
+    "poi_clinic": 3,
+    "poi_shop": 20,
+    "poi_office": 3
+  },
+  "osm": {
+    "name": "yaroslavl",
+    "query": {
+      "place": "Ярославль, Россия",
+      "osm_display_name": "Yaroslavl, Yaroslavl Oblast, Central Federal District, 150000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:32:41+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf",
+    "pbf_file": "yaroslavl_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:10:17Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:32:32+00:00",
+    "area_km2": 214.884,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 21584,
+    "n_edges_raw": 53462,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 100,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9204947368421053
+    },
+    {
+      "scenario": "random",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9160385964912281
+    },
+    {
+      "scenario": "repair",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.9071929824561404
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8961403508771929
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8890877192982456
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9945614035087719,
+      "dL": 0.13117560478495172,
+      "dT": 0.12691760358581106,
+      "iso_any": 0.00218647573071297
+    },
+    "random": {
+      "S": 0.9756140350877193,
+      "dL": 0.09608401479407663,
+      "dT": 0.09455747242172845,
+      "iso_any": 0.015334816405458512
+    },
+    "repair": {
+      "S": 0.9724561403508771,
+      "dL": 0.07904714579543644,
+      "dT": 0.0789652510952825,
+      "iso_any": 0.020375197056767685
+    },
+    "targeted": {
+      "S": 0.9473684210526315,
+      "dL": 0.03476633647523508,
+      "dT": 0.03443095189840095,
+      "iso_any": 0.03162088755877718
+    },
+    "weather": {
+      "S": 0.9633333333333333,
+      "dL": 0.06770298738354287,
+      "dT": 0.06846779455115867,
+      "iso_any": 0.019583667007259886
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.09696875705718913,
+    "random": 0.047486400485731356,
+    "repair": 0.05345464458934651,
+    "targeted": 0.9532911209258569,
+    "weather": 0.05696332904099038
+  },
+  "criticality": {
+    "n_exact": 50,
+    "last_mile_edges": 68,
+    "max_single_cut_people": 0.0,
+    "max_single_cut_share": 0.0,
+    "max_single_cut_share_incl_last_mile": 0.07269059840824563,
+    "edges_cutting_anyone": 0,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 15,
+        "name": "Суздальская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 17.365527830713805,
+        "extra_min": 0.4742954679530174
+      },
+      {
+        "rank": 2,
+        "edge": 14,
+        "name": "Суздальская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 16.864491917656757,
+        "extra_min": 0.3705975187094106
+      },
+      {
+        "rank": 3,
+        "edge": 164,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.031826706345413,
+        "extra_min": 0.21466286905421275
+      },
+      {
+        "rank": 4,
+        "edge": 163,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 5.1114065518926,
+        "extra_min": 0.26566976346863796
+      },
+      {
+        "rank": 5,
+        "edge": 261,
+        "name": "переулок Минина — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.856263344872492,
+        "extra_min": 0.378223618543157
+      },
+      {
+        "rank": 6,
+        "edge": 146,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.836425916522896,
+        "extra_min": 0.43572645039607777
+      },
+      {
+        "rank": 7,
+        "edge": 162,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.414501528942876,
+        "extra_min": 0.3675653984462863
+      },
+      {
+        "rank": 8,
+        "edge": 13,
+        "name": "улица Пожарского — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.383157223187069,
+        "extra_min": 0.45485011076883175
+      },
+      {
+        "rank": 9,
+        "edge": 145,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 3.8321526913950037,
+        "extra_min": 0.39118807977831016
+      },
+      {
+        "rank": 10,
+        "edge": 165,
+        "name": "улица Кривова",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 3.652703068236718,
+        "extra_min": 0.16229671312372632
+      },
+      {
+        "rank": 11,
+        "edge": 158,
+        "name": "улица Щорса",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 2.732177748383958,
+        "extra_min": 0.2682589173247333
+      },
+      {
+        "rank": 12,
+        "edge": 141,
+        "name": "Суздальское шоссе",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.9928500586269746,
+        "extra_min": 0.17954115233123025
+      },
+      {
+        "rank": 13,
+        "edge": 186,
+        "name": "Суздальское шоссе",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.9152347470449933,
+        "extra_min": 0.07974599288740311
+      },
+      {
+        "rank": 14,
+        "edge": 289,
+        "name": "Суздальское шоссе — дорога",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.7221538407199184,
+        "extra_min": 0.05940096221413093
+      },
+      {
+        "rank": 15,
+        "edge": 195,
+        "name": "улица Щорса",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.4149219729161313,
+        "extra_min": 0.18956615691927853
+      },
+      {
+        "rank": 16,
+        "edge": 142,
+        "name": "Суздальское шоссе",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.2069197676428265,
+        "extra_min": 0.1294666643126385
+      },
+      {
+        "rank": 17,
+        "edge": 153,
+        "name": "улица Щорса",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.0299581483518485,
+        "extra_min": 0.1379900882932497
+      },
+      {
+        "rank": 18,
+        "edge": 188,
+        "name": "Суздальское шоссе",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 1.0258106493643662,
+        "extra_min": 0.04288959468170241
+      },
+      {
+        "rank": 19,
+        "edge": 12,
+        "name": "улица Пожарского",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.8389616775951165,
+        "extra_min": 0.4846642845398076
+      },
+      {
+        "rank": 20,
+        "edge": 155,
+        "name": "улица Щорса",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.48537138162807514,
+        "extra_min": 0.20105682439098677
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

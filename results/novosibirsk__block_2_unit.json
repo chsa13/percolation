@@ -1,0 +1,375 @@
+{
+  "id": "novosibirsk__block_2",
+  "city": "novosibirsk",
+  "scale": "block_2",
+  "scale_kind": "block",
+  "title": "Новосибирск, квартал 2",
+  "city_title": "Новосибирск",
+  "city_type": "город на двух берегах",
+  "color": "#ee7fac",
+  "center": [
+    55.0,
+    82.93
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 3,
+    "n_edges": 2,
+    "oneway_share": 0.0,
+    "length_km": 0.018,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 0.023,
+    "node_density_km2": 3.82,
+    "mean_degree": 1.3333,
+    "dead_end_share": 0.1176,
+    "meshedness": 0.0,
+    "cyclomatic": 0,
+    "graph_bridges": 2,
+    "graph_bridges_share": 1.0,
+    "graph_bridges_km": 0.018,
+    "osm_bridges": 0,
+    "closable_edges": 89,
+    "buffer_nodes": 63,
+    "population": 0,
+    "home_nodes": 0
+  },
+  "osm": {
+    "name": "novosibirsk",
+    "query": {
+      "place": "Новосибирск, Россия",
+      "osm_display_name": "Novosibirsk, Novosibirsk Oblast, Siberian Federal District, 630000, Russia"
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T14:15:58+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/siberian_federal_district/novosibirsk_oblast-latest.osm.pbf",
+    "pbf_file": "novosibirsk_oblast-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:13:12Z",
+    "pbf_file_mtime_utc": "2026-12-01T14:15:38+00:00",
+    "area_km2": 502.543,
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 50857,
+    "n_edges_raw": 127357,
+    "license": "© OpenStreetMap contributors, ODbL"
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.34,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.6144444444444443
+    },
+    {
+      "scenario": "random",
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8613333333333333
+    },
+    {
+      "scenario": "repair",
+      "pc_half": NaN,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.8433333333333333
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.15,
+      "pc_peak": 0.02,
+      "pc_peak_reliable": true,
+      "R": 0.44
+    },
+    {
+      "scenario": "weather",
+      "pc_half": NaN,
+      "pc_peak": 0.04,
+      "pc_peak_reliable": true,
+      "R": 0.9368888888888889
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.7666666666666667,
+      "dL": NaN,
+      "dT": NaN,
+      "iso_any": NaN
+    },
+    "random": {
+      "S": 0.9555555555555556,
+      "dL": NaN,
+      "dT": NaN,
+      "iso_any": NaN
+    },
+    "repair": {
+      "S": 0.9333333333333333,
+      "dL": NaN,
+      "dT": NaN,
+      "iso_any": NaN
+    },
+    "targeted": {
+      "S": 0.6666666666666666,
+      "dL": NaN,
+      "dT": NaN,
+      "iso_any": NaN
+    },
+    "weather": {
+      "S": 0.9333333333333333,
+      "dL": NaN,
+      "dT": NaN,
+      "iso_any": NaN
+    }
+  },
+  "criticality": {
+    "n_exact": 89,
+    "last_mile_edges": 25,
+    "max_single_cut_people": 0.0,
+    "max_single_cut_share": 0.0,
+    "max_single_cut_share_incl_last_mile": 0.0,
+    "edges_cutting_anyone": 0,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 16,
+        "name": "проезд без названия",
+        "highway": "service",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 2,
+        "edge": 17,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 3,
+        "edge": 18,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 4,
+        "edge": 19,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 5,
+        "edge": 20,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 6,
+        "edge": 21,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 7,
+        "edge": 22,
+        "name": "проезд без названия",
+        "highway": "service",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 8,
+        "edge": 23,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 9,
+        "edge": 24,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 10,
+        "edge": 25,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 11,
+        "edge": 26,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 12,
+        "edge": 27,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 13,
+        "edge": 28,
+        "name": "проезд без названия",
+        "highway": "service",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 14,
+        "edge": 29,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 15,
+        "edge": 30,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 16,
+        "edge": 32,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 17,
+        "edge": 33,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 18,
+        "edge": 34,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 19,
+        "edge": 35,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 20,
+        "edge": 36,
+        "name": "улица без названия",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  }
+}

@@ -125,6 +125,19 @@ flows:
   scenarios: [random, accidents, repair, weather]
   critical_top_k: 30          # для скольких самых загруженных рёбер считаем «критичность по потокам»
 
+# --- Выборка участков одного размера (главный вопрос: размер, планировка или плотность) ---
+# В каждом городе до per_city непересекающихся кругов radius_m в жилых районах (центр — случайный
+# дом ∝ жителям). Для каждого — устойчивость и характеристики сети; дальше регрессия по всем кругам.
+sample:
+  enabled: true
+  radius_m: 750
+  edge_buffer_m: 750
+  per_city: 25
+  repeats: 30
+  scenarios: [random, accidents, targeted]
+  min_roads: 30            # меньше перекрываемых дорог — круг не берём (окраина, лес)
+  min_pop: 1000
+
 # --- Краевой эффект ---------------------------------------------------------
 # Граница участка обрезает дороги, которые идут дальше: без них окраины выглядят отрезанными.
 # Поэтому граф берётся с полосой запаса за границей. Её дороги дают объезды, но не перекрываются,
@@ -209,7 +222,7 @@ cities:
       city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
 
   novosibirsk:
-    enabled: false
+    enabled: true
     title: Новосибирск
     type: город на двух берегах
     color: "#ee7fac"
@@ -222,8 +235,17 @@ cities:
       district: {centers: [[55.0130, 82.9300]], n_centers: 1}   # у Октябрьского моста
       city:     {repeats: 10, criticality: {top_k: 300}, flows: {enabled: false}}
 
+  yaroslavl:
+    enabled: true
+    title: Ярославль
+    type: средний город на Волге и Которосли
+    color: "#008a17"
+    place: "Ярославль, Россия"
+    pbf: https://download.openstreetmap.fr/extracts/russia/central_federal_district/yaroslavl_oblast-latest.osm.pbf
+    population_total: 570000  # ≈ Росстат, уточнить
+
   barcelona:
-    enabled: false
+    enabled: true
     title: Барселона (Эшампле)
     type: регулярная сетка
     color: "#6a4ce2"

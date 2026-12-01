@@ -247,3 +247,55 @@ def value_at(summary: pd.DataFrame, metric: str, scenario: str, p: float) -> flo
     if s.empty:
         return float("nan")
     return float(np.interp(p, s["p"], s["mean"]))
+
+
+# --------------------------------------------------------------------------- бутстреп
+
+def _thresholds_vec(p: np.ndarray, S: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """pc_half и R для каждой строки S (B × len(p)) — векторно."""
+    below = S < 0.5
+    has = below.any(axis=1)
+    i = np.where(has, below.argmax(axis=1), 0)
+    i0 = np.maximum(i - 1, 0)
+    rows = np.arange(len(S))
+    s0, s1 = S[rows, i0], S[rows, i]
+    frac = np.divide(s0 - 0.5, s0 - s1, out=np.zeros_like(s0), where=(s0 - s1) != 0)
+    pc = np.where(i == 0, p[0], p[i0] + frac * (p[i] - p[i0]))
+    pc = np.where(has, pc, np.nan)
+    R = np.trapezoid(S, p, axis=1) / (p[-1] - p[0])
+    return pc, R
+
+
+def bootstrap_thresholds(mc: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
+    """95 % бутстреп-интервалы порога pc_half и устойчивости R: повторы Монте-Карло выбираются
+    с возвращением, кривая S(p) усредняется заново. Для детерминированного сценария (целевая атака)
+    интервал вырождается в точку. Возвращает scenario, pc, pc_lo, pc_hi, R, R_lo, R_hi, n_reps
+    и сами выборки (столбцы pc_boot, R_boot — для сравнения участков)."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for kind, g in mc.groupby("scenario"):
+        W = g.pivot_table(index="rep", columns="p", values="S")
+        p = W.columns.to_numpy(dtype=float)
+        A = W.to_numpy()
+        n = len(A)
+        idx = rng.integers(0, n, size=(n_boot, n))
+        Sb = A[idx].mean(axis=1)
+        pc_b, R_b = _thresholds_vec(p, Sb)
+        pc0, R0 = _thresholds_vec(p, A.mean(axis=0, keepdims=True))
+        q = lambda x, a: float(np.nanpercentile(x, a)) if np.isfinite(x).any() else float("nan")  # noqa: E731
+        out.append({"scenario": kind, "pc": float(pc0[0]), "pc_lo": q(pc_b, 2.5), "pc_hi": q(pc_b, 97.5),
+                    "R": float(R0[0]), "R_lo": q(R_b, 2.5), "R_hi": q(R_b, 97.5), "n_reps": n,
+                    "pc_boot": pc_b, "R_boot": R_b})
+    return pd.DataFrame(out)
+
+
+def diff_ci(a: np.ndarray, b: np.ndarray, seed: int = 0) -> dict:
+    """Разница двух независимых бутстреп-выборок: среднее, 95 % интервал и доля, где a > b."""
+    rng = np.random.default_rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    a, b = a[np.isfinite(a)], b[np.isfinite(b)]
+    if not len(a) or not len(b):
+        return {"diff": float("nan"), "lo": float("nan"), "hi": float("nan"), "p_greater": float("nan")}
+    d = rng.permutation(a)[: min(len(a), len(b))] - rng.permutation(b)[: min(len(a), len(b))]
+    return {"diff": float(np.mean(d)), "lo": float(np.percentile(d, 2.5)), "hi": float(np.percentile(d, 97.5)),
+            "p_greater": float((d > 0).mean())}
