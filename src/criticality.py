@@ -14,7 +14,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from .metrics import Evaluator
-from .scenarios import n_remove
+from .scenarios import n_closed
 from .simulate import _workers
 
 log = logging.getLogger(__name__)
@@ -61,7 +61,7 @@ def mc_edge_scores(net, mc: pd.DataFrame, orders: dict, p_max: float, penalty: f
     for rep, p, z in df[["rep", "p", "z"]].itertuples(index=False):
         if rep not in orders:
             continue
-        idx = orders[rep][: n_remove(net.m, p)]
+        idx = orders[rep][: n_closed(net, p)]
         s[idx] += z
         c[idx] += 1
     with np.errstate(invalid="ignore"):
@@ -77,12 +77,14 @@ def criticality(net, settings: dict, mc: pd.DataFrame | None = None, orders: dic
     if net.betweenness is None:
         raise ValueError("нужна net.compute_betweenness()")
     bridges = net.graph_bridges()
-    if net.m <= cc["exact_max_edges"]:
-        exact = np.arange(net.m)
+    ids = net.closable_ids                          # дворовые проезды в рейтинг не входят
+    if len(ids) <= cc["exact_max_edges"]:
+        exact = ids
     else:
-        top = np.argsort(-net.betweenness, kind="stable")[: cc["top_k"]]
-        exact = np.union1d(top, bridges)
-    log.info("%s: точная критичность для %d из %d рёбер", net.name, len(exact), net.m)
+        top = ids[np.argsort(-net.betweenness[ids], kind="stable")[: cc["top_k"]]]
+        exact = np.union1d(top, np.intersect1d(bridges, ids))
+    log.info("%s: точная критичность для %d из %d перекрываемых дорог (всего рёбер %d)",
+             net.name, len(exact), len(ids), net.m)
     ex = single_edge_impacts(net, exact, critical, n_jobs)
 
     df = pd.DataFrame({"edge": np.arange(net.m)})
@@ -104,8 +106,10 @@ def criticality(net, settings: dict, mc: pd.DataFrame | None = None, orders: dic
     # Их перекрытие отрезает только дома в тупике; узкие места сети ищем среди остальных.
     core = np.array(net.g.coreness()) >= 2
     df["last_mile"] = ~(core[net.edges[df["edge"].to_numpy(), 0]] & core[net.edges[df["edge"].to_numpy(), 1]])
+    closable = np.ones(net.m, bool) if net.closable is None else net.closable
+    df["closable"] = closable[df["edge"].to_numpy()]
     rc = np.full(len(df), np.nan)
-    sel = ~df["last_mile"].to_numpy()
+    sel = (~df["last_mile"] & df["closable"]).to_numpy()
     rc[sel] = np.arange(1, sel.sum() + 1)             # df уже отсортирован по рангу
     df["rank_core"] = rc
     df = df.drop(columns=["_k1", "_k2"]).sort_values("edge").reset_index(drop=True)
@@ -117,7 +121,7 @@ def criticality(net, settings: dict, mc: pd.DataFrame | None = None, orders: dic
         floor = crit[df["exact"]].min() if df["exact"].any() else 0.0
         r = df.loc[~df["exact"], "rank"]
         crit[~df["exact"]] = floor * (1 - (r - r.min()) / max(r.max() - r.min(), 1))
-    df["crit"] = crit.astype(float)
+    df["crit"] = np.where(df["closable"], crit.astype(float), 0.0)
     df["betweenness"] = net.betweenness
     df["graph_bridge"] = np.isin(df["edge"], bridges)
     for c in ("name", "near_name", "highway", "ref", "lanes", "bridge", "tunnel"):

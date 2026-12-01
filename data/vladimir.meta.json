@@ -1,0 +1,28 @@
+{
+  "name": "vladimir",
+  "query": {
+    "place": "Владимир, Россия",
+    "osm_display_name": "Vladimir, городской округ Владимир, Vladimir Oblast, Central Federal District, 600000, Russia"
+  },
+  "network_type": "drive_service",
+  "downloaded_at_utc": "2026-12-01T09:59:14+00:00",
+  "osmnx_version": "2.2.0",
+  "source": "pbf",
+  "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/vladimir_oblast-latest.osm.pbf",
+  "pbf_file": "vladimir_oblast-latest.osm.pbf",
+  "pbf_osm_timestamp": "2026-12-01T00:08:22Z",
+  "pbf_file_mtime_utc": "2026-12-01T09:59:07+00:00",
+  "area_km2": 133.196,
+  "n_nodes_raw": 14569,
+  "n_edges_raw": 34876,
+  "license": "© OpenStreetMap contributors, ODbL",
+  "pois_counts": {
+    "home": 10699,
+    "shop": 3357,
+    "office": 629,
+    "clinic": 128,
+    "kindergarten": 105,
+    "university": 71,
+    "school": 55
+  }
+}

@@ -37,28 +37,35 @@ def n_remove(m: int, p: float) -> int:
     return int(round(p * m))
 
 
+def n_closed(net, p: float) -> int:
+    """Сколько дорог перекрыто при доле p (доля — от перекрываемых дорог, без дворовых проездов)."""
+    return n_remove(net.n_closable, p)
+
+
 def removal_order(net, kind: str, seed: int, rep: int = 0, params: dict | None = None,
                   limit: int | None = None) -> np.ndarray:
-    """Порядок перекрытия рёбер (int-массив id рёбер). limit — сколько первых рёбер нужно (по умолчанию все)."""
+    """Порядок перекрытия рёбер (int-массив id рёбер). Участвуют только перекрываемые дороги
+    (net.closable); limit — сколько первых рёбер нужно (по умолчанию все перекрываемые)."""
     params = {**DEFAULT_PARAMS, **(params or {})}
-    m = net.m
+    ids = net.closable_ids
+    m = len(ids)
     limit = m if limit is None else min(int(limit), m)
     rng = rng_for(seed, kind, rep)
 
     if kind == "random":
-        return rng.permutation(m)[:limit]
+        return ids[rng.permutation(m)][:limit]
 
     if kind in ("accidents", "targeted"):
         if net.betweenness is None:
             raise ValueError("нужна net.compute_betweenness()")
-        b = net.betweenness.astype(float)
+        b = net.betweenness.astype(float)[ids]
         if kind == "targeted":
             tie = rng.random(m)                      # ничьи разбиваем случайно, но воспроизводимо
-            return np.lexsort((tie, -b))[:limit]
+            return ids[np.lexsort((tie, -b))][:limit]
         w = b + params["accidents_eps"] * max(b.mean(), 1e-12)
         # Efraimidis–Spirakis: ключ log(u)/w, первые k по убыванию = взвешенная выборка без возвращения
         keys = np.log(rng.random(m)) / w
-        return np.argsort(-keys, kind="stable")[:limit]
+        return ids[np.argsort(-keys, kind="stable")][:limit]
 
     if kind == "repair":
         lo, hi = params["repair_chunk"]
@@ -72,9 +79,11 @@ def removal_order(net, kind: str, seed: int, rep: int = 0, params: dict | None =
 
 def _repair_order(net, rng, lo: int, hi: int, limit: int) -> np.ndarray:
     inc = net.incidence
-    removed = np.zeros(net.m, dtype=bool)
+    # неперекрываемые рёбра (дворовые проезды) сразу помечаем «занятыми»: ремонт по ним не идёт
+    removed = np.ones(net.m, dtype=bool)
+    removed[net.closable_ids] = False
     order: list[int] = []
-    perm = rng.permutation(net.m)              # кандидаты на «начало ремонта»
+    perm = net.closable_ids[rng.permutation(net.n_closable)]   # кандидаты на «начало ремонта»
     pi = 0
     while len(order) < limit:
         while removed[perm[pi]]:
@@ -102,12 +111,13 @@ def _repair_order(net, rng, lo: int, hi: int, limit: int) -> np.ndarray:
 
 
 def _weather_order(net, rng, radius: float, limit: int) -> np.ndarray:
-    tree = cKDTree(net.edge_mid_xy)
+    ids = net.closable_ids
+    tree = cKDTree(net.edge_mid_xy[ids])
     removed = np.zeros(net.m, dtype=bool)
     order: list[int] = []
     while len(order) < limit:
-        c = net.edge_mid_xy[int(rng.integers(net.m))]     # центр зоны — середина случайной дороги
-        idx = np.array(tree.query_ball_point(c, r=radius), dtype=np.int64)
+        c = net.edge_mid_xy[ids[int(rng.integers(len(ids)))]]   # центр зоны — середина случайной дороги
+        idx = ids[np.array(tree.query_ball_point(c, r=radius), dtype=np.int64)]
         idx = idx[~removed[idx]]
         if len(idx) == 0:
             continue
@@ -120,7 +130,7 @@ def _weather_order(net, rng, radius: float, limit: int) -> np.ndarray:
 
 def scenario(net, kind: str, p: float, seed: int, rep: int = 0, params: dict | None = None) -> np.ndarray:
     """id перекрытых рёбер при доле p (функция scenario(G, kind, p, seed) из плана)."""
-    k = n_remove(net.m, p)
+    k = n_closed(net, p)
     return removal_order(net, kind, seed, rep, params, limit=k)[:k]
 
 

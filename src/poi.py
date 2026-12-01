@@ -38,7 +38,8 @@ CATEGORY_RU = {
 
 def load_pois(name: str, data_dir: str | Path = "data", polygon=None,
               point: tuple[float, float] | None = None, radius: float | None = None,
-              cache_dir: str | Path | None = None, force: bool = False) -> pd.DataFrame:
+              cache_dir: str | Path | None = None, force: bool = False,
+              pbf_file: str | Path | None = None) -> pd.DataFrame:
     """Скачивает точки интереса OSM в тех же границах, что и граф, и сохраняет в data/<name>_pois.parquet.
 
     Колонки: category, lon, lat, building, flats, levels, area_m2, name, osm_id.
@@ -53,10 +54,19 @@ def load_pois(name: str, data_dir: str | Path = "data", polygon=None,
     log.info("точки %s: скачиваю OSM", name)
     from .progress import osm_progress
 
-    with osm_progress("Точки интереса (дома, школы, магазины…)"):
-        if polygon is not None:
+    if pbf_file is not None:
+        from .osm_pbf import features_from_pbf_polygon
+
+        if polygon is None:
+            from .graph import _circle_polygon
+
+            polygon = _circle_polygon(point[1], point[0], radius)
+        gdf = features_from_pbf_polygon(pbf_file, polygon, OSM_TAGS)
+    elif polygon is not None:
+        with osm_progress("Точки интереса (дома, школы, магазины…)"):
             gdf = ox.features_from_polygon(polygon, OSM_TAGS)
-        else:
+    else:
+        with osm_progress("Точки интереса (дома, школы, магазины…)"):
             gdf = ox.features_from_point(point, OSM_TAGS, dist=radius)
     df = classify(gdf)
     df.to_parquet(path, index=False)

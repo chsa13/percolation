@@ -113,3 +113,26 @@ def test_flows_conservation_and_bpr():
     assert np.all(r["time"] >= net.travel_time - 1e-9)
     fw = m.assign(method="frank_wolfe")
     assert fw["vehicle_hours"] <= r["vehicle_hours"] * 1.05     # равновесие не хуже инкрементальной
+
+
+def test_bridge_tag_survives_simplification():
+    from src.graph import _truthy
+
+    assert _truthy([float("nan"), "yes"])
+    assert _truthy("viaduct")
+    assert not _truthy([float("nan"), "no"])
+    assert not _truthy(None)
+
+
+def test_yards_are_never_closed():
+    """Дворовые проезды (service) остаются в графе, но ни один сценарий их не перекрывает."""
+    net, _ = grid_net(15)
+    hw = net.edge_attr["highway"].to_numpy().copy()
+    hw[::3] = "service"
+    net.edge_attr["highway"] = hw
+    net.set_closable(["service", "living_street"])
+    yard = set(np.flatnonzero(hw == "service").tolist())
+    for kind in KINDS:
+        removed = scenario(net, kind, 0.5, seed=1)
+        assert len(removed) == n_remove(net.n_closable, 0.5), kind
+        assert not (set(removed.tolist()) & yard), kind

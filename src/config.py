@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # ключи, которые можно переопределять на уровне города и масштаба
 OVERRIDABLE = (
     "p_grid", "repeats", "scenarios", "scenario_params", "poi", "population",
-    "betweenness", "criticality", "flows", "compare_p", "network_type",
+    "betweenness", "criticality", "flows", "compare_p", "network_type", "closures",
 )
 
 

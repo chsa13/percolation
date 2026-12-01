@@ -209,3 +209,45 @@ class _ModuleProxy:
 
     def __getattr__(self, name):
         return getattr(self._m, name)
+
+
+def download_file(url: str, dest, label: str, chunk: int = 1 << 20):
+    """Скачивание файла с настоящим прогрессом: МБ из МБ, %, скорость, сколько осталось.
+    Пишет во временный .part и переименовывает только после полной загрузки."""
+    from pathlib import Path
+
+    dest = Path(dest)
+    part = dest.with_suffix(dest.suffix + ".part")
+    t0 = time.time()
+    tty = sys.stderr.isatty()
+    last = 0.0
+    with requests.get(url, stream=True, timeout=(20, 120)) as r:
+        r.raise_for_status()
+        total = int(r.headers.get("Content-Length") or 0)
+        got = 0
+        with open(part, "wb") as f:
+            for block in r.iter_content(chunk_size=chunk):
+                f.write(block)
+                got += len(block)
+                now = time.time()
+                if tty or now - last >= 5 or (total and got >= total):
+                    last = now
+                    el = max(now - t0, 1e-3)
+                    speed = got / el
+                    if total:
+                        eta = (total - got) / speed if speed > 0 else 0
+                        msg = (f"  ↓ {label}: {got / 1e6:.1f} из {total / 1e6:.1f} МБ ({100 * got / total:.0f} %) · "
+                               f"{speed / 1e6:.1f} МБ/с · осталось {_fmt_time(eta)}")
+                    else:
+                        msg = f"  ↓ {label}: {got / 1e6:.1f} МБ · {speed / 1e6:.1f} МБ/с · {_fmt_time(el)}"
+                    sys.stderr.write(("\r\033[K" + msg) if tty else msg + "\n")
+                    sys.stderr.flush()
+    if tty:
+        sys.stderr.write("\n")
+    if total and got != total:
+        part.unlink(missing_ok=True)
+        raise IOError(f"{label}: скачано {got} из {total} байт — обрыв, запустите ещё раз")
+    part.replace(dest)
+    sys.stderr.write(f"  ✓ {label}: {got / 1e6:.1f} МБ за {_fmt_time(time.time() - t0)}\n")
+    sys.stderr.flush()
+    return dest

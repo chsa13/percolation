@@ -28,6 +28,7 @@
     "graph_bridges_share": 0.2128,
     "graph_bridges_km": 3.338,
     "osm_bridges": 0,
+    "closable_edges": 77,
     "population": 10788,
     "home_nodes": 69,
     "poi_school": 1,
@@ -80,86 +81,86 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.17828947368421053,
-      "pc_peak": 0.16,
+      "pc_half": 0.4641584158415841,
+      "pc_peak": 0.3,
       "pc_peak_reliable": true,
-      "R": 0.4123606557377049
+      "R": 0.7399420765027322
     },
     {
       "scenario": "random",
-      "pc_half": 0.27467611336032394,
-      "pc_peak": 0.34,
+      "pc_half": NaN,
+      "pc_peak": 0.44,
       "pc_peak_reliable": true,
-      "R": 0.5669584699453551
+      "R": 0.7936098360655738
     },
     {
       "scenario": "repair",
-      "pc_half": 0.28934853420195444,
-      "pc_peak": 0.34,
+      "pc_half": NaN,
+      "pc_peak": 0.48,
       "pc_peak_reliable": true,
-      "R": 0.5862622950819671
+      "R": 0.7982644808743169
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.1330769230769231,
-      "pc_peak": 0.2,
+      "pc_half": 0.35307692307692307,
+      "pc_peak": 0.26,
       "pc_peak_reliable": true,
-      "R": 0.32469945355191254
+      "R": 0.6657923497267759
     },
     {
       "scenario": "weather",
-      "pc_half": 0.4505179282868526,
+      "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7320601092896175
+      "R": 0.8354043715846995
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.7600546448087432,
-      "dL": 0.20907997385491955,
-      "dT": 0.23428371682202845,
-      "iso_any": 0.7595238311775073
+      "S": 0.926448087431694,
+      "dL": 0.09814008827936833,
+      "dT": 0.11692419413380688,
+      "iso_any": 0.29350686742480553
     },
     "random": {
-      "S": 0.8954098360655738,
-      "dL": 0.15471679034781585,
-      "dT": 0.1614843545221559,
-      "iso_any": 0.5378223855766917
+      "S": 0.9530054644808743,
+      "dL": 0.08072713409492806,
+      "dT": 0.09339146999481894,
+      "iso_any": 0.12807983656734595
     },
     "repair": {
-      "S": 0.8693442622950819,
-      "dL": 0.0900193131899658,
-      "dT": 0.09331611082016245,
-      "iso_any": 0.5280136090245907
+      "S": 0.9519672131147542,
+      "dL": 0.051797541288199474,
+      "dT": 0.05625416479182213,
+      "iso_any": 0.12041518516912475
     },
     "targeted": {
-      "S": 0.5628415300546448,
-      "dL": 0.09952927886397167,
-      "dT": 0.10918249077615139,
+      "S": 0.8415300546448088,
+      "dL": 0.054047681489016286,
+      "dT": 0.056659114392809906,
       "iso_any": 1.0
     },
     "weather": {
-      "S": 0.9002732240437159,
-      "dL": 0.03288770595289403,
-      "dT": 0.0375132498018324,
-      "iso_any": 0.249361441114408
+      "S": 0.9442076502732241,
+      "dL": 0.03529011939404586,
+      "dT": 0.03852248190222774,
+      "iso_any": 0.16349553364804809
     }
   },
   "iso_max_step": {
-    "accidents": 0.20387008139300117,
-    "random": 0.15390449957641072,
-    "repair": 0.19359973134157005,
+    "accidents": 0.07808091884919488,
+    "random": 0.08851699668480259,
+    "repair": 0.09457790916424974,
     "targeted": 1.0,
-    "weather": 0.12018329545885811
+    "weather": 0.13164973381624387
   },
   "criticality": {
-    "n_exact": 235,
+    "n_exact": 77,
     "last_mile_edges": 45,
     "max_single_cut_people": 10788.235474167703,
     "max_single_cut_share": 1.0,
     "max_single_cut_share_incl_last_mile": 1.0,
-    "edges_cutting_anyone": 5,
+    "edges_cutting_anyone": 3,
     "top": [
       {
         "rank": 1,
@@ -174,12 +175,12 @@
       },
       {
         "rank": 2,
-        "edge": 82,
-        "name": "проезд без названия",
-        "highway": "service",
+        "edge": 216,
+        "name": "Волховская набережная",
+        "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": true,
-        "cut_people": 1555.7717588676605,
+        "cut_people": 649.1391391113865,
         "person_hours": 0.0,
         "extra_min": 0.0
       },
@@ -196,39 +197,6 @@
       },
       {
         "rank": 4,
-        "edge": 216,
-        "name": "Волховская набережная",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 649.1391391113865,
-        "person_hours": 0.0,
-        "extra_min": 0.0
-      },
-      {
-        "rank": 5,
-        "edge": 84,
-        "name": "Молодёжный бульвар — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 370.43425970652874,
-        "person_hours": 10.109501914690727,
-        "extra_min": 0.18417108422723247
-      },
-      {
-        "rank": 6,
-        "edge": 130,
-        "name": "Волховская набережная — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 91.2731559702008,
-        "extra_min": 0.39838758622134407
-      },
-      {
-        "rank": 7,
         "edge": 30,
         "name": "Молодёжный бульвар",
         "highway": "tertiary",
@@ -239,29 +207,7 @@
         "extra_min": 0.46367055363210685
       },
       {
-        "rank": 8,
-        "edge": 124,
-        "name": "Советская улица — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 40.89903900543944,
-        "extra_min": 0.19934607328306944
-      },
-      {
-        "rank": 9,
-        "edge": 125,
-        "name": "Советская улица — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 35.661257947431054,
-        "extra_min": 0.1756749781610808
-      },
-      {
-        "rank": 10,
+        "rank": 5,
         "edge": 52,
         "name": "Молодёжный бульвар — улица",
         "highway": "residential",
@@ -272,7 +218,7 @@
         "extra_min": 0.24938179249900297
       },
       {
-        "rank": 11,
+        "rank": 6,
         "edge": 22,
         "name": "Советская улица",
         "highway": "tertiary",
@@ -283,7 +229,7 @@
         "extra_min": 0.371699409626025
       },
       {
-        "rank": 12,
+        "rank": 7,
         "edge": 28,
         "name": "Советская улица",
         "highway": "tertiary",
@@ -294,7 +240,7 @@
         "extra_min": 0.2232279503392108
       },
       {
-        "rank": 13,
+        "rank": 8,
         "edge": 205,
         "name": "Молодёжный бульвар — улица",
         "highway": "residential",
@@ -305,7 +251,7 @@
         "extra_min": 0.21733573389704028
       },
       {
-        "rank": 14,
+        "rank": 9,
         "edge": 53,
         "name": "Молодёжный бульвар — улица",
         "highway": "residential",
@@ -316,7 +262,7 @@
         "extra_min": 0.1653093453534016
       },
       {
-        "rank": 15,
+        "rank": 10,
         "edge": 23,
         "name": "проспект Ленина",
         "highway": "secondary",
@@ -327,7 +273,7 @@
         "extra_min": 0.24457163887390193
       },
       {
-        "rank": 16,
+        "rank": 11,
         "edge": 47,
         "name": "проспект Ленина",
         "highway": "secondary",
@@ -338,7 +284,7 @@
         "extra_min": 0.24457163887390193
       },
       {
-        "rank": 17,
+        "rank": 12,
         "edge": 80,
         "name": "Молодёжный бульвар — улица",
         "highway": "residential",
@@ -349,7 +295,7 @@
         "extra_min": 0.186808708705381
       },
       {
-        "rank": 18,
+        "rank": 13,
         "edge": 50,
         "name": "Молодёжный бульвар — улица",
         "highway": "residential",
@@ -360,18 +306,7 @@
         "extra_min": 0.14298052353736965
       },
       {
-        "rank": 19,
-        "edge": 116,
-        "name": "Советская улица — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 15.33214905958568,
-        "extra_min": 0.262009643838954
-      },
-      {
-        "rank": 20,
+        "rank": 14,
         "edge": 31,
         "name": "Молодёжный бульвар",
         "highway": "tertiary",
@@ -380,6 +315,72 @@
         "cut_people": 0.0,
         "person_hours": 13.080239334398696,
         "extra_min": 0.1184706304436465
+      },
+      {
+        "rank": 15,
+        "edge": 119,
+        "name": "Советская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 11.532723155195136,
+        "extra_min": 0.04715991744030824
+      },
+      {
+        "rank": 16,
+        "edge": 4,
+        "name": "Советская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 10.92577680449109,
+        "extra_min": 0.26641398948183825
+      },
+      {
+        "rank": 17,
+        "edge": 54,
+        "name": "Молодёжный бульвар — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 10.843922544497318,
+        "extra_min": 0.13242364051393177
+      },
+      {
+        "rank": 18,
+        "edge": 74,
+        "name": "Молодёжный бульвар — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 10.611822635284202,
+        "extra_min": 0.12728954861745162
+      },
+      {
+        "rank": 19,
+        "edge": 27,
+        "name": "Советская улица",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 9.704089114771223,
+        "extra_min": 0.1418616171108694
+      },
+      {
+        "rank": 20,
+        "edge": 155,
+        "name": "Молодёжный бульвар",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 9.079350471729938,
+        "extra_min": 0.1860529956872386
       }
     ],
     "top_osm_bridge_share": 0.0,

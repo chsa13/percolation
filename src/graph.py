@@ -58,11 +58,13 @@ def _ox(cache_dir: Path | None = None):
 def load_graph(name: str, place: str | None = None, point: tuple[float, float] | None = None,
                radius: float | None = None, network_type: str = "drive",
                data_dir: str | Path = "data", cache_dir: str | Path | None = None,
-               force: bool = False):
+               force: bool = False, pbf_url: str | None = None, pbf_dir: str | Path | None = None):
     """Скачивает дорожный граф OSM (по названию места или по точке+радиусу) и сохраняет в GraphML.
 
     Повторный вызов читает файл из data/, а не из интернета: результаты воспроизводятся,
     пока не удалён файл. Дата выгрузки пишется в data/<name>.meta.json.
+    Если задан pbf_url — данные берутся из выгрузки региона (.osm.pbf, см. src/osm_pbf.py),
+    а не из Overpass API: это в разы быстрее и не зависит от загрузки серверов.
     Возвращает (MultiDiGraph osmnx, meta).
     """
     data_dir = Path(data_dir)
@@ -80,14 +82,22 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
 
     from shapely.geometry import mapping
 
+    source = {"source": "overpass"}
     if place is not None:
         log.info("граф %s: скачиваю OSM для «%s»", name, place)
         with osm_progress("Граница города"):
             boundary = ox.geocode_to_gdf(place)
         poly = boundary.geometry.iloc[0]
-        with osm_progress("Дороги"):
-            G = ox.graph_from_polygon(poly, network_type=network_type, simplify=True,
-                                      retain_all=False, truncate_by_edge=True)
+        if pbf_url:
+            from . import osm_pbf
+
+            pbf = osm_pbf.fetch_pbf(pbf_url, pbf_dir or data_dir / "pbf", force=force, label=f"выгрузка OSM ({name})")
+            G = osm_pbf.graph_from_pbf_polygon(pbf, poly, network_type)
+            source = osm_pbf.meta_for(pbf_url, pbf)
+        else:
+            with osm_progress("Дороги"):
+                G = ox.graph_from_polygon(poly, network_type=network_type, simplify=True,
+                                          retain_all=False, truncate_by_edge=True)
         area_km2 = float(ox.projection.project_gdf(boundary).area.iloc[0]) / 1e6
         query = {"place": place, "osm_display_name": str(boundary["display_name"].iloc[0])}
     else:
@@ -95,10 +105,17 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
             raise ValueError("для point нужен radius")
         lat, lon = point
         log.info("граф %s: скачиваю OSM вокруг (%.5f, %.5f), r=%.0f м", name, lat, lon, radius)
-        with osm_progress("Дороги"):
-            G = ox.graph_from_point((lat, lon), dist=radius, dist_type="bbox",
-                                    network_type=network_type, simplify=True, truncate_by_edge=True)
         poly = _circle_polygon(lon, lat, radius)
+        if pbf_url:
+            from . import osm_pbf
+
+            pbf = osm_pbf.fetch_pbf(pbf_url, pbf_dir or data_dir / "pbf", force=force, label=f"выгрузка OSM ({name})")
+            G = osm_pbf.graph_from_pbf_polygon(pbf, poly, network_type)
+            source = osm_pbf.meta_for(pbf_url, pbf)
+        else:
+            with osm_progress("Дороги"):
+                G = ox.graph_from_point((lat, lon), dist=radius, dist_type="bbox",
+                                        network_type=network_type, simplify=True, truncate_by_edge=True)
         area_km2 = math.pi * (radius / 1000) ** 2
         query = {"point": [lat, lon], "radius_m": radius}
 
@@ -110,7 +127,7 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
         "network_type": network_type,
         "downloaded_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "osmnx_version": ox.__version__,
-        "overpass_url": ox.settings.overpass_url,
+        **({"overpass_url": ox.settings.overpass_url} if source["source"] == "overpass" else source),
         "area_km2": round(area_km2, 3),
         "n_nodes_raw": G.number_of_nodes(),
         "n_edges_raw": G.number_of_edges(),
@@ -165,7 +182,10 @@ def _number(v) -> float:
 
 
 def _truthy(v) -> bool:
-    v = _first(v)
+    """Тег вида bridge=yes. После упрощения osmnx склеивает участки и тег может стать списком
+    ([nan, 'yes']) — тогда ребро считается мостом, если мост есть хотя бы на одном участке."""
+    if isinstance(v, (list, tuple)):
+        return any(_truthy(x) for x in v)
     return v not in (None, False, "no", "False", "false", "0") and not (isinstance(v, float) and math.isnan(v))
 
 

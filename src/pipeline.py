@@ -57,14 +57,22 @@ def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=
     s0 = city_settings(cfg, city)
     point = tuple(ccfg["point"]) if "point" in ccfg else None
     radius = ccfg.get("radius_m")
+    osm = cfg.get("osm") or {}
+    pbf_url = ccfg.get("pbf") if osm.get("source", "pbf") == "pbf" else None
+    pbf_dir = path_of(cfg, "pbf") if "pbf" in cfg["paths"] else data / "pbf"
     G_raw, meta = gr.load_graph(city, place=ccfg.get("place"), point=point, radius=radius,
                                 network_type=s0["network_type"], data_dir=data, cache_dir=cache,
-                                force=force_download)
+                                force=force_download, pbf_url=pbf_url, pbf_dir=pbf_dir)
     G_city = gr.prepare_graph(G_raw, city)
     G_city.graph["area_km2"] = meta["area_km2"]
     boundary = gr.load_boundary(city, data)
+    pbf_file = None
+    if pbf_url and (force_download or not (data / f"{city}_pois.parquet").exists()):
+        from .osm_pbf import fetch_pbf
+
+        pbf_file = fetch_pbf(pbf_url, pbf_dir, label=f"выгрузка OSM ({city})")
     pois = poi.load_pois(city, data, polygon=boundary, point=point, radius=radius, cache_dir=cache,
-                         force=force_download)
+                         force=force_download, pbf_file=pbf_file)
     factor = poi.population_factor(pois, s0, ccfg.get("population_total"))
 
     for name, spec in scale_specs(cfg, city).items():
@@ -103,10 +111,12 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
     seed = int(cfg["seed"])
     uid = unit.id
     t0 = time.time()
-    log.info("=== %s: %d узлов, %d рёбер, %.0f жителей", unit.title, net.n, net.m, net.total_pop)
+    net.set_closable((s.get("closures") or {}).get("exclude_highway", ()))
+    log.info("=== %s: %d узлов, %d рёбер (из них перекрываемых %d), %.0f жителей", unit.title, net.n, net.m,
+             net.n_closable, net.total_pop)
 
     stats = gr.base_stats(net.G, net.area_km2)
-    stats.update({"population": round(net.total_pop), "home_nodes": int(len(net.home_nodes)),
+    stats.update({"closable_edges": net.n_closable,"population": round(net.total_pop), "home_nodes": int(len(net.home_nodes)),
                   **{f"poi_{t}": int(net.target_count[t].sum()) for t in net.targets}})
     bc = s["betweenness"]
     net.compute_betweenness(bc["weight"], bc["exact_max_nodes"], bc["samples"], seed, res / "cache")

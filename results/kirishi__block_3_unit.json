@@ -28,6 +28,7 @@
     "graph_bridges_share": 0.1439,
     "graph_bridges_km": 2.154,
     "osm_bridges": 0,
+    "closable_edges": 84,
     "population": 9568,
     "home_nodes": 80,
     "poi_school": 2,
@@ -79,81 +80,81 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.20829479768786127,
-      "pc_peak": 0.22,
-      "pc_peak_reliable": true,
-      "R": 0.4697556650246306
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9247576354679802
     },
     {
       "scenario": "random",
-      "pc_half": 0.30595333869670155,
-      "pc_peak": 0.32,
-      "pc_peak_reliable": true,
-      "R": 0.6265172413793103
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9462896551724138
     },
     {
       "scenario": "repair",
-      "pc_half": 0.3246256684491979,
-      "pc_peak": 0.36,
-      "pc_peak_reliable": true,
-      "R": 0.643848275862069
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.9323467980295567
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.14714285714285716,
-      "pc_peak": 0.12,
+      "pc_half": NaN,
+      "pc_peak": 0.36,
       "pc_peak_reliable": true,
-      "R": 0.3821674876847291
+      "R": 0.9040394088669951
     },
     {
       "scenario": "weather",
-      "pc_half": 0.44155591572123176,
-      "pc_peak": 0.5,
-      "pc_peak_reliable": false,
-      "R": 0.7256315270935961
+      "pc_half": NaN,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.8954059113300493
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9076847290640394,
-      "dL": 0.35237737307608685,
-      "dT": 0.36078247257799595,
-      "iso_any": 0.0669801979608612
+      "S": 0.9877339901477832,
+      "dL": 0.07934004137927797,
+      "dT": 0.09819187839864683,
+      "iso_any": 0.009494006242293948
     },
     "random": {
-      "S": 0.9530541871921183,
-      "dL": 0.2052832735904018,
-      "dT": 0.20258063463176426,
-      "iso_any": 0.05661069623071113
+      "S": 0.9944334975369458,
+      "dL": 0.05487117672521794,
+      "dT": 0.06695766755012006,
+      "iso_any": 0.006081282348563199
     },
     "repair": {
-      "S": 0.9298522167487684,
-      "dL": 0.19178017115523574,
-      "dT": 0.1811504443691016,
-      "iso_any": 0.07293795354452082
+      "S": 0.9877832512315271,
+      "dL": 0.03589925907970595,
+      "dT": 0.04333989984977423,
+      "iso_any": 0.007144986314098723
     },
     "targeted": {
-      "S": 0.9211822660098522,
-      "dL": 0.2874871829876895,
-      "dT": 0.3423935192957428,
-      "iso_any": 0.05177692223767153
+      "S": 0.9704433497536946,
+      "dL": 0.08995450081244183,
+      "dT": 0.10246094713969112,
+      "iso_any": 0.02521826252735225
     },
     "weather": {
-      "S": 0.9106403940886699,
-      "dL": 0.07530425992446173,
-      "dT": 0.06955373556175162,
-      "iso_any": 0.08885005222272549
+      "S": 0.9797536945812808,
+      "dL": 0.04290608219274976,
+      "dT": 0.0475109189166077,
+      "iso_any": 0.015353869265528213
     }
   },
   "iso_max_step": {
-    "accidents": 0.10638170979023487,
-    "random": 0.08372027871311272,
-    "repair": 0.06813105970552147,
-    "targeted": 0.2939072023118273,
-    "weather": 0.03921093129452749
+    "accidents": 0.022154569084303286,
+    "random": 0.01805868961338923,
+    "repair": 0.016339207782609694,
+    "targeted": 0.11740626406410487,
+    "weather": 0.020864608840469513
   },
   "criticality": {
-    "n_exact": 271,
+    "n_exact": 84,
     "last_mile_edges": 39,
     "max_single_cut_people": 0.0,
     "max_single_cut_share": 0.0,
@@ -173,17 +174,6 @@
       },
       {
         "rank": 2,
-        "edge": 160,
-        "name": "улица Строителей — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 17.984919855695097,
-        "extra_min": 0.340052965410432
-      },
-      {
-        "rank": 3,
         "edge": 21,
         "name": "улица Декабристов Бестужевых",
         "highway": "residential",
@@ -194,40 +184,7 @@
         "extra_min": 0.21863969616347853
       },
       {
-        "rank": 4,
-        "edge": 56,
-        "name": "проезд без названия",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 16.45303705441259,
-        "extra_min": 0.3410694513652114
-      },
-      {
-        "rank": 5,
-        "edge": 58,
-        "name": "улица Декабристов Бестужевых — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 15.897432509263885,
-        "extra_min": 0.32955183691122436
-      },
-      {
-        "rank": 6,
-        "edge": 24,
-        "name": "улица Декабристов Бестужевых — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 12.421821577930368,
-        "extra_min": 0.23857589292926293
-      },
-      {
-        "rank": 7,
+        "rank": 3,
         "edge": 32,
         "name": "улица Строителей — улица",
         "highway": "residential",
@@ -238,29 +195,7 @@
         "extra_min": 0.1430526953469167
       },
       {
-        "rank": 8,
-        "edge": 51,
-        "name": "улица Строителей — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 11.657755650439462,
-        "extra_min": 0.2521023948031444
-      },
-      {
-        "rank": 9,
-        "edge": 25,
-        "name": "улица Декабристов Бестужевых",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 11.397048252567124,
-        "extra_min": 0.1839887763793521
-      },
-      {
-        "rank": 10,
+        "rank": 4,
         "edge": 179,
         "name": "улица Декабристов Бестужевых",
         "highway": "residential",
@@ -271,7 +206,7 @@
         "extra_min": 0.1839887763793521
       },
       {
-        "rank": 11,
+        "rank": 5,
         "edge": 203,
         "name": "улица Декабристов Бестужевых",
         "highway": "residential",
@@ -282,18 +217,18 @@
         "extra_min": 0.1839887763793521
       },
       {
-        "rank": 12,
-        "edge": 119,
-        "name": "улица Нефтехимиков — проезд",
-        "highway": "service",
+        "rank": 6,
+        "edge": 25,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 9.426413484891656,
-        "extra_min": 0.14409329532524134
+        "person_hours": 11.397048252567124,
+        "extra_min": 0.1839887763793521
       },
       {
-        "rank": 13,
+        "rank": 7,
         "edge": 180,
         "name": "улица Декабристов Бестужевых",
         "highway": "residential",
@@ -304,18 +239,7 @@
         "extra_min": 0.15417470871812894
       },
       {
-        "rank": 14,
-        "edge": 43,
-        "name": "улица Декабристов Бестужевых — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 8.731228515513255,
-        "extra_min": 0.08599273439518708
-      },
-      {
-        "rank": 15,
+        "rank": 8,
         "edge": 95,
         "name": "улица Декабристов Бестужевых",
         "highway": "residential",
@@ -326,29 +250,7 @@
         "extra_min": 0.1278004361625246
       },
       {
-        "rank": 16,
-        "edge": 128,
-        "name": "улица Декабристов Бестужевых — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 7.921187897331963,
-        "extra_min": 0.10557872834828029
-      },
-      {
-        "rank": 17,
-        "edge": 150,
-        "name": "улица Строителей — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 7.593830266954315,
-        "extra_min": 0.24267253698287822
-      },
-      {
-        "rank": 18,
+        "rank": 9,
         "edge": 94,
         "name": "Берёзовый переулок",
         "highway": "residential",
@@ -359,18 +261,7 @@
         "extra_min": 0.1484354089780343
       },
       {
-        "rank": 19,
-        "edge": 44,
-        "name": "улица Строителей — проезд",
-        "highway": "service",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 7.064391212375531,
-        "extra_min": 0.09706263940620567
-      },
-      {
-        "rank": 20,
+        "rank": 10,
         "edge": 16,
         "name": "улица Строителей",
         "highway": "residential",
@@ -379,6 +270,116 @@
         "cut_people": 0.0,
         "person_hours": 6.658707218353401,
         "extra_min": 0.4240950616297035
+      },
+      {
+        "rank": 11,
+        "edge": 198,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.624717017427099,
+        "extra_min": 0.13832471523648732
+      },
+      {
+        "rank": 12,
+        "edge": 8,
+        "name": "улица Строителей",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.347391799643063,
+        "extra_min": 0.5390230522100586
+      },
+      {
+        "rank": 13,
+        "edge": 19,
+        "name": "улица Энергетиков — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.268602449973485,
+        "extra_min": 0.12393544648040623
+      },
+      {
+        "rank": 14,
+        "edge": 206,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.011665517800668,
+        "extra_min": 0.12436976777708715
+      },
+      {
+        "rank": 15,
+        "edge": 91,
+        "name": "улица Энергетиков",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 5.121750020744088,
+        "extra_min": 0.17099893865191632
+      },
+      {
+        "rank": 16,
+        "edge": 85,
+        "name": "Берёзовый переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.431451336180112,
+        "extra_min": 0.1414411036135845
+      },
+      {
+        "rank": 17,
+        "edge": 18,
+        "name": "улица Энергетиков",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 4.221939314462701,
+        "extra_min": 0.10690184258621724
+      },
+      {
+        "rank": 18,
+        "edge": 143,
+        "name": "Берёзовый переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 3.973512367690336,
+        "extra_min": 0.09959642322814637
+      },
+      {
+        "rank": 19,
+        "edge": 6,
+        "name": "улица Декабристов Бестужевых",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 3.9652133531758964,
+        "extra_min": 0.17907252272434318
+      },
+      {
+        "rank": 20,
+        "edge": 80,
+        "name": "Берёзовый переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 3.6231560900527575,
+        "extra_min": 0.11796408512696566
       }
     ],
     "top_osm_bridge_share": 0.0,

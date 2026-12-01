@@ -9,7 +9,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from .metrics import Evaluator
-from .scenarios import DETERMINISTIC, n_remove, removal_order
+from .scenarios import DETERMINISTIC, n_closed, removal_order
 
 log = logging.getLogger(__name__)
 
@@ -20,7 +20,7 @@ def _task(core, base, critical, kind, reps, p_grid, seed, params, limit, keep_or
     for r in reps:
         order = removal_order(core, kind, seed, r, params, limit=limit)
         for p in p_grid:
-            res = ev.evaluate(order[:n_remove(core.m, p)])
+            res = ev.evaluate(order[:n_closed(core, p)])
             rows.append({"scenario": kind, "p": float(p), "rep": int(r), **res})
         if keep_orders:
             orders[int(r)] = order.astype(np.int32)
@@ -36,7 +36,7 @@ def run_monte_carlo(net, scenarios, p_grid, repeats: int, seed: int, params: dic
     результат не зависит от числа процессов и порядка выполнения.
     """
     p_grid = np.asarray(p_grid, dtype=float)
-    limit = n_remove(net.m, float(p_grid.max()))
+    limit = n_closed(net, float(p_grid.max()))
     core = net.core()
     base = Evaluator(core, critical_types).base
     jobs = []

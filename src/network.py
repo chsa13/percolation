@@ -49,6 +49,7 @@ class Network:
     meta: dict = field(default_factory=dict)
     betweenness: np.ndarray | None = None
     capacity: np.ndarray | None = None
+    closable: np.ndarray | None = None  # какие рёбра можно перекрывать (не дворовые проезды)
     _incidence: list | None = None
 
     # ------------------------------------------------------------------ сборка
@@ -109,6 +110,24 @@ class Network:
                    edge_attr=attr, coords=coords,
                    area_km2=float(area_km2 or G.graph.get("area_km2") or float("nan")),
                    G=G, meta=meta or {})
+
+    def set_closable(self, exclude_highway=("service", "living_street")) -> np.ndarray:
+        """Перекрываемые дороги: все, кроме дворовых проездов и жилых зон (по тегу highway)."""
+        hw = self.edge_attr["highway"].astype(str).str.replace("_link", "", regex=False)
+        self.closable = ~hw.isin(list(exclude_highway or ())).to_numpy()
+        if not self.closable.any():               # на всякий случай: участок из одних проездов
+            self.closable[:] = True
+        return self.closable
+
+    @property
+    def closable_ids(self) -> np.ndarray:
+        if self.closable is None:
+            return np.arange(self.m)
+        return np.flatnonzero(self.closable)
+
+    @property
+    def n_closable(self) -> int:
+        return self.m if self.closable is None else int(self.closable.sum())
 
     def core(self) -> "Network":
         """Копия без тяжёлых полей (networkx-граф, полилинии) — для параллельных процессов."""

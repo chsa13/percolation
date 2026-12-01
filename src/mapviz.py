@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from .criticality import label
-from .scenarios import KIND_RU, n_remove, removal_order
+from .scenarios import KIND_RU, n_closed, removal_order
 
 log = logging.getLogger(__name__)
 TEMPLATE = Path(__file__).parent / "templates" / "map.html"
@@ -34,7 +34,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
                  stats: dict | None = None, top_n: int = 20) -> dict:
     m = net.m
     p_max = float(settings["p_grid"]["stop"])
-    limit = n_remove(m, p_max)
+    limit = n_closed(net, p_max)
     orders = {}
     for kind in settings["scenarios"]:
         order = removal_order(net, kind, seed, 0, settings["scenario_params"], limit=limit)
@@ -56,7 +56,8 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
         e.update({"crit": _r(c["crit"], 3), "rank": c["rank"].astype(int).tolist(),
                   "cut": _r(c["cut_people"].fillna(-1), 0), "ph": _r(c["person_hours"].fillna(-1), 1),
                   "xmin": _r(c["extra_min"].fillna(-1), 2), "exact": c["exact"].astype(int).tolist(),
-                  "lm": c["last_mile"].astype(int).tolist(),
+                  "lm": (c["last_mile"] | ~c["closable"]).astype(int).tolist(),
+                  "yard": (~c["closable"]).astype(int).tolist(),
                   "rank_core": [int(x) if np.isfinite(x) else -1 for x in c["rank_core"]],
                   "n_core": int((~c["last_mile"]).sum())})
         from .criticality import top_roads
@@ -77,7 +78,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
     return {
         "id": unit.id, "title": unit.title, "city": unit.city,
         "city_title": unit.city_cfg.get("title", unit.city), "scale": unit.scale,
-        "n": net.n, "m": m, "p_max": p_max,
+        "n": net.n, "m": m, "mc": net.n_closable, "p_max": p_max,
         "bounds": [[float(ll[:, 0].min()), float(ll[:, 1].min())], [float(ll[:, 0].max()), float(ll[:, 1].max())]],
         "edges": e, "top": top,
         "orders": orders, "scenario_names": {k: KIND_RU[k] for k in orders},
@@ -99,7 +100,7 @@ def write_unit(map_dir: Path, payload: dict):
           f"window.PERCOLATION_DATA[{json.dumps(payload['id'])}] = "
           f"{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))};\n")
     (d / f"{payload['id']}.js").write_text(js, encoding="utf-8")
-    meta = {k: payload[k] for k in ("id", "title", "city", "city_title", "scale", "n", "m", "has_flows")}
+    meta = {k: payload[k] for k in ("id", "title", "city", "city_title", "scale", "n", "m", "mc", "has_flows")}
     (d / f"{payload['id']}.meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     log.info("карта: данные %s (%.1f МБ)", payload["id"], len(js) / 1e6)
 

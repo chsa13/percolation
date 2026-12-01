@@ -148,7 +148,10 @@ def static_map(net, crit: pd.DataFrame, title: str, path, flow: np.ndarray | Non
         lw = 0.4 + 3.2 * np.sqrt(flow / flow.max())
     else:
         lw = 0.5 + 1.6 * c
-    lm = crit.sort_values("edge")["last_mile"].to_numpy() if "last_mile" in crit else np.zeros(len(c), bool)
+    cs = crit.sort_values("edge")
+    lm = cs["last_mile"].to_numpy() if "last_mile" in cs else np.zeros(len(c), bool)
+    if "closable" in cs:
+        lm = lm | ~cs["closable"].to_numpy()
     fig, ax = plt.subplots(figsize=(10, 10), facecolor=DARK_BG)
     ax.set_facecolor(DARK_BG)
     ax.add_collection(LineCollection([segs[i] for i in np.flatnonzero(lm)], colors="#3a3f4b", linewidths=0.5))
@@ -181,7 +184,7 @@ def static_map(net, crit: pd.DataFrame, title: str, path, flow: np.ndarray | Non
     cb.set_label("критичность дороги", color="#cccccc")
     cb.ax.yaxis.set_tick_params(color="#cccccc")
     plt.setp(cb.ax.get_yticklabels(), color="#cccccc")
-    ax.plot([], [], color="#3a3f4b", lw=1.5, label="тупиковые подъезды (последняя миля)")
+    ax.plot([], [], color="#3a3f4b", lw=1.5, label="дворовые проезды и тупики (не перекрываются)")
     if True:
         leg = ax.legend(loc="lower left", fontsize=8, labelcolor="#dddddd")
         leg.get_frame().set_alpha(0)
@@ -200,6 +203,7 @@ def collapse_animation(net, order: np.ndarray, p_max: float, title: str, path, f
     setup()
     segs = _segments(net)
     m = net.m
+    mc = net.n_closable
     ps = np.linspace(0, p_max, frames)
     pal = np.array(matplotlib.colors.to_rgba_array(PALETTE[1:] * 4))
     fig, ax = plt.subplots(figsize=(7, 7), facecolor=DARK_BG)
@@ -214,7 +218,7 @@ def collapse_animation(net, order: np.ndarray, p_max: float, title: str, path, f
     txt = ax.set_title("", color="white", loc="left", fontsize=11)
 
     def frame(i):
-        k = int(round(ps[i] * m))
+        k = int(round(ps[i] * mc))
         keep = np.ones(m, dtype=bool)
         keep[order[:k]] = False
         g = ig.Graph(n=net.n, edges=net.edges[keep].tolist())

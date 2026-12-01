@@ -12,14 +12,19 @@ paths:
   figures: results/figures
   map: report/map        # интерактивная карта (index.html + data/*.js)
   osm_cache: data/cache  # кэш ответов Overpass/Nominatim (в git не идёт)
+  pbf: data/pbf          # выгрузки регионов .osm.pbf (в git не идут, качаются заново)
 
 # drive_service: улицы + дворовые проезды (highway=service без парковок и частных дорог).
 # В российских микрорайонах подъезды к домам — это service; с «drive» от города остаются одни магистрали.
 network_type: drive_service
 
+# Откуда брать OSM. pbf (по умолчанию) — выгрузка области (поле pbf у города): быстро, на полной
+# скорости канала, с процентом и временем до конца. overpass — запросы к Overpass API (медленно:
+# сервер минутами готовит ответ); используется и для городов без поля pbf.
 # Серверы Overpass API для скачивания OSM. При ошибке (429/502/504, таймаут) программа сразу
 # переключается на следующий сервер по кругу, а не ждёт 55 с, как osmnx по умолчанию.
 osm:
+  source: pbf
   overpass_urls:
     - https://maps.mail.ru/osm/tools/overpass/api
     - https://overpass-api.de/api
@@ -30,6 +35,11 @@ osm:
   overpass_rate_limit: false   # не спрашивать /status (у зеркал его нет)
 
 # --- Этап 3: сценарии перекрытий ---------------------------------------------
+# Какие дороги вообще можно перекрыть. Дворовые проезды (service) и жилые зоны (living_street)
+# остаются в графе как подъезды к домам, но не закрываются ни в одном сценарии и не входят
+# в рейтинг критичности. Доля p считается от числа перекрываемых дорог.
+closures:
+  exclude_highway: [service, living_street]
 p_grid: {start: 0.0, stop: 0.5, step: 0.02}   # доля перекрытых дорог
 repeats: 100                                  # повторов на каждое p (у целевой атаки всегда 1)
 scenarios: [random, accidents, repair, weather, targeted]
@@ -143,6 +153,7 @@ cities:
     type: малый город
     color: "#00b894"
     place: "Кириши, Ленинградская область, Россия"
+    pbf: https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/leningrad_oblast-latest.osm.pbf
     population_total: 49600   # ≈ перепись 2021; уточнить по Росстату
     scales:
       district: {flows: {enabled: true}}
@@ -154,16 +165,15 @@ cities:
     type: малый / средний город
     color: "#f2a600"
     place: "Владимир, Россия"
-    population_total: 340000
-    scales:
-      block:    {centers: [[56.1285, 40.4066], [56.1420, 40.3950], [56.1500, 40.4550]]}
-      district: {centers: [[56.1300, 40.4000]], n_centers: 1}
+    pbf: https://download.openstreetmap.fr/extracts/russia/central_federal_district/vladimir_oblast-latest.osm.pbf
+    population_total: 340000  # ≈ Росстат 2024, уточнить
 
   moscow:
     enabled: false
     title: Москва
     type: радиально-кольцевой
     color: "#257de0"
+    pbf: https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow-latest.osm.pbf
     point: [55.7539, 37.6208] # «внутри МКАД» ≈ круг 17 км от центра
     radius_m: 17000
     population_total: 10500000
@@ -178,6 +188,7 @@ cities:
     title: Санкт-Петербург
     type: сетка, реки и мосты
     color: "#f47230"
+    pbf: https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf
     point: [59.9390, 30.3158] # «в пределах КАД» ≈ круг 14 км от Дворцовой
     radius_m: 14000
     population_total: 5600000
@@ -193,6 +204,7 @@ cities:
     type: город на двух берегах
     color: "#ee7fac"
     place: "Новосибирск, Россия"
+    pbf: https://download.openstreetmap.fr/extracts/russia/siberian_federal_district/novosibirsk_oblast-latest.osm.pbf
     population_total: 1630000
     repeats: 30
     scales:
@@ -205,6 +217,7 @@ cities:
     title: Барселона (Эшампле)
     type: регулярная сетка
     color: "#6a4ce2"
+    pbf: https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf
     point: [41.3917, 2.1649]
     radius_m: 2500
     scales:

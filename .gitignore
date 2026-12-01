@@ -7,3 +7,4 @@ data/cache/
 results/cache/
 *.log
 cache/
+data/pbf/

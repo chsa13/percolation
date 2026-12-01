@@ -21,7 +21,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 from scipy.cluster.vq import kmeans2
 
-from .scenarios import n_remove, removal_order
+from .scenarios import n_closed, removal_order
 from .simulate import _workers
 
 log = logging.getLogger(__name__)
@@ -176,7 +176,8 @@ class FlowModel:
 def flow_criticality(model: FlowModel, base: dict, k: int, n_jobs: int = -1) -> pd.DataFrame:
     """Перекрытие каждого из k самых загруженных рёбер: на сколько растут машино-часы.
     Отрезанные поездки штрафуем: каждая = время самой долгой поездки в базовом состоянии × 2."""
-    cand = np.argsort(-base["flow"], kind="stable")[:k]
+    f = base["flow"] if model.net.closable is None else np.where(model.net.closable, base["flow"], -1.0)
+    cand = np.argsort(-f, kind="stable")[:k]          # только перекрываемые дороги
     nw = _workers(n_jobs)
     if nw > 1 and len(cand) > 4:
         lm = _light(model)
@@ -196,11 +197,10 @@ def flow_criticality(model: FlowModel, base: dict, k: int, n_jobs: int = -1) -> 
 
 
 def _scen_task(model, kind, rep, p_list, seed, params):
-    m = model.net.m
-    order = removal_order(model.net, kind, seed, rep, params, limit=n_remove(m, max(p_list)))
+    order = removal_order(model.net, kind, seed, rep, params, limit=n_closed(model.net, max(p_list)))
     out = []
     for p in p_list:
-        r = model.assign(order[:n_remove(m, p)])
+        r = model.assign(order[:n_closed(model.net, p)])
         out.append({"scenario": kind, "p": float(p), "rep": rep,
                     **{k: r[k] for k in ("vehicle_hours", "overloaded_share", "overloaded_km_share",
                                          "lost_trips", "lost_share")}})
