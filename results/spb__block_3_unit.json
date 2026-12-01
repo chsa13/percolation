@@ -14,29 +14,30 @@
   "radius_m": 500.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 542,
-    "n_edges": 628,
-    "length_km": 21.663,
+    "n_nodes": 563,
+    "n_edges": 639,
+    "length_km": 21.865,
     "area_km2": 0.7854,
-    "road_density_km_km2": 27.583,
-    "node_density_km2": 690.1,
-    "mean_degree": 2.3173,
-    "dead_end_share": 0.3339,
-    "meshedness": 0.0806,
-    "cyclomatic": 87,
-    "graph_bridges": 247,
-    "graph_bridges_share": 0.3933,
-    "graph_bridges_km": 7.84,
+    "road_density_km_km2": 27.839,
+    "node_density_km2": 716.83,
+    "mean_degree": 2.27,
+    "dead_end_share": 0.1048,
+    "meshedness": 0.0687,
+    "cyclomatic": 77,
+    "graph_bridges": 258,
+    "graph_bridges_share": 0.4038,
+    "graph_bridges_km": 8.041,
     "osm_bridges": 0,
     "closable_edges": 232,
-    "population": 19166,
-    "home_nodes": 168,
-    "poi_school": 5,
-    "poi_kindergarten": 9,
-    "poi_university": 3,
-    "poi_clinic": 15,
-    "poi_shop": 254,
-    "poi_office": 32
+    "buffer_nodes": 1299,
+    "population": 19139,
+    "home_nodes": 170,
+    "poi_school": 17,
+    "poi_kindergarten": 28,
+    "poi_university": 11,
+    "poi_clinic": 51,
+    "poi_shop": 844,
+    "poi_office": 126
   },
   "osm": {
     "name": "spb",
@@ -48,26 +49,24 @@
       "radius_m": 14000
     },
     "network_type": "drive_service",
-    "downloaded_at_utc": "2026-12-01T10:28:02+00:00",
+    "downloaded_at_utc": "2026-12-01T12:44:24+00:00",
     "osmnx_version": "2.2.0",
     "source": "pbf",
-    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
-    "pbf_file": "saint_petersburg-latest.osm.pbf",
+    "pbf_url": [
+      "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
+      "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/leningrad_oblast-latest.osm.pbf"
+    ],
+    "pbf_file": [
+      "saint_petersburg-latest.osm.pbf",
+      "leningrad_oblast-latest.osm.pbf"
+    ],
     "pbf_osm_timestamp": "2026-12-01T00:02:21Z",
-    "pbf_file_mtime_utc": "2026-12-01T10:27:17+00:00",
+    "pbf_file_mtime_utc": "2026-12-01T10:00:34+00:00",
     "area_km2": 615.752,
-    "n_nodes_raw": 111835,
-    "n_edges_raw": 255140,
-    "license": "© OpenStreetMap contributors, ODbL",
-    "pois_counts": {
-      "shop": 32394,
-      "home": 27384,
-      "office": 4455,
-      "clinic": 1704,
-      "kindergarten": 1305,
-      "school": 851,
-      "university": 376
-    }
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 128542,
+    "n_edges_raw": 294809,
+    "license": "© OpenStreetMap contributors, ODbL"
   },
   "settings": {
     "repeats": 30,
@@ -89,310 +88,310 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.2780568285976169,
-      "pc_peak": 0.34,
-      "pc_peak_reliable": true,
-      "R": 0.5938044280442806
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8841574896388396
     },
     {
       "scenario": "random",
-      "pc_half": 0.37325554259043175,
-      "pc_peak": 0.44,
-      "pc_peak_reliable": true,
-      "R": 0.7006297662976629
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8950515097690941
     },
     {
       "scenario": "repair",
-      "pc_half": 0.4163898916967509,
+      "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7417244772447724
+      "R": 0.9022332741267023
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.35058823529411764,
-      "pc_peak": 0.28,
+      "pc_half": NaN,
+      "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.6774538745387454
+      "R": 0.878721136767318
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
-      "pc_peak": 0.44,
-      "pc_peak_reliable": true,
-      "R": 0.7781279212792127
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8611959739490823
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.925030750307503,
-      "dL": 0.14076854275017164,
-      "dT": 0.14756157053433572,
-      "iso_any": 0.07406113660774563
+      "S": 0.9876258140911782,
+      "dL": 0.11387605007731418,
+      "dT": 0.12019587280174499,
+      "iso_any": 0.015122071728885805
     },
     "random": {
-      "S": 0.9371463714637147,
-      "dL": 0.11012676725447838,
-      "dT": 0.11380220098831696,
-      "iso_any": 0.0535209465679032
+      "S": 0.9908229721728834,
+      "dL": 0.10145798685931484,
+      "dT": 0.1050687610367096,
+      "iso_any": 0.010208361488321814
     },
     "repair": {
-      "S": 0.9384378843788438,
-      "dL": 0.07588591496543669,
-      "dT": 0.07419839189614387,
-      "iso_any": 0.0731063458434624
+      "S": 0.9700414446417999,
+      "dL": 0.06178064548798228,
+      "dT": 0.062449214830955856,
+      "iso_any": 0.03788711101972365
     },
     "targeted": {
-      "S": 0.948339483394834,
-      "dL": 0.07078057646023739,
-      "dT": 0.0764755106287538,
-      "iso_any": 0.04391360266072957
+      "S": 0.9467140319715808,
+      "dL": 0.03362778716107506,
+      "dT": 0.0396939590202654,
+      "iso_any": 0.04566257605506403
     },
     "weather": {
-      "S": 0.9329643296432963,
-      "dL": 0.041284731696027734,
-      "dT": 0.04091368422696836,
-      "iso_any": 0.07229521488476691
+      "S": 0.9542332741267022,
+      "dL": 0.03420428633707652,
+      "dT": 0.03407843575630081,
+      "iso_any": 0.051576027027123356
     }
   },
   "iso_max_step": {
-    "accidents": 0.06935463815511761,
-    "random": 0.06329447087431372,
-    "repair": 0.04484884223260299,
-    "targeted": 0.21459608371232675,
-    "weather": 0.03832397982455993
+    "accidents": 0.046114841232271664,
+    "random": 0.045942234593850384,
+    "repair": 0.024242832115899504,
+    "targeted": 0.1390803520616392,
+    "weather": 0.021686244869664417
   },
   "criticality": {
     "n_exact": 232,
-    "last_mile_edges": 242,
-    "max_single_cut_people": 1603.8348728154447,
-    "max_single_cut_share": 0.08368222644860257,
-    "max_single_cut_share_incl_last_mile": 0.08368222644860257,
-    "edges_cutting_anyone": 2,
+    "last_mile_edges": 660,
+    "max_single_cut_people": 0.0,
+    "max_single_cut_share": 0.0,
+    "max_single_cut_share_incl_last_mile": 0.0,
+    "edges_cutting_anyone": 0,
     "top": [
       {
         "rank": 1,
-        "edge": 216,
+        "edge": 773,
         "name": "Каменноостровский проспект",
         "highway": "primary",
         "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 1603.8348728154447,
-        "person_hours": 0.07073643724665159,
-        "extra_min": 0.0633074481662266
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 21.142206022662272,
+        "extra_min": 0.2207367907073525
       },
       {
         "rank": 2,
-        "edge": 213,
-        "name": "Каменноостровский проспект",
-        "highway": "primary",
+        "edge": 255,
+        "name": "улица Мира",
+        "highway": "tertiary",
         "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 1570.3144391402857,
-        "person_hours": 0.0009366763042290419,
-        "extra_min": 0.0
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 16.099463079510745,
+        "extra_min": 0.14941239913393137
       },
       {
         "rank": 3,
-        "edge": 220,
-        "name": "Каменноостровский проспект",
-        "highway": "primary",
+        "edge": 786,
+        "name": "улица Рентгена",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 30.16855495340893,
-        "extra_min": 0.2463773800050344
+        "person_hours": 10.977863832549978,
+        "extra_min": 0.20784974430545283
       },
       {
         "rank": 4,
-        "edge": 58,
-        "name": "улица Мира",
-        "highway": "tertiary",
+        "edge": 1235,
+        "name": "улица Рентгена",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 20.868625586956,
-        "extra_min": 0.1496337011263099
+        "person_hours": 10.291156060030804,
+        "extra_min": 0.2171409047169751
       },
       {
         "rank": 5,
-        "edge": 223,
-        "name": "Каменноостровский проспект",
-        "highway": "primary",
+        "edge": 120,
+        "name": "Большая Посадская улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 20.43685933389464,
-        "extra_min": 0.1406618754307184
+        "person_hours": 10.005905749705901,
+        "extra_min": 0.1990057587511077
       },
       {
         "rank": 6,
-        "edge": 215,
-        "name": "Малая Посадская улица",
-        "highway": "residential",
+        "edge": 1290,
+        "name": "улица Мира",
+        "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 16.303910458049817,
-        "extra_min": 0.23765488420408662
+        "person_hours": 9.818744573823682,
+        "extra_min": 0.24197859563718724
       },
       {
         "rank": 7,
-        "edge": 532,
-        "name": "улица Мира",
-        "highway": "tertiary",
+        "edge": 1106,
+        "name": "Большая Посадская улица",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 15.989593499905746,
-        "extra_min": 0.31036939119338763
+        "person_hours": 9.691634773205436,
+        "extra_min": 0.19996779807322532
       },
       {
         "rank": 8,
-        "edge": 108,
-        "name": "Сытнинская улица",
+        "edge": 1105,
+        "name": "Большая Посадская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 15.244787172062937,
-        "extra_min": 0.19580287853348205
+        "person_hours": 8.73734001563773,
+        "extra_min": 0.21367506353009644
       },
       {
         "rank": 9,
-        "edge": 81,
-        "name": "улица Кропоткина",
-        "highway": "residential",
+        "edge": 1292,
+        "name": "улица Мира",
+        "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 12.566291435579494,
-        "extra_min": 0.2228587112932944
+        "person_hours": 8.701429337205424,
+        "extra_min": 0.2775322282249696
       },
       {
         "rank": 10,
-        "edge": 447,
-        "name": "Малая Посадская улица",
+        "edge": 625,
+        "name": "улица Мира",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 8.552985838873264,
+        "extra_min": 0.1510598638080075
+      },
+      {
+        "rank": 11,
+        "edge": 1185,
+        "name": "улица Рентгена",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 11.153853545343193,
-        "extra_min": 0.19375370384799476
-      },
-      {
-        "rank": 11,
-        "edge": 342,
-        "name": "улица Мира",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 10.313465576780775,
-        "extra_min": 0.21320828039410503
+        "person_hours": 8.39659892489629,
+        "extra_min": 0.26115004403408787
       },
       {
         "rank": 12,
-        "edge": 242,
-        "name": "Каменноостровский проспект",
-        "highway": "primary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 9.684003302063156,
-        "extra_min": 0.3250061924410712
-      },
-      {
-        "rank": 13,
-        "edge": 344,
-        "name": "улица Мира",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 9.197929266668236,
-        "extra_min": 0.23502679547455252
-      },
-      {
-        "rank": 14,
-        "edge": 143,
-        "name": "улица Мира",
-        "highway": "tertiary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 8.910494928675442,
-        "extra_min": 0.14953461762672113
-      },
-      {
-        "rank": 15,
-        "edge": 253,
+        "edge": 944,
         "name": "Дивенская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 8.46056416620344,
-        "extra_min": 0.17271175529007315
+        "person_hours": 8.32520716011454,
+        "extra_min": 0.18663647670814332
       },
       {
-        "rank": 16,
-        "edge": 24,
-        "name": "Малая Монетная улица",
+        "rank": 13,
+        "edge": 1298,
+        "name": "Большая Посадская улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 8.292861442249297,
-        "extra_min": 0.2944905934654461
+        "person_hours": 8.20592939380284,
+        "extra_min": 0.2392657493300325
       },
       {
-        "rank": 17,
-        "edge": 352,
+        "rank": 14,
+        "edge": 820,
         "name": "Каменноостровский проспект",
         "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 8.02894027853489,
-        "extra_min": 0.31369756475551824
+        "person_hours": 7.837769622933276,
+        "extra_min": 0.2916922529992025
       },
       {
-        "rank": 18,
-        "edge": 105,
-        "name": "Большая Пушкарская улица",
-        "highway": "primary",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 8.022374395518861,
-        "extra_min": 0.17562247267925796
-      },
-      {
-        "rank": 19,
-        "edge": 445,
-        "name": "Малая Посадская улица",
+        "rank": 15,
+        "edge": 123,
+        "name": "Малая Монетная улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 7.7300802004918445,
-        "extra_min": 0.12891446501968698
+        "person_hours": 6.97549609029825,
+        "extra_min": 0.26020316438637603
       },
       {
-        "rank": 20,
-        "edge": 450,
-        "name": "Большая Монетная улица",
-        "highway": "tertiary",
+        "rank": 16,
+        "edge": 1321,
+        "name": "Каменноостровский проспект",
+        "highway": "primary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 7.567282691304911,
-        "extra_min": 0.06406591046773488
+        "person_hours": 6.733282826673488,
+        "extra_min": 0.29695955105723343
+      },
+      {
+        "rank": 17,
+        "edge": 776,
+        "name": "Каменноостровский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.5985732075619685,
+        "extra_min": 0.08898132826076735
+      },
+      {
+        "rank": 18,
+        "edge": 1845,
+        "name": "Дивенская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.135739639160683,
+        "extra_min": 0.13428015725225734
+      },
+      {
+        "rank": 19,
+        "edge": 1868,
+        "name": "Дивенская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.135739639160683,
+        "extra_min": 0.13428015725225734
+      },
+      {
+        "rank": 20,
+        "edge": 1613,
+        "name": "Дивенская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 6.109303669617259,
+        "extra_min": 0.1285693686937731
       }
     ],
     "top_osm_bridge_share": 0.0,
-    "top_trunk_primary_share": 0.35
+    "top_trunk_primary_share": 0.2
   },
   "flows": null
 }

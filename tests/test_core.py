@@ -20,8 +20,9 @@ def grid_net(L=12, seed=0):
     return net, pts
 
 
-def island_net():
-    """Две решётки 4×4, соединённые единственным мостом; школа и поликлиника только на «материке»."""
+def island_net(island_targets=False, island_pop=10.0):
+    """Две решётки 4×4, соединённые единственным мостом; школа и поликлиника на «материке»
+    (и на острове, если island_targets)."""
     A = gr.make_grid(4)
     B = nx.relabel_nodes(gr.make_grid(4), lambda x: x + 16)
     for n in B.nodes:
@@ -31,8 +32,9 @@ def island_net():
     G.add_edge(3, 16, length=100.0, travel_time=9.0, speed_kph=40.0, highway="primary", name="Мост",
                ref="", lanes=2.0, oneway=False, bridge=True, tunnel=False,
                coords=[(G.nodes[3]["x"], G.nodes[3]["y"]), (G.nodes[16]["x"], G.nodes[16]["y"])])
-    homes = pd.DataFrame({"node": list(range(32)), "pop": 10.0, "lon": 0.0, "lat": 0.0})
-    tg = {t: pd.DataFrame({"node": [0], "lon": [0.0], "lat": [0.0], "name": [t]}) for t in ("school", "clinic")}
+    homes = pd.DataFrame({"node": list(range(32)), "pop": [10.0] * 16 + [island_pop] * 16, "lon": 0.0, "lat": 0.0})
+    tnodes = [0, 31] if island_targets else [0]
+    tg = {t: pd.DataFrame({"node": tnodes, "lon": 0.0, "lat": 0.0, "name": t}) for t in ("school", "clinic")}
     net = Network.build(G, {"homes": homes, "targets": tg}, "island")
     net.compute_betweenness()
     return net
@@ -55,6 +57,22 @@ def test_single_bridge_cuts_island():
     assert r["iso_any"] == pytest.approx(0.5)          # половина жителей на острове
     assert r["S"] == pytest.approx(0.5)
     assert r["cut_people"] == pytest.approx(160)
+
+
+def test_island_with_own_school_is_still_cut_from_city():
+    """Район со своей школой и поликлиникой, связанный с городом одной дорогой (Коммунар во Владимире):
+    перекрытие дороги отрезает его жителей от главной части города."""
+    net = island_net(island_targets=True, island_pop=5.0)
+    bridge = int(np.flatnonzero(net.edge_attr["name"] == "Мост")[0])
+    r = Evaluator(net).evaluate([bridge])
+    assert r["iso_school"] == 0.0                         # школа рядом есть у всех
+    assert r["cut_people"] == pytest.approx(80)           # но остров (16 × 5 жит.) отрезан от города
+    assert r["iso_city"] == pytest.approx(80 / 240)
+    pairs = {"homes": dict(zip(net.home_nodes.tolist(), net.home_pop.tolist())),
+             "targets": {t: net.targets[t].tolist() for t in net.targets}}
+    G2 = net.G.copy()
+    G2.remove_edge(*net.edges[bridge])
+    assert evaluate(net.G, G2, pairs)["iso_any"] == pytest.approx(r["iso_any"])
 
 
 def test_scenarios_reproducible_and_nested():
@@ -86,7 +104,7 @@ def test_fast_metrics_match_networkx_reference():
     pairs = {"homes": dict(zip(net.home_nodes.tolist(), net.home_pop.tolist())),
              "targets": {t: net.targets[t].tolist() for t in net.targets}}
     ref = evaluate(net.G, scenario_graph(net, "random", 0.25, seed=3), pairs)
-    for k in ("S", "S2", "dL", "dT", "iso_any"):
+    for k in ("S", "S2", "dL", "dT", "iso_city", "iso_any"):
         assert fast[k] == pytest.approx(ref[k], rel=1e-9, abs=1e-12), k
 
 
@@ -136,3 +154,21 @@ def test_yards_are_never_closed():
         removed = scenario(net, kind, 0.5, seed=1)
         assert len(removed) == n_remove(net.n_closable, 0.5), kind
         assert not (set(removed.tolist()) & yard), kind
+
+
+def test_buffer_ring_is_detour_only():
+    """Полоса буфера за границей: в долю S не входит, не перекрывается, но даёт объезд."""
+    G = gr.make_grid(10)
+    center = (G.nodes[55]["y"], G.nodes[55]["x"])
+    H = gr.cut_circle(G, center, 250, buffer_m=300)          # внутри — круг 250 м, вокруг 300 м буфера
+    pts = poi.grid_pois(H, 0)
+    net = Network.build(H, pts, "buf")
+    net.compute_betweenness()
+    net.set_closable([])
+    assert 0 < net.n_inside < net.n
+    assert not net.closable[~(net.inside[net.edges[:, 0]] & net.inside[net.edges[:, 1]])].any()
+    r0 = Evaluator(net).evaluate([])
+    assert r0["S"] == pytest.approx(1.0)                      # S считается по внутренним узлам
+    for kind in KINDS:
+        rem = scenario(net, kind, 0.5, seed=2)
+        assert net.closable[rem].all(), kind                   # в буфере ничего не перекрывается

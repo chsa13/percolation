@@ -40,6 +40,17 @@ def fetch_pbf(url: str, pbf_dir: str | Path, force: bool = False, label: str = "
     return path
 
 
+def fetch_all(urls, pbf_dir: str | Path, label: str = "", force: bool = False) -> list[Path]:
+    """Одна ссылка или список (например, город + область вокруг него — для запаса за границей)."""
+    urls = [urls] if isinstance(urls, str) else list(urls)
+    return [fetch_pbf(u, pbf_dir, force=force, label=f"выгрузка OSM ({label}: {pbf_path(u, Path(pbf_dir)).name})")
+            for u in urls]
+
+
+def _files(pbf) -> list[str]:
+    return [str(p) for p in (pbf if isinstance(pbf, (list, tuple)) else [pbf])]
+
+
 def pbf_timestamp(path: Path) -> str | None:
     """Дата среза OSM, записанная в заголовке выгрузки."""
     import osmium
@@ -99,23 +110,27 @@ def graph_from_pbf_polygon(pbf: str | Path, polygon, network_type: str = "drive_
     poly_buff, _ = projection.project_geometry(poly_proj.buffer(500), crs=crs, to_latlong=True)
     bb = _bbox(poly_buff)
 
-    ways, nodes = [], {}
+    ways, nodes = {}, {}
     tick = _Ticker("дороги из .pbf")
-    fp = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY)
-          .with_locations()
-          .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
-          .with_filter(osmium.filter.KeyFilter("highway")))
-    for w in fp:
-        tick.tick()
-        tags = dict(w.tags)
-        if not _overpass._network_filter_matches(network_type, tags):
-            continue
-        coords = _way_coords(w)
-        if coords is None or len(coords) < 2 or not _touches(coords, bb):
-            continue
-        ways.append({"type": "way", "id": w.id, "nodes": [r for r, _, _ in coords], "tags": tags})
-        for r, x, y in coords:
-            nodes[r] = (x, y)
+    for f in _files(pbf):                # несколько выгрузок: линия берётся из той, где она целая
+        fp = (osmium.FileProcessor(f, osmium.osm.NODE | osmium.osm.WAY)
+              .with_locations()
+              .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
+              .with_filter(osmium.filter.KeyFilter("highway")))
+        for w in fp:
+            tick.tick()
+            if w.id in ways:
+                continue
+            tags = dict(w.tags)
+            if not _overpass._network_filter_matches(network_type, tags):
+                continue
+            coords = _way_coords(w)
+            if coords is None or len(coords) < 2 or not _touches(coords, bb):
+                continue
+            ways[w.id] = {"type": "way", "id": w.id, "nodes": [r for r, _, _ in coords], "tags": tags}
+            for r, x, y in coords:
+                nodes[r] = (x, y)
+    ways = list(ways.values())
     if not ways:
         raise ValueError("в выгрузке нет дорог внутри границы — та ли область скачана?")
     elements = ways + [{"type": "node", "id": i, "lon": x, "lat": y, "tags": {}} for i, (x, y) in nodes.items()]
@@ -148,42 +163,50 @@ def features_from_pbf_polygon(pbf: str | Path, polygon, tags: dict):
     t0 = time.time()
     bb = _bbox(polygon, 0.002)
     keys = list(tags)
-    elements, node_xy, rels, member_ids = [], {}, [], set()
+    elements, node_xy, rels, member_ids = [], {}, {}, set()
+    seen_obj = set()
     tick = _Ticker("здания и точки из .pbf")
-    fp = (osmium.FileProcessor(str(pbf))
-          .with_locations()
-          .with_filter(osmium.filter.KeyFilter(*keys)))
-    for o in fp:
-        tick.tick()
-        t = dict(o.tags)
-        if not _tags_match(t, tags):
-            continue
-        if o.is_node():
-            x, y = o.location.lon, o.location.lat
-            if bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3]:
-                elements.append({"type": "node", "id": o.id, "lon": x, "lat": y, "tags": t})
-        elif o.is_way():
-            coords = _way_coords(o)
-            if coords is None or len(coords) < 2 or not _touches(coords, bb):
+    for f in _files(pbf):
+        fp = (osmium.FileProcessor(f)
+              .with_locations()
+              .with_filter(osmium.filter.KeyFilter(*keys)))
+        for o in fp:
+            tick.tick()
+            t = dict(o.tags)
+            if not _tags_match(t, tags):
                 continue
-            elements.append({"type": "way", "id": o.id, "nodes": [r for r, _, _ in coords], "tags": t})
-            node_xy.update({r: (x, y) for r, x, y in coords})
-        elif o.is_relation() and t.get("type") == "multipolygon":
-            mem = [{"type": {"w": "way", "n": "node", "r": "relation"}[m.type], "ref": m.ref, "role": m.role}
-                   for m in o.members]
-            rels.append({"type": "relation", "id": o.id, "members": mem, "tags": t})
-            member_ids.update(m["ref"] for m in mem if m["type"] == "way")
+            if o.is_node():
+                x, y = o.location.lon, o.location.lat
+                if ("n", o.id) not in seen_obj and bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3]:
+                    seen_obj.add(("n", o.id))
+                    elements.append({"type": "node", "id": o.id, "lon": x, "lat": y, "tags": t})
+            elif o.is_way():
+                if ("w", o.id) in seen_obj:
+                    continue
+                coords = _way_coords(o)
+                if coords is None or len(coords) < 2 or not _touches(coords, bb):
+                    continue
+                seen_obj.add(("w", o.id))
+                elements.append({"type": "way", "id": o.id, "nodes": [r for r, _, _ in coords], "tags": t})
+                node_xy.update({r: (x, y) for r, x, y in coords})
+            elif o.is_relation() and t.get("type") == "multipolygon" and o.id not in rels:
+                mem = [{"type": {"w": "way", "n": "node", "r": "relation"}[m.type], "ref": m.ref, "role": m.role}
+                       for m in o.members]
+                rels[o.id] = {"type": "relation", "id": o.id, "members": mem, "tags": t}
+                member_ids.update(m["ref"] for m in mem if m["type"] == "way")
+    rels = list(rels.values())
 
     if rels:      # вторым проходом достаём контуры мультиполигонов (у них самих тегов обычно нет)
         mways = {}
-        fp2 = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY)
-               .with_locations()
-               .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
-               .with_filter(osmium.filter.IdFilter(member_ids)))
-        for w in fp2:
-            coords = _way_coords(w)
-            if coords is not None:
-                mways[w.id] = coords
+        for f in _files(pbf):
+            fp2 = (osmium.FileProcessor(f, osmium.osm.NODE | osmium.osm.WAY)
+                   .with_locations()
+                   .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
+                   .with_filter(osmium.filter.IdFilter(member_ids)))
+            for w in fp2:
+                coords = _way_coords(w)
+                if coords is not None and w.id not in mways:
+                    mways[w.id] = coords
         seen = {e["id"] for e in elements if e["type"] == "way"}
         for r in rels:
             ws = [mways[m["ref"]] for m in r["members"] if m["type"] == "way" and m["ref"] in mways]
@@ -204,8 +227,12 @@ def features_from_pbf_polygon(pbf: str | Path, polygon, tags: dict):
     return features._create_gdf([{"elements": elements}], polygon, tags)
 
 
-def meta_for(url: str, path: Path) -> dict:
-    return {"source": "pbf", "pbf_url": url, "pbf_file": path.name,
-            "pbf_osm_timestamp": pbf_timestamp(path),
-            "pbf_file_mtime_utc": dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc)
+def meta_for(urls, paths) -> dict:
+    urls = [urls] if isinstance(urls, str) else list(urls)
+    paths = paths if isinstance(paths, (list, tuple)) else [paths]
+    ts = [pbf_timestamp(p) for p in paths]
+    return {"source": "pbf", "pbf_url": urls if len(urls) > 1 else urls[0],
+            "pbf_file": [p.name for p in paths] if len(paths) > 1 else paths[0].name,
+            "pbf_osm_timestamp": min([t for t in ts if t], default=None),
+            "pbf_file_mtime_utc": dt.datetime.fromtimestamp(min(p.stat().st_mtime for p in paths), dt.timezone.utc)
             .isoformat(timespec="seconds")}

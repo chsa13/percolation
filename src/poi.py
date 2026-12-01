@@ -144,38 +144,60 @@ def estimate_population(homes: pd.DataFrame, persons_per_flat: float = 2.3,
     return pop
 
 
-def population_factor(pois: pd.DataFrame, settings: dict, population_total: float | None) -> float:
+def population_factor(pois: pd.DataFrame, settings: dict, population_total: float | None,
+                      center=None, radius_m=None, polygon=None) -> float:
     """Множитель, переводящий оценку по зданиям в население города (1, если оно не задано).
-    Один множитель на весь город — плотность населения в участках-кругах не искажается."""
+    Один множитель на весь город — плотность населения в участках-кругах не искажается.
+    Считается только по домам внутри границы города (без запаса за ней)."""
     if not population_total:
         return 1.0
-    homes = pois[pois["category"] == "home"]
+    homes = pois[(pois["category"] == "home").to_numpy() & in_area(pois, center, radius_m, polygon)]
     pp = settings["population"]
     raw = estimate_population(homes, pp["persons_per_flat"], pp["m2_per_person"],
                               pp["living_ratio"], pp.get("default_levels"))
     return float(population_total) / float(raw.sum()) if raw.sum() > 0 else 1.0
 
 
-def attach(pois: pd.DataFrame, node_lonlat: np.ndarray, settings: dict, pop_factor: float = 1.0,
-           center: tuple[float, float] | None = None, radius_m: float | None = None) -> dict:
-    """Привязывает точки к ближайшим узлам участка.
-
-    Возвращает {"homes": DataFrame(node, pop, lon, lat), "targets": {тип: DataFrame(node, lon, lat, name)}}.
-    Если задан круг (center=(lat, lon), radius_m) — берутся только точки внутри него.
-    """
-    proj = LocalProjection.around(node_lonlat[:, 0], node_lonlat[:, 1])
-    node_xy = proj.to_xy(node_lonlat[:, 0], node_lonlat[:, 1])
-    df = pois
+def in_area(df: pd.DataFrame, center=None, radius_m=None, polygon=None, buffer_m: float = 0.0) -> np.ndarray:
+    """Маска точек внутри участка (круг center/radius_m или polygon), расширенного на buffer_m."""
     if center is not None:
         lat, lon = center
         cxy = LocalProjection(lon, lat).to_xy(df["lon"], df["lat"])
-        df = df[np.hypot(cxy[:, 0], cxy[:, 1]) <= radius_m]
+        return np.hypot(cxy[:, 0], cxy[:, 1]) <= radius_m + buffer_m
+    if polygon is not None:
+        import shapely
+
+        from .graph import buffer_polygon
+
+        return shapely.contains_xy(buffer_polygon(polygon, buffer_m), df["lon"].to_numpy(), df["lat"].to_numpy())
+    return np.ones(len(df), dtype=bool)
+
+
+def attach(pois: pd.DataFrame, node_lonlat: np.ndarray, settings: dict, pop_factor: float = 1.0,
+           center: tuple[float, float] | None = None, radius_m: float | None = None,
+           polygon=None, buffer_m: float = 0.0, node_inside: np.ndarray | None = None) -> dict:
+    """Привязывает точки к ближайшим узлам участка.
+
+    Возвращает {"homes": DataFrame(node, pop, lon, lat), "targets": {тип: DataFrame(node, lon, lat, name)}}.
+    Жители — только внутри участка (круг center/radius_m или polygon) и привязываются только к внутренним
+    перекрёсткам; школы, магазины и т. п. — и в полосе буфера: к ним можно ехать через границу.
+    """
+    proj = LocalProjection.around(node_lonlat[:, 0], node_lonlat[:, 1])
+    node_xy = proj.to_xy(node_lonlat[:, 0], node_lonlat[:, 1])
+    inside_pts = in_area(pois, center, radius_m, polygon)
+    near_pts = in_area(pois, center, radius_m, polygon, buffer_m) if buffer_m else inside_pts
     max_d = settings["poi"]["snap_max_dist_m"]
-    homes = df[df["category"] == "home"].copy()
+    df = pois[near_pts]
+    homes = pois[inside_pts & (pois["category"] == "home").to_numpy()].copy()
     pp = settings["population"]
     homes["pop"] = pop_factor * estimate_population(homes, pp["persons_per_flat"], pp["m2_per_person"],
                                                     pp["living_ratio"], pp.get("default_levels"))
-    homes["node"], _ = snap(node_xy, proj.to_xy(homes["lon"], homes["lat"]), max_d)
+    if node_inside is not None and not node_inside.all():
+        idx = np.flatnonzero(node_inside)         # дом внутри — к внутреннему перекрёстку
+        hn, _ = snap(node_xy[idx], proj.to_xy(homes["lon"], homes["lat"]), max_d)
+        homes["node"] = np.where(hn >= 0, idx[np.maximum(hn, 0)], -1)
+    else:
+        homes["node"], _ = snap(node_xy, proj.to_xy(homes["lon"], homes["lat"]), max_d)
     homes = homes[homes["node"] >= 0]
     targets = {}
     for t in settings["poi"]["target_types"]:

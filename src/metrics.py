@@ -11,7 +11,9 @@
   Отрезанным считается и житель, оказавшийся вне «главной части города» — куска сети, где живёт
   больше всего людей (там же центр). Иначе район со своей школой и поликлиникой, связанный с городом
   одной дорогой, при её перекрытии выглядел бы неотрезанным.
-  S(p), S2(p) — доли узлов в крупнейшей и второй компонентах; порог p_c по S < 0,5 и по пику S2
+  S(p), S2(p) — доли узлов в крупнейшей и второй компонентах; порог p_c по S < 0,5 и по пику S2.
+  Считаются только по перекрёсткам внутри участка: узлы полосы буфера за границей нужны лишь
+  как объезды (иначе граница обрезает дороги и окраины выглядят отрезанными).
 """
 from __future__ import annotations
 
@@ -57,18 +59,22 @@ class Evaluator:
         net = self.net
         gr, ga = self.graphs(removed)
         comps = gr.connected_components()
-        sizes = sorted(comps.sizes(), reverse=True)
+        memb = np.asarray(comps.membership)
+        ins = memb if net.inside is None else memb[net.inside]
+        sizes = np.sort(np.bincount(ins))[::-1]
+        sizes = sizes[sizes > 0]
+        n_in = len(ins)
         row = {
-            "S": sizes[0] / net.n,
-            "S2": (sizes[1] / net.n) if len(sizes) > 1 else 0.0,
-            "n_comp": len(sizes),
+            "S": sizes[0] / n_in,
+            "S2": (sizes[1] / n_in) if len(sizes) > 1 else 0.0,
+            "n_comp": int(len(sizes)),
         }
         if not self.types or self.total == 0:
             return row
         dist = self._distances(ga)
         num = {w: 0.0 for w in WEIGHTS}
         den = {w: 0.0 for w in WEIGHTS}
-        cut_city = self._off_main(np.asarray(comps.membership))
+        cut_city = self._off_main(memb)
         cut_any = cut_city.copy()
         extra_s = 0.0          # Σ w·Δt, с
         affected_w = 0.0       # Σ w по поездкам, ставшим дольше
@@ -130,8 +136,10 @@ def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=
     homes = pairs["homes"]
     pop = np.array(list(homes.values()), dtype=float)
     nodes = list(homes)
-    comps = sorted((len(c) for c in nx.connected_components(G_after)), reverse=True)
-    n = G_before.number_of_nodes()
+    inside = {x for x in G_before.nodes if G_before.nodes[x].get("inside", True)}
+    comps = sorted((len(c & inside) for c in nx.connected_components(G_after)), reverse=True)
+    comps = [c for c in comps if c > 0]
+    n = len(inside)
     row = {"S": comps[0] / n, "S2": comps[1] / n if len(comps) > 1 else 0.0, "n_comp": len(comps)}
     num = {w: 0.0 for w in WEIGHTS}
     den = {w: 0.0 for w in WEIGHTS}

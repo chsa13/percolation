@@ -29,60 +29,85 @@ def _r(a, nd=5):
     return np.round(np.asarray(a, dtype=float), nd).tolist()
 
 
+def _encode_paths(coords, tol_deg: float = 1e-5) -> dict:
+    """Полилинии рёбер → компактный вид: упрощение (≈1 м), целые 1e-5°, разности по порядку.
+    JS восстанавливает координаты накопленной суммой. Это в 3–4 раза меньше, чем [[lon, lat], …]."""
+    import shapely
+
+    lens = np.array([len(c) for c in coords])
+    flat = np.array([xy for c in coords for xy in c], dtype=float)
+    lines = shapely.linestrings(flat, indices=np.repeat(np.arange(len(coords)), lens))
+    simp = shapely.simplify(lines, tol_deg, preserve_topology=False)
+    xy, idx = shapely.get_coordinates(simp, return_index=True)
+    q = np.round(xy * 1e5).astype(np.int64)
+    return {"cnt": np.bincount(idx, minlength=len(coords)).tolist(),
+            "dx": np.diff(q[:, 0], prepend=0).tolist(), "dy": np.diff(q[:, 1], prepend=0).tolist()}
+
+
+def _dict_encode(values) -> tuple[list, list]:
+    keys = list(dict.fromkeys(values))
+    pos = {k: i for i, k in enumerate(keys)}
+    return keys, [pos[v] for v in values]
+
+
 def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: dict, seed: int,
                  thr: pd.DataFrame | None = None, flows: pd.DataFrame | None = None,
                  stats: dict | None = None, top_n: int = 20) -> dict:
+    """Данные участка для карты (формат 2: компактный, см. src/templates/map.html → decode())."""
     m = net.m
     p_max = float(settings["p_grid"]["stop"])
     limit = n_closed(net, p_max)
-    orders = {}
-    for kind in settings["scenarios"]:
-        order = removal_order(net, kind, seed, 0, settings["scenario_params"], limit=limit)
-        pos = np.full(m, m, dtype=np.int64)
-        pos[order] = np.arange(len(order))
-        orders[kind] = pos.tolist()
+    orders = {kind: removal_order(net, kind, seed, 0, settings["scenario_params"], limit=limit).tolist()
+              for kind in settings["scenarios"]}
 
-    e = {
-        "u": net.edges[:, 0].tolist(), "v": net.edges[:, 1].tolist(),
-        "path": [[[round(x, 5), round(y, 5)] for x, y in c] for c in net.coords],
-        "name": [label(r) for r in net.edge_attr.to_dict("records")],
-        "hw": net.edge_attr["highway"].astype(str).tolist(),
-        "bridge": net.edge_attr["bridge"].astype(int).tolist(),
-        "len": _r(net.length, 0),
-    }
+    inside = np.ones(net.n, bool) if net.inside is None else net.inside
+    e_in = inside[net.edges[:, 0]] & inside[net.edges[:, 1]]
+    closable = np.ones(m, bool) if net.closable is None else net.closable
+    names, name_id = _dict_encode([label(r) for r in net.edge_attr.to_dict("records")])
+    hws, hw_id = _dict_encode(net.edge_attr["highway"].astype(str).tolist())
+    # класс дороги: 0 — сеть (в рейтинге), 1 — тупиковая улица, 2 — двор/жилая зона, 3 — буфер за границей
+    cls = np.zeros(m, dtype=int)
+    e = {"u": net.edges[:, 0].tolist(), "v": net.edges[:, 1].tolist(), "names": names, "name": name_id,
+         "hws": hws, "hw": hw_id, "bridge": np.flatnonzero(net.edge_attr["bridge"].to_numpy(bool)).tolist(),
+         **_encode_paths(net.coords)}
     top = []
     if crit is not None:
         c = crit.sort_values("edge")
-        e.update({"crit": _r(c["crit"], 3), "rank": c["rank"].astype(int).tolist(),
-                  "cut": _r(c["cut_people"].fillna(-1), 0), "ph": _r(c["person_hours"].fillna(-1), 1),
-                  "xmin": _r(c["extra_min"].fillna(-1), 2), "exact": c["exact"].astype(int).tolist(),
-                  "lm": (c["last_mile"] | ~c["closable"]).astype(int).tolist(),
-                  "yard": (~c["closable"]).astype(int).tolist(),
-                  "rank_core": [int(x) if np.isfinite(x) else -1 for x in c["rank_core"]],
-                  "n_core": int((~c["last_mile"]).sum())})
+        cls[(~c["closable"]).to_numpy()] = 2
+        cls[(c["last_mile"] & c["closable"]).to_numpy()] = 1
+        core = cls == 0
+        ival = lambda col, k=1: [int(round(x * k)) if (ok and np.isfinite(x)) else 0  # noqa: E731
+                                 for x, ok in zip(c[col].to_numpy(float), core)]
+        e.update({"crit": ival("crit", 1000), "rank": ival("rank_core"), "cut": ival("cut_people"),
+                  "ph": ival("person_hours", 10), "xmin": ival("extra_min", 100),
+                  "n_core": int(core.sum())})
         from .criticality import top_roads
 
         top = top_roads(c, top_n)["edge"].astype(int).tolist()
+    cls[~e_in] = 3
+    e["cls"] = cls.tolist()
     if flows is not None:
         f = flows.sort_values("edge")
-        e.update({"flow": _r(f["flow"], 0), "vc": _r(f["vc"], 2)})
+        e.update({"flow": [int(round(x)) for x in f["flow"]], "vc": [int(round(100 * x)) for x in f["vc"]]})
 
     homes = points["homes"]
-    if len(homes) > 40000:                        # большой город — агрегируем по узлам
+    if len(homes) > 15000:                        # большой город — агрегируем дома по перекрёсткам
         homes = homes.groupby("node", as_index=False)["pop"].sum()
         homes["lon"], homes["lat"] = net.node_lonlat[homes["node"], 0], net.node_lonlat[homes["node"], 1]
     pois = {t: {"lon": _r(df["lon"]), "lat": _r(df["lat"]), "node": df["node"].astype(int).tolist(),
                 "name": df["name"].fillna("").astype(str).tolist()}
             for t, df in points["targets"].items() if t in ("school", "clinic") and len(df)}
-    ll = net.node_lonlat
+    ll = net.node_lonlat[inside]
     return {
+        "format": 2,
         "id": unit.id, "title": unit.title, "city": unit.city,
         "city_title": unit.city_cfg.get("title", unit.city), "scale": unit.scale,
         "n": net.n, "m": m, "mc": net.n_closable, "p_max": p_max,
+        "inside": "".join("1" if x else "0" for x in inside),
         "bounds": [[float(ll[:, 0].min()), float(ll[:, 1].min())], [float(ll[:, 0].max()), float(ll[:, 1].max())]],
         "edges": e, "top": top,
         "orders": orders, "scenario_names": {k: KIND_RU[k] for k in orders},
-        "homes": {"node": homes["node"].astype(int).tolist(), "pop": _r(homes["pop"], 1),
+        "homes": {"node": homes["node"].astype(int).tolist(), "pop": [int(round(x)) for x in homes["pop"]],
                   "lon": _r(homes["lon"]), "lat": _r(homes["lat"])},
         "pois": pois,
         "critical_types": [t for t in settings["poi"]["critical_types"] if t in pois],

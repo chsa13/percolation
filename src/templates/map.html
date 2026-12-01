@@ -127,11 +127,12 @@
 
   <div class="body" id="body-crit">
     <p class="lead">Цвет и толщина дороги показывают, насколько хуже станет городу, если перекрыть
-      <b>только её одну</b>: сколько жителей окажутся отрезаны от школы или поликлиники и насколько дольше всем ехать.</p>
+      <b>только её одну</b>: сколько жителей окажутся отрезаны от города, школы или поликлиники и насколько дольше всем ехать.</p>
     <div class="legend">
       <div class="ramp"></div>
       <div class="ramp-l"><span>почти не влияет</span><span>критичная</span></div>
       <div class="li"><span class="sw" style="height:2px;background:#5a6275"></span>дворовые проезды и тупики (не перекрываем)</div>
+      <div class="li"><span class="sw" style="height:2px;background:#464c5c"></span>дороги за границей участка (только для объездов)</div>
     </div>
     <div class="section">
       <h3 id="top-h">Топ критичных дорог. Нажмите, чтобы показать на карте</h3>
@@ -205,15 +206,16 @@
   const pct = (x, d = 0) => fmt(100 * x, d) + ' %';
   if (!UNITS.length) { document.body.insertAdjacentHTML('beforeend', '<div class="hint">Нет данных: запустите python run.py</div>'); return; }
 
-  // цвет критичности: от различимого фиолетового (не чёрного) до светло-жёлтого
+  // цвет критичности: от различимого фиолетового (не чёрного) до светло-жёлтого — таблица на 256 оттенков
   const RAMP = [[74,58,140],[138,42,122],[194,59,90],[236,106,44],[251,180,26],[252,243,164]];
-  function ramp(t) {
-    t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
-    const i = Math.min(Math.floor(t), RAMP.length - 2), f = t - i, a = RAMP[i], b = RAMP[i + 1];
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  const LUT = new Uint8Array(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255 * (RAMP.length - 1), k = Math.min(Math.floor(t), RAMP.length - 2), f = t - k;
+    for (let c = 0; c < 3; c++) LUT[i * 3 + c] = RAMP[k][c] + (RAMP[k + 1][c] - RAMP[k][c]) * f;
   }
   const COMP = [[244,114,48],[0,184,148],[242,166,0],[238,127,172],[51,140,237],[10,172,35],[152,135,239],[255,214,102]];
-  const GIANT = [232,232,232], CLOSED = [255,77,77], YARD = [90,98,117], SEL = [255,255,255];
+  const GIANT = [232,232,232], CLOSED = [255,77,77];
+  const BASE_C = { 1: [90,98,117,170], 2: [90,98,117,150], 3: [70,76,92,110] };   // тупики, дворы, буфер
   const POI_C = { school: [111,211,255], clinic: [126,226,168] };
   const SCEN_TXT = {
     random: 'Дороги закрываются случайно: отказ может случиться где угодно.',
@@ -226,14 +228,16 @@
 
   const H = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
   const state = { unit: null, data: null, mode: H.mode === 'perc' ? 'perc' : 'crit', scen: H.scen || null,
-                  p: H.p ? +H.p : 0, playing: false, perc: null, sel: null, pois: false, homes: false };
+                  p: H.p ? +H.p : 0, playing: false, perc: null, sel: null, pois: false, homes: false, queued: false };
 
   const map = new maplibregl.Map({
     container: 'map', style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
     center: [40.4, 56.13], zoom: 11, attributionControl: { compact: true },
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-  const overlay = new deck.MapboxOverlay({ interleaved: false, layers: [], getTooltip });
+  // курсор: во время анимации не меняется (наведение отключено), иначе — рука над дорогой
+  const overlay = new deck.MapboxOverlay({ interleaved: false, layers: [], getTooltip,
+    getCursor: ({ isDragging, isHovering }) => (isDragging ? 'grabbing' : (!state.playing && isHovering ? 'pointer' : 'grab')) });
   map.addControl(overlay);
 
   // ---------- выбор города и участка
@@ -255,27 +259,63 @@
   $('unit').onchange = () => loadUnit($('unit').value);
   function loadUnit(id) {
     if (window.PERCOLATION_DATA[id]) return setUnit(id);
+    document.body.style.cursor = 'progress';
     const s = document.createElement('script');
-    s.src = `data/${id}.js`; s.onload = () => setUnit(id);
+    s.src = `data/${id}.js`; s.onload = () => { document.body.style.cursor = ''; setUnit(id); };
     document.head.appendChild(s);
   }
 
-  function setUnit(id) {
-    const d = window.PERCOLATION_DATA[id], e = d.edges;
-    state.unit = id; state.data = d; state.sel = null;
-    d._mid = e.path.map(p => p.length > 2 ? p[Math.floor(p.length / 2)]
-      : [(p[0][0] + p[p.length - 1][0]) / 2, (p[0][1] + p[p.length - 1][1]) / 2]);
+  // ---------- распаковка компактного формата (один раз на участок)
+  function decode(d) {
+    if (d._ready) return;
+    const e = d.edges, m = d.m;
+    const start = new Uint32Array(m + 1);
+    for (let j = 0; j < m; j++) start[j + 1] = start[j] + e.cnt[j];
+    const nv = start[m], pos = new Float64Array(nv * 2);
+    let x = 0, y = 0;
+    for (let i = 0; i < nv; i++) { x += e.dx[i]; y += e.dy[i]; pos[2 * i] = x / 1e5; pos[2 * i + 1] = y / 1e5; }
+    d._start = start; d._pos = pos;
+    d._inside = new Uint8Array(d.n); let nin = 0;
+    for (let i = 0; i < d.n; i++) { d._inside[i] = d.inside.charCodeAt(i) === 49; nin += d._inside[i]; }
+    d._nIn = nin;
+    d._crit = e.crit ? Float32Array.from(e.crit, v => v / 1000) : new Float32Array(m);
+    d._bridge = new Set(e.bridge);
+    d._rankOf = {};
+    for (const [k, order] of Object.entries(d.orders)) {
+      const r = new Int32Array(m).fill(2147483647);
+      order.forEach((j, i) => { r[j] = i; });
+      d._rankOf[k] = r;
+    }
+    d._path = (j) => { const out = []; for (let v = start[j]; v < start[j + 1]; v++) out.push([pos[2 * v], pos[2 * v + 1]]); return out; };
+    d._mid = (j) => { const v = (start[j] + start[j + 1] - 1) >> 1; return [pos[2 * v], pos[2 * v + 1]]; };
+    // два двоичных слоя: «сеть» (перекрываемые улицы, рисуется и перекрашивается) и «фон» (тупики, дворы, буфер)
+    const core = [], base = [];
+    for (let j = 0; j < m; j++) (e.cls[j] === 0 ? core : base).push(j);
+    core.sort((a, b) => d._crit[a] - d._crit[b]);          // важные рисуем поверх
+    d._core = makeSub(d, core); d._base = makeSub(d, base);
+    const bc = new Uint8Array(d._base.nv * 4);
+    d._base.ids.forEach((j, i) => { const c = BASE_C[e.cls[j]]; for (let v = d._base.start[i]; v < d._base.start[i + 1]; v++) bc.set(c, 4 * v); });
+    d._baseColor = { value: bc, size: 4, normalized: true };
     d._homes = d.homes.lon.map((lon, i) => ({ i, lon, lat: d.homes.lat[i], node: d.homes.node[i], pop: d.homes.pop[i] }));
     d._pois = Object.entries(d.pois).flatMap(([t, P]) => P.lon.map((lon, i) => ({ t, lon, lat: P.lat[i], node: P.node[i], name: P.name[i] })));
     d._totalPop = d.homes.pop.reduce((a, b) => a + b, 0);
-    const idx = e.u.map((_, i) => i);
-    const yard = j => !!(e.lm && e.lm[j]);
-    d._yard = idx.filter(yard);
-    d._main = idx.filter(j => !yard(j)).sort((a, b) => (e.crit ? e.crit[a] - e.crit[b] : 0));   // важные рисуем поверх
-    // жилая часть города: по домам (без промзон и пустырей по краям)
     const lons = d.homes.lon.slice().sort((a, b) => a - b), lats = d.homes.lat.slice().sort((a, b) => a - b);
-    const q = (a, x) => a[Math.min(a.length - 1, Math.max(0, Math.round(x * (a.length - 1))))];
+    const q = (a, f) => a[Math.min(a.length - 1, Math.max(0, Math.round(f * (a.length - 1))))];
     d._view = lons.length > 20 ? [[q(lons, .01), q(lats, .01)], [q(lons, .99), q(lats, .99)]] : d.bounds;
+    d._ready = true;
+  }
+  function makeSub(d, ids) {
+    const start = new Uint32Array(ids.length + 1);
+    ids.forEach((j, i) => { start[i + 1] = start[i] + (d._start[j + 1] - d._start[j]); });
+    const pos = new Float64Array(start[ids.length] * 2);
+    ids.forEach((j, i) => pos.set(d._pos.subarray(2 * d._start[j], 2 * d._start[j + 1]), 2 * start[i]));
+    return { ids: Int32Array.from(ids), start, nv: start[ids.length], posAttr: { value: pos, size: 2 } };
+  }
+
+  function setUnit(id) {
+    const d = window.PERCOLATION_DATA[id];
+    decode(d);
+    state.unit = id; state.data = d; state.sel = null;
     const scens = Object.keys(d.orders);
     if (!scens.includes(state.scen)) state.scen = scens[0];
     const SHORT = { random: 'Случайные', accidents: 'Аварии', repair: 'Ремонт', weather: 'Погода', targeted: 'Худший случай' };
@@ -295,102 +335,116 @@
   // ---------- распад сети прямо в браузере (union-find по неперекрытым дорогам)
   function recompute() {
     const d = state.data; if (!d) return;
-    const m = d.m, n = d.n, pos = d.orders[state.scen];
+    const t0 = performance.now();
+    const m = d.m, n = d.n, e = d.edges, rank = d._rankOf[state.scen];
     const k = state.mode === 'perc' ? Math.round(state.p * (d.mc || m)) : 0;
     const parent = new Int32Array(n), size = new Int32Array(n).fill(1);
     for (let i = 0; i < n; i++) parent[i] = i;
     const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
     const removed = new Uint8Array(m);
     for (let j = 0; j < m; j++) {
-      if (pos[j] < k) { removed[j] = 1; continue; }
-      let a = find(d.edges.u[j]), b = find(d.edges.v[j]);
+      if (rank[j] < k) { removed[j] = 1; continue; }
+      let a = find(e.u[j]), b = find(e.v[j]);
       if (a === b) continue;
       if (size[a] < size[b]) [a, b] = [b, a];
       parent[b] = a; size[a] += size[b];
     }
+    // размеры кусков считаем только по перекрёсткам внутри участка (буфер за границей — для объездов)
     const root = new Int32Array(n), cnt = new Map();
-    for (let i = 0; i < n; i++) { root[i] = find(i); cnt.set(root[i], (cnt.get(root[i]) || 0) + 1); }
+    for (let i = 0; i < n; i++) { root[i] = find(i); if (d._inside[i]) cnt.set(root[i], (cnt.get(root[i]) || 0) + 1); }
     const ranked = [...cnt.entries()].sort((a, b) => b[1] - a[1]);
     const crank = new Map(ranked.map(([r], i) => [r, i]));
     const has = {};
     for (const t of d.critical_types) has[t] = new Set(d.pois[t].node.map(x => root[x]));
+    // главная часть города — кусок, где живёт больше всего людей; кто вне её, тот отрезан от города
+    const popBy = new Map(); d._homes.forEach(h => popBy.set(root[h.node], (popBy.get(root[h.node]) || 0) + h.pop));
+    let mainRoot = -1, mainPop = -1; popBy.forEach((v, r) => { if (v > mainPop) { mainPop = v; mainRoot = r; } });
     const cut = new Uint8Array(d._homes.length); let cutPop = 0;
-    d._homes.forEach((h, i) => { if (d.critical_types.some(t => !has[t].has(root[h.node]))) { cut[i] = 1; cutPop += h.pop; } });
+    d._homes.forEach((h, i) => { if (root[h.node] !== mainRoot || d.critical_types.some(t => !has[t].has(root[h.node]))) { cut[i] = 1; cutPop += h.pop; } });
     const pieces = ranked.filter(([, c]) => c >= 3).length;   // «куски» хотя бы из 3 перекрёстков
-    state.perc = { k, removed, root, crank, cut, cutPop, giant: ranked[0][1] / n, pieces };
+    state.perc = { k, removed, root, crank, cut, cutPop, giant: ranked.length ? ranked[0][1] / d._nIn : 1, pieces };
+    paintCore();
     renderPerc(); render(); saveHash();
+    if (H.bench) console.log(`bench recompute ${state.unit} k=${k}: ${(performance.now() - t0).toFixed(1)} ms`);
+  }
+  // перерисовка: обновляем только массивы цветов и толщин, геометрия уже в видеокарте
+  function paintCore() {
+    const d = state.data, P = state.perc, S = d._core, e = d.edges, crit = state.mode === 'crit';
+    const col = new Uint8Array(S.nv * 4), wid = new Float32Array(S.nv);
+    let c0 = 0, c1 = 0, c2 = 0, w = 2;
+    for (let i = 0; i < S.ids.length; i++) {
+      const j = S.ids[i];
+      if (crit) {
+        const t = d._crit[j], li = Math.round(t * 255) * 3;
+        c0 = LUT[li]; c1 = LUT[li + 1]; c2 = LUT[li + 2]; w = 1.6 + 6 * Math.pow(t, 1.6);
+      } else if (P.removed[j]) { [c0, c1, c2] = CLOSED; w = 2.5; }
+      else {
+        const r = P.crank.get(P.root[e.u[j]]);
+        const c = r === 0 || r === undefined ? GIANT : COMP[(r - 1) % COMP.length];
+        c0 = c[0]; c1 = c[1]; c2 = c[2]; w = 2;
+      }
+      for (let v = S.start[i]; v < S.start[i + 1]; v++) { col[4 * v] = c0; col[4 * v + 1] = c1; col[4 * v + 2] = c2; col[4 * v + 3] = 255; wid[v] = w; }
+    }
+    state.coreData = { length: S.ids.length, startIndices: S.start,
+      attributes: { getPath: S.posAttr, getColor: { value: col, size: 4, normalized: true }, getWidth: { value: wid, size: 1 } } };
   }
 
   // ---------- слои карты
-  function roadColor(j) {
-    const d = state.data, P = state.perc, e = d.edges;
-    if (state.sel === j) return SEL;
-    if (state.mode === 'crit') return e.crit ? ramp(e.crit[j]) : [200, 200, 200];
-    if (P.removed[j]) return CLOSED;
-    const r = P.crank.get(P.root[e.u[j]]);
-    return r === 0 ? GIANT : COMP[(r - 1) % COMP.length];
-  }
-  function roadWidth(j) {
-    const e = state.data.edges;
-    if (state.sel === j) return 9;
-    if (state.mode === 'perc') return state.perc.removed[j] ? 2.5 : 2;
-    const c = e.crit ? e.crit[j] : 0;
-    return 1.6 + 6 * Math.pow(c, 1.6);
-  }
   function render() {
-    const d = state.data, P = state.perc, e = d.edges, crit = state.mode === 'crit';
-    const trig = [state.unit, state.scen, P.k, state.mode, state.sel];
-    const topN = d.top.slice(0, 20);
+    const d = state.data, P = state.perc, crit = state.mode === 'crit', pick = !state.playing;
+    const topN = crit ? d.top.slice(0, 20) : [];
+    const e = d.edges;
     const layers = [
-      new deck.PathLayer({ id: 'yard', data: d._yard, getPath: j => e.path[j], widthUnits: 'pixels', getWidth: 1,
-        getColor: [...YARD, 150], pickable: true }),
-      new deck.PathLayer({ id: 'halo', data: crit ? topN : [], getPath: j => e.path[j], widthUnits: 'pixels',
-        getWidth: j => roadWidth(j) + 7, getColor: [252, 243, 164, 60], capRounded: true, jointRounded: true,
-        updateTriggers: { getWidth: trig } }),
-      new deck.PathLayer({ id: 'roads', data: d._main, getPath: j => e.path[j], widthUnits: 'pixels',
-        getColor: roadColor, getWidth: roadWidth, capRounded: true, jointRounded: true, pickable: true,
-        autoHighlight: true, highlightColor: [255, 255, 255, 110],
-        getDashArray: j => (!crit && P.removed[j] ? [3, 2] : [0, 0]), dashJustified: true,
-        extensions: [new deck.PathStyleExtension({ dash: true })],
-        updateTriggers: { getColor: trig, getWidth: trig, getDashArray: trig } }),
+      new deck.PathLayer({ id: 'base', _pathType: 'open', widthUnits: 'pixels', getWidth: 1, pickable: pick,
+        data: { length: d._base.ids.length, startIndices: d._base.start, attributes: { getPath: d._base.posAttr, getColor: d._baseColor } } }),
+      new deck.PathLayer({ id: 'halo', data: topN, getPath: d._path, widthUnits: 'pixels',
+        getWidth: j => 1.6 + 6 * Math.pow(d._crit[j], 1.6) + 7, getColor: [252, 243, 164, 60], capRounded: true, jointRounded: true }),
+      new deck.PathLayer({ id: 'roads', _pathType: 'open', data: state.coreData, widthUnits: 'pixels',
+        capRounded: true, jointRounded: true, pickable: pick, autoHighlight: pick, highlightColor: [255, 255, 255, 110] }),
+      new deck.PathLayer({ id: 'sel', data: state.sel === null ? [] : [state.sel], getPath: d._path, widthUnits: 'pixels',
+        getWidth: 9, getColor: [255, 255, 255], capRounded: true, jointRounded: true }),
       new deck.ScatterplotLayer({ id: 'homes', data: d._homes, getPosition: h => [h.lon, h.lat],
         radiusUnits: 'pixels', getRadius: h => (!crit && P.cut[h.i] ? 3.5 : 2.2),
         getFillColor: h => (!crit && P.cut[h.i] ? [255, 77, 77, 235] : [170, 178, 195, state.homes ? 120 : 0]),
-        visible: state.homes || (!crit && P.cutPop > 0), pickable: true,
-        updateTriggers: { getFillColor: [...trig, state.homes], getRadius: trig } }),
+        visible: state.homes || (!crit && P.cutPop > 0), pickable: pick,
+        updateTriggers: { getFillColor: [state.unit, state.scen, P.k, state.mode, state.homes], getRadius: [state.unit, state.scen, P.k, state.mode] } }),
       new deck.ScatterplotLayer({ id: 'pois', data: d._pois, getPosition: x => [x.lon, x.lat], radiusUnits: 'pixels',
         getRadius: 5, getFillColor: x => POI_C[x.t], stroked: true, getLineColor: [13, 16, 22], lineWidthUnits: 'pixels',
-        getLineWidth: 1.5, visible: state.pois, pickable: true }),
-      new deck.TextLayer({ id: 'labels', data: crit ? topN : [], getPosition: j => d._mid[j],
-        getText: j => String(e.rank_core ? e.rank_core[j] : e.rank[j]), getSize: 13, getColor: [17, 17, 17],
+        getLineWidth: 1.5, visible: state.pois, pickable: pick }),
+      new deck.TextLayer({ id: 'labels', data: topN, getPosition: d._mid,
+        getText: j => String(e.rank[j]), getSize: 13, getColor: [17, 17, 17],
         fontWeight: 700, background: true, getBackgroundColor: [252, 243, 164, 245], backgroundPadding: [5, 2],
         fontFamily: 'system-ui, sans-serif', characterSet: '0123456789',
         extensions: [new deck.CollisionFilterExtension()], collisionEnabled: true,
-        getCollisionPriority: j => -(e.rank_core ? e.rank_core[j] : e.rank[j]),
-        collisionTestProps: { sizeScale: 1.6 } }),
+        getCollisionPriority: j => -e.rank[j], collisionTestProps: { sizeScale: 1.6 } }),
     ];
     overlay.setProps({ layers });
   }
 
+  const nameOf = (j) => { const e = state.data.edges; return e.names[e.name[j]]; };
   function roadTip(j) {
-    const e = state.data.edges;
-    let h = `<div class="tt-h">${e.name[j]}</div>`;
-    if (e.yard && e.yard[j]) return { html: h + '<div class="tt-m">Дворовый проезд: подъезд к домам, его не перекрываем.</div>' };
-    if (e.lm && e.lm[j]) return { html: h + '<div class="tt-m">Тупиковая улица: ведёт только к домам в тупике, в рейтинг не входит.</div>' };
+    const d = state.data, e = d.edges, c = e.cls[j];
+    let h = `<div class="tt-h">${nameOf(j)}</div>`;
+    if (c === 3) return { html: h + '<div class="tt-m">За границей участка: нужна только для объездов, не перекрывается.</div>' };
+    if (c === 2) return { html: h + '<div class="tt-m">Дворовый проезд: подъезд к домам, его не перекрываем.</div>' };
+    if (c === 1) return { html: h + '<div class="tt-m">Тупиковая улица: ведёт только к домам в тупике, в рейтинг не входит.</div>' };
     if (state.mode === 'perc' && state.perc.removed[j]) h += `<div class="tt-bad">Перекрыта в этом сценарии</div>`;
-    if (e.rank_core && e.rank_core[j] > 0) h += `<div>Место по важности: <b>${fmt(e.rank_core[j])}</b> из ${fmt(e.n_core)}</div>`;
-    if (e.cut && e.cut[j] >= 1) h += `<div>Если перекрыть только её: <span class="tt-bad">отрезано ${fmt(e.cut[j])} жителей</span> от школы или поликлиники</div>`;
-    if (e.xmin && e.xmin[j] > 0.05) h += `<div>Ехать дольше: в среднем <b>+${fmt(e.xmin[j], 1)} мин</b> у тех, кого это касается</div>`;
+    if (e.rank && e.rank[j] > 0) h += `<div>Место по важности: <b>${fmt(e.rank[j])}</b> из ${fmt(e.n_core)}</div>`;
+    if (e.cut && e.cut[j] >= 1) h += `<div>Если перекрыть только её: <span class="tt-bad">отрезано ${fmt(e.cut[j])} жителей</span> от города, школы или поликлиники</div>`;
+    if (e.xmin && e.xmin[j] > 5) h += `<div>Ехать дольше: в среднем <b>+${fmt(e.xmin[j] / 100, 1)} мин</b> у тех, кого это касается</div>`;
     else if (e.cut && !(e.cut[j] >= 1)) h += `<div class="tt-m">Есть объезды: перекрытие почти незаметно</div>`;
-    if (e.flow && e.flow[j] > 0) h += `<div class="tt-m">В час пик: ${fmt(e.flow[j])} машин/ч, загрузка ${fmt(100 * e.vc[j])} %</div>`;
-    if (e.bridge[j]) h += `<div class="tt-m">Мост</div>`;
+    if (e.flow && e.flow[j] > 0) h += `<div class="tt-m">В час пик: ${fmt(e.flow[j])} машин/ч, загрузка ${fmt(e.vc[j])} %</div>`;
+    if (d._bridge.has(j)) h += `<div class="tt-m">Мост</div>`;
     return { html: h };
   }
-  function getTooltip({ object, layer }) {
-    if (object == null || !layer) return null;
-    if (layer.id === 'roads' || layer.id === 'yard') return roadTip(object);
+  function getTooltip({ object, layer, index }) {
+    if (!layer || state.playing) return null;
+    const d = state.data;
+    if (layer.id === 'roads' && index >= 0) return roadTip(d._core.ids[index]);
+    if (layer.id === 'base' && index >= 0) return roadTip(d._base.ids[index]);
+    if (object == null) return null;
     if (layer.id === 'homes') return { html: `<div class="tt-h">Жилой дом</div>≈${fmt(object.pop)} жителей` +
-      (state.mode === 'perc' && state.perc.cut[object.i] ? '<div class="tt-bad">Отсюда не доехать до школы или поликлиники</div>' : '') };
+      (state.mode === 'perc' && state.perc.cut[object.i] ? '<div class="tt-bad">Отсюда не доехать до центра города, школы или поликлиники</div>' : '') };
     if (layer.id === 'pois') return { html: `<div class="tt-h">${object.t === 'school' ? 'Школа' : 'Поликлиника / больница'}</div>${object.name || ''}` };
     return null;
   }
@@ -400,13 +454,12 @@
     const d = state.data, e = d.edges;
     $('top-h').textContent = `Топ-${Math.min(20, d.top.length)} критичных дорог. Нажмите, чтобы показать на карте`;
     $('top').innerHTML = d.top.slice(0, 20).map(j => {
-      const r = e.rank_core ? e.rank_core[j] : e.rank[j];
       const eff = e.cut[j] >= 1 ? `если перекрыть: отрезано <b>${fmt(e.cut[j])}</b> жителей`
-                                : `если перекрыть: всем вместе +<b>${fmt(e.ph[j])}</b> человеко-часов в пути`;
-      return `<li data-j="${j}"><span class="n">${r}</span><div><div class="nm">${e.name[j]}</div><div class="ef">${eff}</div></div></li>`;
+                                : `если перекрыть: всем вместе +<b>${fmt(e.ph[j] / 10)}</b> человеко-часов в пути`;
+      return `<li data-j="${j}"><span class="n">${e.rank[j]}</span><div><div class="nm">${nameOf(j)}</div><div class="ef">${eff}</div></div></li>`;
     }).join('');
     $('top').querySelectorAll('li').forEach(li => li.onclick = () => {
-      const j = +li.dataset.j, p = e.path[j];
+      const j = +li.dataset.j, p = d._path(j);
       state.sel = state.sel === j ? null : j;
       $('top').querySelectorAll('li').forEach(x => x.classList.toggle('sel', +x.dataset.j === state.sel));
       if (state.sel !== null) {
@@ -423,7 +476,7 @@
     const cutShare = P.cutPop / Math.max(d._totalPop, 1);
     const thr = d.thresholds[state.scen];
     $('kpis').innerHTML = [
-      [pct(cutShare, cutShare < 0.1 ? 1 : 0), 'жителей отрезаны от школы или поликлиники', cutShare > 0.005],
+      [pct(cutShare, cutShare < 0.1 ? 1 : 0), 'жителей отрезаны от города, школы или поликлиники', cutShare > 0.005],
       [pct(P.giant), 'перекрёстков в основной части города', false],
       [fmt(P.pieces), P.pieces === 1 ? 'кусок: город цел' : 'кусков, на которые распалась сеть', false],
       [thr == null ? '—' : pct(thr), 'перекрытых дорог хватает, чтобы город распался пополам', false],
@@ -431,7 +484,7 @@
     let s;
     if (P.k === 0) s = 'Пока ничего не перекрыто. Сдвиньте ползунок или нажмите «Показать распад».';
     else if (P.giant > 0.9 && cutShare < 0.01) s = 'Город держится: объезды есть почти везде, отрезано меньше 1 % жителей.';
-    else if (P.giant > 0.5) s = `Город начинает дробиться: отвалились окраины, ${pct(cutShare, 1)} жителей уже не доедут до школы или поликлиники.`;
+    else if (P.giant > 0.5) s = `Город начинает дробиться: отвалились окраины, ${pct(cutShare, 1)} жителей уже не доедут до центра, школы или поликлиники.`;
     else s = `Город распался: в основной части осталось меньше половины перекрёстков, отрезано ${pct(cutShare)} жителей.`;
     $('story').textContent = s;
   }
@@ -446,26 +499,42 @@
   }
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => setMode(t.dataset.mode));
   function setP(v) { state.p = +v; $('p').value = v; }
-  $('p').oninput = (ev) => { setP(ev.target.value); recompute(); };
+  // ползунок пересчитывает карту не чаще раза за кадр
+  function schedule() {
+    if (state.queued) return;
+    state.queued = true;
+    requestAnimationFrame(() => { state.queued = false; recompute(); });
+  }
+  $('p').oninput = (ev) => { setP(ev.target.value); schedule(); };
+  function stopPlay() {
+    state.playing = false; $('play').textContent = '▶ Показать распад';
+    map.getCanvas().style.cursor = ''; render();
+  }
   $('play').onclick = () => {
-    if (state.playing) { state.playing = false; $('play').textContent = '▶ Показать распад'; return; }
+    if (state.playing) return stopPlay();
     state.playing = true; $('play').textContent = '❚❚ Пауза';
-    const pmax = state.data.p_max, dur = 12000; let t0 = null;
+    map.getCanvas().style.cursor = 'grab';
+    const pmax = state.data.p_max, dur = 12000; let t0 = null, last = -1;
     if (state.p >= pmax - 1e-6) setP(0);
     const start = state.p;
     const step = (ts) => {
       if (!state.playing) return;
       if (t0 === null) t0 = ts;
       const v = Math.min(pmax, start + (ts - t0) / dur * pmax);
-      setP(v.toFixed(3)); recompute();
-      if (v < pmax) requestAnimationFrame(step); else { state.playing = false; $('play').textContent = '▶ Показать распад'; }
+      const k = Math.round(v * (state.data.mc || state.data.m));
+      setP(v.toFixed(3));
+      if (k !== last) { last = k; recompute(); }        // пересчёт только когда изменилось число перекрытых дорог
+      if (v < pmax) requestAnimationFrame(step); else stopPlay();
     };
     requestAnimationFrame(step);
   };
   $('t-pois').onchange = (ev) => { state.pois = ev.target.checked; render(); };
   $('t-homes').onchange = (ev) => { state.homes = ev.target.checked; render(); };
+  let hashTimer = null;
   function saveHash() {
-    history.replaceState(null, '', '#' + new URLSearchParams({ unit: state.unit, mode: state.mode, scen: state.scen, p: (+state.p).toFixed(3) }));
+    clearTimeout(hashTimer);
+    hashTimer = setTimeout(() => history.replaceState(null, '', '#' + new URLSearchParams(
+      { unit: state.unit, mode: state.mode, scen: state.scen, p: (+state.p).toFixed(3) })), 300);
   }
 
   // ---------- подсказка «как пользоваться»: при первом открытии и по кнопке «?»

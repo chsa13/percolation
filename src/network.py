@@ -49,7 +49,8 @@ class Network:
     meta: dict = field(default_factory=dict)
     betweenness: np.ndarray | None = None
     capacity: np.ndarray | None = None
-    closable: np.ndarray | None = None  # какие рёбра можно перекрывать (не дворовые проезды)
+    closable: np.ndarray | None = None  # какие рёбра можно перекрывать (не дворовые проезды, не буфер)
+    inside: np.ndarray | None = None    # узлы внутри участка (False — полоса буфера за границей)
     _incidence: list | None = None
 
     # ------------------------------------------------------------------ сборка
@@ -103,7 +104,8 @@ class Network:
             ga.es["travel_time"] = tt.tolist() + [0.0] * len(vedges)
             g_aug[t], virt[t], veids[t] = ga, n, np.arange(m, m + len(vedges))
 
-        return cls(name=name, n=n, m=m, edges=edges, length=length, travel_time=tt,
+        inside = np.array([bool(G.nodes[i].get("inside", True)) for i in range(n)])
+        return cls(name=name, n=n, m=m, edges=edges, length=length, travel_time=tt, inside=inside,
                    node_lonlat=ll, proj=proj, node_xy=xy, edge_mid_xy=mid_xy, g=g, g_aug=g_aug,
                    virt=virt, virtual_eids=veids,
                    home_nodes=home_nodes, home_pop=home_pop, targets=targets, target_count=tcount,
@@ -112,9 +114,11 @@ class Network:
                    G=G, meta=meta or {})
 
     def set_closable(self, exclude_highway=("service", "living_street")) -> np.ndarray:
-        """Перекрываемые дороги: все, кроме дворовых проездов и жилых зон (по тегу highway)."""
+        """Перекрываемые дороги: внутри участка (оба конца не в буфере), кроме дворовых проездов и жилых зон."""
         hw = self.edge_attr["highway"].astype(str).str.replace("_link", "", regex=False)
         self.closable = ~hw.isin(list(exclude_highway or ())).to_numpy()
+        if self.inside is not None:
+            self.closable &= self.inside[self.edges[:, 0]] & self.inside[self.edges[:, 1]]
         if not self.closable.any():               # на всякий случай: участок из одних проездов
             self.closable[:] = True
         return self.closable
@@ -137,6 +141,10 @@ class Network:
         return c
 
     # ------------------------------------------------------------------ производные
+    @property
+    def n_inside(self) -> int:
+        return self.n if self.inside is None else int(self.inside.sum())
+
     @property
     def total_pop(self) -> float:
         return float(self.home_pop.sum())

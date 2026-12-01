@@ -60,28 +60,39 @@ def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=
     osm = cfg.get("osm") or {}
     pbf_url = ccfg.get("pbf") if osm.get("source", "pbf") == "pbf" else None
     pbf_dir = path_of(cfg, "pbf") if "pbf" in cfg["paths"] else data / "pbf"
+    # запас за границей, чтобы видеть объезды: максимум из буферов всех масштабов города
+    specs = scale_specs(cfg, city)
+    dl_buffer = max([float(scale_settings(cfg, city, sp).get("edge_buffer_m", 0)) for sp in specs.values()] + [0.0])
     G_raw, meta = gr.load_graph(city, place=ccfg.get("place"), point=point, radius=radius,
                                 network_type=s0["network_type"], data_dir=data, cache_dir=cache,
-                                force=force_download, pbf_url=pbf_url, pbf_dir=pbf_dir)
+                                force=force_download, pbf_url=pbf_url, pbf_dir=pbf_dir, buffer_m=dl_buffer)
     G_city = gr.prepare_graph(G_raw, city)
     G_city.graph["area_km2"] = meta["area_km2"]
     boundary = gr.load_boundary(city, data)
-    pbf_file = None
-    if pbf_url and (force_download or not (data / f"{city}_pois.parquet").exists()):
-        from .osm_pbf import fetch_pbf
+    pois_path = data / f"{city}_pois.parquet"
+    pois_meta = data / f"{city}_pois.buffer"
+    pois_stale = not pois_meta.exists() or float(pois_meta.read_text() or 0) < dl_buffer
+    pbf_files = None
+    if pbf_url and (force_download or pois_stale or not pois_path.exists()):
+        from .osm_pbf import fetch_all
 
-        pbf_file = fetch_pbf(pbf_url, pbf_dir, label=f"выгрузка OSM ({city})")
-    pois = poi.load_pois(city, data, polygon=boundary, point=point, radius=radius, cache_dir=cache,
-                         force=force_download, pbf_file=pbf_file)
-    factor = poi.population_factor(pois, s0, ccfg.get("population_total"))
+        pbf_files = fetch_all(pbf_url, pbf_dir, label=city)
+    poly_dl = gr.buffer_polygon(boundary, dl_buffer) if boundary is not None else None
+    pois = poi.load_pois(city, data, polygon=poly_dl, point=point,
+                         radius=(radius + dl_buffer) if radius else None, cache_dir=cache,
+                         force=force_download or pois_stale, pbf_file=pbf_files)
+    pois_meta.write_text(str(dl_buffer))
+    area = ({"center": point, "radius_m": radius} if point is not None else {"polygon": boundary})
+    factor = poi.population_factor(pois, s0, ccfg.get("population_total"), **area)
 
-    for name, spec in scale_specs(cfg, city).items():
+    for name, spec in specs.items():
         s = scale_settings(cfg, city, spec)
+        buf = float(s.get("edge_buffer_m", 0))
         if "radius_m" in spec:
             r = float(spec["radius_m"])
             centers = spec.get("centers", "auto")
             if centers == "auto" or centers is None:
-                homes = pois[pois["category"] == "home"]
+                homes = pois[(pois["category"] == "home").to_numpy() & poi.in_area(pois, **area)]
                 hp = poi.estimate_population(homes, **{k: s["population"][k] for k in
                                              ("persons_per_flat", "m2_per_person", "living_ratio", "default_levels")})
                 centers = gr.auto_centers(G_city, int(spec.get("n_centers", 1)), seed,
@@ -95,8 +106,14 @@ def build_units(cfg: dict, city: str, force_download: bool = False, only_scales=
             unit = Unit(city, scale, name, s, ccfg, center=center, radius_m=r)
             if only_scales and scale not in only_scales and name not in only_scales:
                 continue
-            G = gr.cut_circle(G_city, center, r) if center is not None else G_city
-            pts = poi.attach(pois, gr.node_lonlat(G), s, factor, center=center, radius_m=r)
+            if center is not None:
+                G = gr.cut_circle(G_city, center, r, buf)
+                where = {"center": center, "radius_m": r}
+            else:
+                G = gr.cut_polygon(G_city, boundary, buf, meta["area_km2"])
+                where = {"polygon": boundary}
+            node_inside = np.array([G.nodes[i]["inside"] for i in range(G.number_of_nodes())])
+            pts = poi.attach(pois, gr.node_lonlat(G), s, factor, buffer_m=buf, node_inside=node_inside, **where)
             net = Network.build(G, pts, unit.id, area_km2=G.graph.get("area_km2"),
                                 meta={"osm": meta})
             yield unit, net, pts
@@ -115,8 +132,8 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
     log.info("=== %s: %d узлов, %d рёбер (из них перекрываемых %d), %.0f жителей", unit.title, net.n, net.m,
              net.n_closable, net.total_pop)
 
-    stats = gr.base_stats(net.G, net.area_km2)
-    stats.update({"closable_edges": net.n_closable,"population": round(net.total_pop), "home_nodes": int(len(net.home_nodes)),
+    stats = gr.base_stats(gr.inside_subgraph(net.G), net.area_km2)   # только внутренняя часть, без буфера
+    stats.update({"closable_edges": net.n_closable, "buffer_nodes": int(net.n - net.n_inside),"population": round(net.total_pop), "home_nodes": int(len(net.home_nodes)),
                   **{f"poi_{t}": int(net.target_count[t].sum()) for t in net.targets}})
     bc = s["betweenness"]
     net.compute_betweenness(bc["weight"], bc["exact_max_nodes"], bc["samples"], seed, res / "cache")

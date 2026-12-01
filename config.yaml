@@ -125,13 +125,19 @@ flows:
   scenarios: [random, accidents, repair, weather]
   critical_top_k: 30          # для скольких самых загруженных рёбер считаем «критичность по потокам»
 
+# --- Краевой эффект ---------------------------------------------------------
+# Граница участка обрезает дороги, которые идут дальше: без них окраины выглядят отрезанными.
+# Поэтому граф берётся с полосой запаса за границей. Её дороги дают объезды, но не перекрываются,
+# жителей в ней не считаем, и в долю S она не входит. Ширина полосы задаётся у каждого масштаба.
+edge_buffer_m: 1000
+
 # --- Масштабы по умолчанию ---------------------------------------------------
 # Участки одного масштаба — круги одного радиуса во всех городах (правило сравнения).
 # centers: auto — k-means по перекрёсткам (разные части города), или список [lat, lon].
 default_scales:
-  block:    {radius_m: 500,  centers: auto, n_centers: 3}
-  district: {radius_m: 1500, centers: auto, n_centers: 2, flows: {enabled: true}}
-  city:     {}                # весь загруженный город
+  block:    {radius_m: 500,  centers: auto, n_centers: 3, edge_buffer_m: 500}
+  district: {radius_m: 1500, centers: auto, n_centers: 2, edge_buffer_m: 1000, flows: {enabled: true}}
+  city:     {edge_buffer_m: 3000}   # весь город (граница из OSM или круг) + 3 км запаса
 
 # --- Города -------------------------------------------------------------------
 cities:
@@ -188,7 +194,9 @@ cities:
     title: Санкт-Петербург
     type: сетка, реки и мосты
     color: "#f47230"
-    pbf: https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf
+    pbf:                      # город + область вокруг: окраины связаны дорогами Ленобласти (Мурино, Кудрово)
+      - https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf
+      - https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/leningrad_oblast-latest.osm.pbf
     point: [59.9390, 30.3158] # «в пределах КАД» ≈ круг 14 км от Дворцовой
     radius_m: 14000
     population_total: 5000000 # ≈ жители в пределах КАД (весь город ≈ 5,6 млн), оценка

@@ -8,24 +8,31 @@
     "radius_m": 14000
   },
   "network_type": "drive_service",
-  "downloaded_at_utc": "2026-12-01T10:28:02+00:00",
+  "downloaded_at_utc": "2026-12-01T12:44:24+00:00",
   "osmnx_version": "2.2.0",
   "source": "pbf",
-  "pbf_url": "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
-  "pbf_file": "saint_petersburg-latest.osm.pbf",
+  "pbf_url": [
+    "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
+    "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/leningrad_oblast-latest.osm.pbf"
+  ],
+  "pbf_file": [
+    "saint_petersburg-latest.osm.pbf",
+    "leningrad_oblast-latest.osm.pbf"
+  ],
   "pbf_osm_timestamp": "2026-12-01T00:02:21Z",
-  "pbf_file_mtime_utc": "2026-12-01T10:27:17+00:00",
+  "pbf_file_mtime_utc": "2026-12-01T10:00:34+00:00",
   "area_km2": 615.752,
-  "n_nodes_raw": 111835,
-  "n_edges_raw": 255140,
+  "download_buffer_m": 3000.0,
+  "n_nodes_raw": 128542,
+  "n_edges_raw": 294809,
   "license": "© OpenStreetMap contributors, ODbL",
   "pois_counts": {
-    "shop": 32394,
-    "home": 27384,
-    "office": 4455,
-    "clinic": 1704,
-    "kindergarten": 1305,
-    "school": 851,
-    "university": 376
+    "home": 36472,
+    "shop": 36067,
+    "office": 4671,
+    "clinic": 1811,
+    "kindergarten": 1469,
+    "school": 918,
+    "university": 393
   }
 }

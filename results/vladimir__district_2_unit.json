@@ -14,29 +14,30 @@
   "radius_m": 1500.0,
   "grid_size": null,
   "stats": {
-    "n_nodes": 1548,
-    "n_edges": 1848,
-    "length_km": 112.598,
+    "n_nodes": 1560,
+    "n_edges": 1852,
+    "length_km": 113.208,
     "area_km2": 7.0686,
-    "road_density_km_km2": 15.929,
-    "node_density_km2": 219.0,
-    "mean_degree": 2.3876,
-    "dead_end_share": 0.3101,
-    "meshedness": 0.0974,
-    "cyclomatic": 301,
-    "graph_bridges": 623,
-    "graph_bridges_share": 0.3371,
-    "graph_bridges_km": 36.514,
+    "road_density_km_km2": 16.016,
+    "node_density_km2": 220.69,
+    "mean_degree": 2.3744,
+    "dead_end_share": 0.1847,
+    "meshedness": 0.0941,
+    "cyclomatic": 293,
+    "graph_bridges": 627,
+    "graph_bridges_share": 0.3386,
+    "graph_bridges_km": 37.124,
     "osm_bridges": 0,
-    "closable_edges": 472,
+    "closable_edges": 469,
+    "buffer_nodes": 1060,
     "population": 53684,
-    "home_nodes": 440,
-    "poi_school": 9,
-    "poi_kindergarten": 17,
-    "poi_university": 4,
-    "poi_clinic": 11,
-    "poi_shop": 503,
-    "poi_office": 43
+    "home_nodes": 442,
+    "poi_school": 14,
+    "poi_kindergarten": 28,
+    "poi_university": 8,
+    "poi_clinic": 20,
+    "poi_shop": 663,
+    "poi_office": 57
   },
   "osm": {
     "name": "vladimir",
@@ -45,7 +46,7 @@
       "osm_display_name": "Vladimir, городской округ Владимир, Vladimir Oblast, Central Federal District, 600000, Russia"
     },
     "network_type": "drive_service",
-    "downloaded_at_utc": "2026-12-01T09:59:14+00:00",
+    "downloaded_at_utc": "2026-12-01T12:38:19+00:00",
     "osmnx_version": "2.2.0",
     "source": "pbf",
     "pbf_url": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/vladimir_oblast-latest.osm.pbf",
@@ -53,18 +54,10 @@
     "pbf_osm_timestamp": "2026-12-01T00:08:22Z",
     "pbf_file_mtime_utc": "2026-12-01T09:59:07+00:00",
     "area_km2": 133.196,
-    "n_nodes_raw": 14569,
-    "n_edges_raw": 34876,
-    "license": "© OpenStreetMap contributors, ODbL",
-    "pois_counts": {
-      "home": 10699,
-      "shop": 3357,
-      "office": 629,
-      "clinic": 128,
-      "kindergarten": 105,
-      "university": 71,
-      "school": 55
-    }
+    "download_buffer_m": 3000.0,
+    "n_nodes_raw": 17383,
+    "n_edges_raw": 41592,
+    "license": "© OpenStreetMap contributors, ODbL"
   },
   "settings": {
     "repeats": 100,
@@ -86,306 +79,306 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.3191317593297791,
-      "pc_peak": 0.38,
+      "pc_half": 0.37536403323475565,
+      "pc_peak": 0.44,
       "pc_peak_reliable": true,
-      "R": 0.6545607235142119
+      "R": 0.7167791025641026
     },
     {
       "scenario": "random",
-      "pc_half": 0.4307155664221679,
-      "pc_peak": 0.48,
-      "pc_peak_reliable": true,
-      "R": 0.7673917312661498
+      "pc_half": 0.4775762518349372,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.804668717948718
     },
     {
       "scenario": "repair",
-      "pc_half": 0.46215109343936384,
-      "pc_peak": 0.48,
-      "pc_peak_reliable": true,
-      "R": 0.7892591731266151
+      "pc_half": NaN,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.8380917948717949
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.2537142857142857,
-      "pc_peak": 0.26,
+      "pc_half": 0.17314917127071822,
+      "pc_peak": 0.18,
       "pc_peak_reliable": true,
-      "R": 0.6218346253229974
+      "R": 0.5631153846153847
     },
     {
       "scenario": "weather",
       "pc_half": NaN,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8379865633074934
+      "R": 0.8564558974358975
     }
   ],
   "at_p": {
     "accidents": {
-      "S": 0.9399031007751938,
-      "dL": 0.1610719321001527,
-      "dT": 0.3305833914919344,
-      "iso_any": 0.03145408224786037
+      "S": 0.943698717948718,
+      "dL": 0.12033975833438822,
+      "dT": 0.2663905700495807,
+      "iso_any": 0.019169976750993935
     },
     "random": {
-      "S": 0.9543023255813954,
-      "dL": 0.12976229660925281,
-      "dT": 0.22809311241332408,
-      "iso_any": 0.02260227972278356
+      "S": 0.9592628205128204,
+      "dL": 0.12685227895370269,
+      "dT": 0.23407449096260705,
+      "iso_any": 0.015985048520310782
     },
     "repair": {
-      "S": 0.9609948320413437,
-      "dL": 0.07947008746296831,
-      "dT": 0.1324388870135776,
-      "iso_any": 0.027301545075707603
+      "S": 0.9646089743589744,
+      "dL": 0.08204708547220813,
+      "dT": 0.13270866215506857,
+      "iso_any": 0.021195835365933235
     },
     "targeted": {
-      "S": 0.977390180878553,
-      "dL": 0.5230241936138751,
-      "dT": 0.6387196695904171,
-      "iso_any": 0.04869288495193553
+      "S": 0.985897435897436,
+      "dL": 0.4737026045755248,
+      "dT": 0.5296027275440784,
+      "iso_any": 0.017639933642421227
     },
     "weather": {
-      "S": 0.9556912144702843,
-      "dL": 0.056594421915432125,
-      "dT": 0.07381499020059427,
-      "iso_any": 0.03968179604300567
+      "S": 0.9587371794871795,
+      "dL": 0.05600776879866835,
+      "dT": 0.07448729426441736,
+      "iso_any": 0.03732616371712602
     }
   },
   "iso_max_step": {
-    "accidents": 0.029085271588600345,
-    "random": 0.02911973741749463,
-    "repair": 0.024532275733371578,
-    "targeted": 0.08043952203266228,
-    "weather": 0.019265767535793427
+    "accidents": 0.055490646897262574,
+    "random": 0.043240791988687355,
+    "repair": 0.041946770097051916,
+    "targeted": 0.2695073368229915,
+    "weather": 0.027267886592671375
   },
   "criticality": {
-    "n_exact": 472,
-    "last_mile_edges": 609,
-    "max_single_cut_people": 579.0908741517467,
-    "max_single_cut_share": 0.010786969806260274,
-    "max_single_cut_share_incl_last_mile": 0.014474338924027219,
-    "edges_cutting_anyone": 3,
+    "n_exact": 469,
+    "last_mile_edges": 1114,
+    "max_single_cut_people": 98.31602177343783,
+    "max_single_cut_share": 0.0018313739789030017,
+    "max_single_cut_share_incl_last_mile": 0.01447433892402722,
+    "edges_cutting_anyone": 5,
     "top": [
       {
         "rank": 1,
-        "edge": 1623,
-        "name": "улица без названия",
-        "highway": "residential",
+        "edge": 832,
+        "name": "улица Соколова-Соколёнка",
+        "highway": "tertiary",
         "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 579.0908741517467,
-        "person_hours": 3.009957374339988,
-        "extra_min": 0.33468628316215415
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 396.97501580544497,
+        "extra_min": 0.7369855900626808
       },
       {
         "rank": 2,
-        "edge": 515,
+        "edge": 833,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 371.05573661673543,
-        "extra_min": 0.7090836550547686
+        "person_hours": 396.97501580544497,
+        "extra_min": 0.7369855900626808
       },
       {
         "rank": 3,
-        "edge": 516,
+        "edge": 422,
         "name": "улица Соколова-Соколёнка",
         "highway": "tertiary",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 371.05573661673543,
-        "extra_min": 0.7090836550547686
+        "person_hours": 335.4821951743752,
+        "extra_min": 0.6259776498217122
       },
       {
         "rank": 4,
-        "edge": 1527,
-        "name": "улица без названия",
-        "highway": "residential",
+        "edge": 375,
+        "name": "улица Соколова-Соколёнка",
+        "highway": "tertiary",
         "osm_bridge": false,
-        "graph_bridge": true,
-        "cut_people": 354.89018446230045,
-        "person_hours": 4.438501919930047,
-        "extra_min": 0.3486634202956797
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 334.8905159150739,
+        "extra_min": 0.6270386920797235
       },
       {
         "rank": 5,
-        "edge": 442,
-        "name": "улица Безыменского — улица",
+        "edge": 2180,
+        "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 306.2807011010376,
-        "extra_min": 0.9958621943974959
+        "person_hours": 304.3728823345958,
+        "extra_min": 0.6479572874473021
       },
       {
         "rank": 6,
-        "edge": 278,
-        "name": "улица Соколова-Соколёнка",
-        "highway": "tertiary",
+        "edge": 276,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 302.5354627106195,
-        "extra_min": 0.5811559490776612
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 7,
-        "edge": 256,
-        "name": "улица Соколова-Соколёнка",
-        "highway": "tertiary",
+        "edge": 2227,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.2565237689342,
-        "extra_min": 0.5828428275104981
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 8,
-        "edge": 241,
-        "name": "улица Безыменского — улица",
+        "edge": 274,
+        "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 301.2212545615058,
-        "extra_min": 1.0475530881679278
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 9,
-        "edge": 1405,
+        "edge": 2225,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 284.8894420629885,
-        "extra_min": 0.6504778837754209
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 10,
-        "edge": 1450,
+        "edge": 273,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 11,
-        "edge": 1454,
+        "edge": 2229,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 12,
-        "edge": 180,
+        "edge": 2181,
         "name": "улица 40 лет Октября",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
+        "person_hours": 301.8160071886011,
+        "extra_min": 0.6656475844086864
       },
       {
         "rank": 13,
-        "edge": 1406,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
-      },
-      {
-        "rank": 14,
-        "edge": 182,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
-      },
-      {
-        "rank": 15,
-        "edge": 179,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
-      },
-      {
-        "rank": 16,
-        "edge": 1452,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 282.08820148257405,
-        "extra_min": 0.6690192602672299
-      },
-      {
-        "rank": 17,
-        "edge": 1289,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 164.1880505031555,
-        "extra_min": 0.352753564597245
-      },
-      {
-        "rank": 18,
-        "edge": 1448,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 155.96193797396094,
-        "extra_min": 0.3561023203533995
-      },
-      {
-        "rank": 19,
-        "edge": 1291,
-        "name": "улица 40 лет Октября",
-        "highway": "residential",
-        "osm_bridge": false,
-        "graph_bridge": false,
-        "cut_people": 0.0,
-        "person_hours": 155.0280167452689,
-        "extra_min": 0.35729946989946293
-      },
-      {
-        "rank": 20,
-        "edge": 242,
+        "edge": 745,
         "name": "улица Безыменского — улица",
         "highway": "residential",
         "osm_bridge": false,
         "graph_bridge": false,
         "cut_people": 0.0,
-        "person_hours": 150.38216272446098,
-        "extra_min": 0.5041594005298926
+        "person_hours": 252.83899397828714,
+        "extra_min": 0.8849892439426333
+      },
+      {
+        "rank": 14,
+        "edge": 360,
+        "name": "улица Безыменского — улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 247.05450110969443,
+        "extra_min": 0.946298962273305
+      },
+      {
+        "rank": 15,
+        "edge": 2064,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 188.1487655065819,
+        "extra_min": 0.378401715532004
+      },
+      {
+        "rank": 16,
+        "edge": 2223,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 179.4522167463724,
+        "extra_min": 0.38202276989170664
+      },
+      {
+        "rank": 17,
+        "edge": 2066,
+        "name": "улица 40 лет Октября",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 178.51982826898944,
+        "extra_min": 0.3833687066938974
+      },
+      {
+        "rank": 18,
+        "edge": 265,
+        "name": "улица Соколова-Соколёнка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 128.8762996462498,
+        "extra_min": 0.6435292499844999
+      },
+      {
+        "rank": 19,
+        "edge": 268,
+        "name": "улица Соколова-Соколёнка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 127.52623490666475,
+        "extra_min": 0.6415993778163602
+      },
+      {
+        "rank": 20,
+        "edge": 369,
+        "name": "улица Соколова-Соколёнка",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 127.09694360559871,
+        "extra_min": 0.5754195476488227
       }
     ],
     "top_osm_bridge_share": 0.0,
@@ -393,34 +386,34 @@
   },
   "flows_vs_connectivity": {
     "top_n": 20,
-    "overlap": 4,
-    "jaccard": 0.1111111111111111
+    "overlap": 6,
+    "jaccard": 0.17647058823529413
   },
   "flows_at_p": {
     "random": {
-      "d_vehicle_hours_rel": 0.4189248642156781,
-      "overloaded_share": 0.004941699056079956
+      "d_vehicle_hours_rel": 0.3858515631151324,
+      "overloaded_share": 0.0018639633747547415
     },
     "accidents": {
-      "d_vehicle_hours_rel": 0.7293017615416824,
-      "overloaded_share": 0.009106052193225985
+      "d_vehicle_hours_rel": 0.5853720008474544,
+      "overloaded_share": 0.003302812295618051
     },
     "repair": {
-      "d_vehicle_hours_rel": 0.2397299196350982,
-      "overloaded_share": 0.003997779011660188
+      "d_vehicle_hours_rel": 0.1663613978479372,
+      "overloaded_share": 0.0003924133420536298
     },
     "weather": {
-      "d_vehicle_hours_rel": 0.08970156920461267,
-      "overloaded_share": 0.00022209883398112163
+      "d_vehicle_hours_rel": 0.06884402086629207,
+      "overloaded_share": 0.0
     }
   },
   "flows": {
-    "vehicle_hours": 220.79741445736408,
+    "vehicle_hours": 249.84360774640083,
     "overloaded_share": 0.0,
     "overloaded_km_share": 0.0,
     "lost_trips": 0.0,
     "iterations": 5,
-    "total_trips": 5368.429545577,
+    "total_trips": 5368.429545577001,
     "zones": [
       150,
       150

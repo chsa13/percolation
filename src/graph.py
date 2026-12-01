@@ -58,13 +58,18 @@ def _ox(cache_dir: Path | None = None):
 def load_graph(name: str, place: str | None = None, point: tuple[float, float] | None = None,
                radius: float | None = None, network_type: str = "drive",
                data_dir: str | Path = "data", cache_dir: str | Path | None = None,
-               force: bool = False, pbf_url: str | None = None, pbf_dir: str | Path | None = None):
+               force: bool = False, pbf_url: str | list | None = None, pbf_dir: str | Path | None = None,
+               buffer_m: float = 0.0):
     """Скачивает дорожный граф OSM (по названию места или по точке+радиусу) и сохраняет в GraphML.
 
     Повторный вызов читает файл из data/, а не из интернета: результаты воспроизводятся,
     пока не удалён файл. Дата выгрузки пишется в data/<name>.meta.json.
     Если задан pbf_url — данные берутся из выгрузки региона (.osm.pbf, см. src/osm_pbf.py),
-    а не из Overpass API: это в разы быстрее и не зависит от загрузки серверов.
+    а не из Overpass API: это в разы быстрее и не зависит от загрузки серверов. Можно дать список
+    выгрузок (город + область вокруг него) — они объединяются.
+    buffer_m — запас за границей: дороги снаружи нужны, чтобы видеть объезды (иначе граница
+    обрезает дороги и окраины выглядят отрезанными — краевой эффект). Граница участка
+    сохраняется в data/<name>_boundary.geojson без запаса.
     Возвращает (MultiDiGraph osmnx, meta).
     """
     data_dir = Path(data_dir)
@@ -77,8 +82,11 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
     if plain.exists() and not gpath.exists():         # старый несжатый файл — сжимаем один раз
         _gzip_file(plain, gpath)
     if gpath.exists() and mpath.exists() and not force:
-        log.info("граф %s: читаю %s", name, gpath)
-        return read_graphml_gz(gpath), json.loads(mpath.read_text(encoding="utf-8"))
+        meta = json.loads(mpath.read_text(encoding="utf-8"))
+        if float(meta.get("download_buffer_m", 0)) >= buffer_m:
+            log.info("граф %s: читаю %s", name, gpath)
+            return read_graphml_gz(gpath), meta
+        log.info("граф %s: сохранён без запаса %.0f м за границей — собираю заново", name, buffer_m)
 
     if (place is None) == (point is None):
         raise ValueError("нужно задать ровно одно: place или point+radius")
@@ -91,15 +99,16 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
         with osm_progress("Граница города"):
             boundary = ox.geocode_to_gdf(place)
         poly = boundary.geometry.iloc[0]
+        dl_poly = buffer_polygon(poly, buffer_m)
         if pbf_url:
             from . import osm_pbf
 
-            pbf = osm_pbf.fetch_pbf(pbf_url, pbf_dir or data_dir / "pbf", force=force, label=f"выгрузка OSM ({name})")
-            G = osm_pbf.graph_from_pbf_polygon(pbf, poly, network_type)
-            source = osm_pbf.meta_for(pbf_url, pbf)
+            pbfs = osm_pbf.fetch_all(pbf_url, pbf_dir or data_dir / "pbf", label=name)
+            G = osm_pbf.graph_from_pbf_polygon(pbfs, dl_poly, network_type)
+            source = osm_pbf.meta_for(pbf_url, pbfs)
         else:
             with osm_progress("Дороги"):
-                G = ox.graph_from_polygon(poly, network_type=network_type, simplify=True,
+                G = ox.graph_from_polygon(dl_poly, network_type=network_type, simplify=True,
                                           retain_all=False, truncate_by_edge=True)
         area_km2 = float(ox.projection.project_gdf(boundary).area.iloc[0]) / 1e6
         query = {"place": place, "osm_display_name": str(boundary["display_name"].iloc[0])}
@@ -109,15 +118,16 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
         lat, lon = point
         log.info("граф %s: скачиваю OSM вокруг (%.5f, %.5f), r=%.0f м", name, lat, lon, radius)
         poly = _circle_polygon(lon, lat, radius)
+        dl_poly = _circle_polygon(lon, lat, radius + buffer_m)
         if pbf_url:
             from . import osm_pbf
 
-            pbf = osm_pbf.fetch_pbf(pbf_url, pbf_dir or data_dir / "pbf", force=force, label=f"выгрузка OSM ({name})")
-            G = osm_pbf.graph_from_pbf_polygon(pbf, poly, network_type)
-            source = osm_pbf.meta_for(pbf_url, pbf)
+            pbfs = osm_pbf.fetch_all(pbf_url, pbf_dir or data_dir / "pbf", label=name)
+            G = osm_pbf.graph_from_pbf_polygon(pbfs, dl_poly, network_type)
+            source = osm_pbf.meta_for(pbf_url, pbfs)
         else:
             with osm_progress("Дороги"):
-                G = ox.graph_from_point((lat, lon), dist=radius, dist_type="bbox",
+                G = ox.graph_from_point((lat, lon), dist=radius + buffer_m, dist_type="bbox",
                                         network_type=network_type, simplify=True, truncate_by_edge=True)
         area_km2 = math.pi * (radius / 1000) ** 2
         query = {"point": [lat, lon], "radius_m": radius}
@@ -132,6 +142,7 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
         "osmnx_version": ox.__version__,
         **({"overpass_url": ox.settings.overpass_url} if source["source"] == "overpass" else source),
         "area_km2": round(area_km2, 3),
+        "download_buffer_m": buffer_m,
         "n_nodes_raw": G.number_of_nodes(),
         "n_edges_raw": G.number_of_edges(),
         "license": "© OpenStreetMap contributors, ODbL",
@@ -290,18 +301,64 @@ def node_lonlat(G: nx.Graph) -> np.ndarray:
 
 # --------------------------------------------------------------------------- масштабы
 
-def cut_circle(G: nx.Graph, center: tuple[float, float], radius_m: float) -> nx.Graph:
-    """Участок: узлы в круге (lat, lon, радиус) и рёбра между ними; крупнейшая компонента."""
+def cut_circle(G: nx.Graph, center: tuple[float, float], radius_m: float, buffer_m: float = 0.0) -> nx.Graph:
+    """Участок-круг (lat, lon, радиус) плюс полоса буфера шириной buffer_m.
+
+    Узлы в буфере нужны только как объезды: у них атрибут inside=False, дороги там не перекрываются,
+    жителей там не считаем, и в долю S они не входят. Берётся крупнейшая компонента всего графа."""
     lat, lon = center
     ll = node_lonlat(G)
     xy = LocalProjection(lon, lat).to_xy(ll[:, 0], ll[:, 1])
-    inside = np.flatnonzero(np.hypot(xy[:, 0], xy[:, 1]) <= radius_m)
-    H = largest_component(G.subgraph(inside.tolist()).copy())
-    H.graph.update(G.graph)
+    d = np.hypot(xy[:, 0], xy[:, 1])
+    H = _with_inside(G, np.flatnonzero(d <= radius_m + buffer_m), d <= radius_m)
     H.graph["area_km2"] = math.pi * (radius_m / 1000) ** 2
     H.graph["center"] = [lat, lon]
     H.graph["radius_m"] = radius_m
+    H.graph["buffer_m"] = buffer_m
     return H
+
+
+def cut_polygon(G: nx.Graph, polygon, buffer_m: float = 0.0, area_km2: float | None = None) -> nx.Graph:
+    """То же для границы-полигона (город целиком): внутри — полигон, буфер — полоса buffer_m вокруг."""
+    import shapely
+
+    ll = node_lonlat(G)
+    inside = shapely.contains_xy(polygon, ll[:, 0], ll[:, 1])
+    near = shapely.contains_xy(buffer_polygon(polygon, buffer_m), ll[:, 0], ll[:, 1]) if buffer_m else inside
+    H = _with_inside(G, np.flatnonzero(near | inside), inside)
+    H.graph["area_km2"] = area_km2 or G.graph.get("area_km2")
+    H.graph["buffer_m"] = buffer_m
+    return H
+
+
+def _with_inside(G: nx.Graph, keep: np.ndarray, inside_mask: np.ndarray) -> nx.Graph:
+    S = G.subgraph(keep.tolist()).copy()
+    for i in S.nodes:
+        S.nodes[i]["inside"] = bool(inside_mask[i])
+    H = largest_component(S)
+    H.graph.update(G.graph)
+    if not any(H.nodes[i]["inside"] for i in H.nodes):
+        raise ValueError("внутри участка не осталось перекрёстков")
+    return H
+
+
+def buffer_polygon(polygon, buffer_m: float):
+    """Полигон (lon/lat) с запасом buffer_m метров."""
+    if not buffer_m:
+        return polygon
+    from shapely.ops import transform
+
+    c = polygon.centroid
+    proj = LocalProjection(c.x, c.y)
+    fwd = lambda x, y, z=None: tuple(proj.to_xy(x, y).T)            # noqa: E731
+    back = lambda x, y, z=None: proj.to_lonlat(np.column_stack((x, y)))   # noqa: E731
+    return transform(back, transform(fwd, polygon).buffer(buffer_m))
+
+
+def inside_subgraph(G: nx.Graph) -> nx.Graph:
+    """Только внутренняя часть участка (для базовых характеристик: плотность, степень, мосты)."""
+    nodes = [i for i in G.nodes if G.nodes[i].get("inside", True)]
+    return G.subgraph(nodes).copy()
 
 
 def auto_centers(G: nx.Graph, k: int, seed: int = 0, points: np.ndarray | None = None,
