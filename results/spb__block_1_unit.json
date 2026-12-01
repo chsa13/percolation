@@ -1,0 +1,398 @@
+{
+  "id": "spb__block_1",
+  "city": "spb",
+  "scale": "block_1",
+  "scale_kind": "block",
+  "title": "Санкт-Петербург, квартал 1",
+  "city_title": "Санкт-Петербург",
+  "city_type": "сетка, реки и мосты",
+  "color": "#f47230",
+  "center": [
+    59.9418,
+    30.278
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 661,
+    "n_edges": 774,
+    "length_km": 26.492,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 33.731,
+    "node_density_km2": 841.61,
+    "mean_degree": 2.3419,
+    "dead_end_share": 0.3389,
+    "meshedness": 0.0866,
+    "cyclomatic": 114,
+    "graph_bridges": 297,
+    "graph_bridges_share": 0.3837,
+    "graph_bridges_km": 9.884,
+    "osm_bridges": 0,
+    "closable_edges": 284,
+    "population": 24170,
+    "home_nodes": 280,
+    "poi_school": 7,
+    "poi_kindergarten": 5,
+    "poi_university": 10,
+    "poi_clinic": 23,
+    "poi_shop": 365,
+    "poi_office": 69
+  },
+  "osm": {
+    "name": "spb",
+    "query": {
+      "point": [
+        59.939,
+        30.3158
+      ],
+      "radius_m": 14000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T10:28:02+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
+    "pbf_file": "saint_petersburg-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:02:21Z",
+    "pbf_file_mtime_utc": "2026-12-01T10:27:17+00:00",
+    "area_km2": 615.752,
+    "n_nodes_raw": 111835,
+    "n_edges_raw": 255140,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "shop": 32394,
+      "home": 27384,
+      "office": 4455,
+      "clinic": 1704,
+      "kindergarten": 1305,
+      "school": 851,
+      "university": 376
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.20427860696517414,
+      "pc_peak": 0.22,
+      "pc_peak_reliable": true,
+      "R": 0.5126817952597075
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.3041002949852507,
+      "pc_peak": 0.36,
+      "pc_peak_reliable": true,
+      "R": 0.6260786686838123
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.3694566253574833,
+      "pc_peak": 0.46,
+      "pc_peak_reliable": true,
+      "R": 0.7050741301059003
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.2394560669456067,
+      "pc_peak": 0.24,
+      "pc_peak_reliable": true,
+      "R": 0.5852344931921332
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.48174920969441515,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7687211296016138
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9111447302067575,
+      "dL": 0.1736043359826041,
+      "dT": 0.1790271477076989,
+      "iso_any": 0.07139649975519131
+    },
+    "random": {
+      "S": 0.9556732223903176,
+      "dL": 0.16041327860561216,
+      "dT": 0.16175346271637014,
+      "iso_any": 0.05506748725943856
+    },
+    "repair": {
+      "S": 0.9501260716086737,
+      "dL": 0.08109524905441583,
+      "dT": 0.08172272650351298,
+      "iso_any": 0.048150291511427544
+    },
+    "targeted": {
+      "S": 0.9682299546142209,
+      "dL": 0.039021011714169385,
+      "dT": 0.04672941252553575,
+      "iso_any": 0.015420994760687184
+    },
+    "weather": {
+      "S": 0.9305597579425113,
+      "dL": 0.04867895267670032,
+      "dT": 0.046428695918837797,
+      "iso_any": 0.07235384793427405
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.06998035647649076,
+    "random": 0.06701765633239054,
+    "repair": 0.052613815320613155,
+    "targeted": 0.23794668984121148,
+    "weather": 0.032114231513257874
+  },
+  "criticality": {
+    "n_exact": 284,
+    "last_mile_edges": 285,
+    "max_single_cut_people": 1188.7923954525104,
+    "max_single_cut_share": 0.049185373638002135,
+    "max_single_cut_share_incl_last_mile": 0.049185373638002135,
+    "edges_cutting_anyone": 5,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 681,
+        "name": "10-11-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1188.7923954525104,
+        "person_hours": 0.06497818969866503,
+        "extra_min": 0.04877602248088606
+      },
+      {
+        "rank": 2,
+        "edge": 254,
+        "name": "10-11-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1111.5625473452171,
+        "person_hours": 0.3800797903862795,
+        "extra_min": 0.10088557259024358
+      },
+      {
+        "rank": 3,
+        "edge": 253,
+        "name": "10-11-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1108.069155472433,
+        "person_hours": 0.1086778802338728,
+        "extra_min": 0.054956925861449776
+      },
+      {
+        "rank": 4,
+        "edge": 564,
+        "name": "2-3-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 742.5142116712395,
+        "person_hours": 0.5296918557332678,
+        "extra_min": 0.07224404999957992
+      },
+      {
+        "rank": 5,
+        "edge": 483,
+        "name": "2-3-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 552.5985931781655,
+        "person_hours": 0.27817712915893195,
+        "extra_min": 0.06676167779558477
+      },
+      {
+        "rank": 6,
+        "edge": 548,
+        "name": "4-5-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 24.677837169277094,
+        "extra_min": 0.26458564334144596
+      },
+      {
+        "rank": 7,
+        "edge": 189,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 24.155794141271755,
+        "extra_min": 0.30924066232154773
+      },
+      {
+        "rank": 8,
+        "edge": 493,
+        "name": "4-5-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 23.83478404092024,
+        "extra_min": 0.2555467736541535
+      },
+      {
+        "rank": 9,
+        "edge": 300,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 23.77301853088575,
+        "extra_min": 0.3061681119981481
+      },
+      {
+        "rank": 10,
+        "edge": 190,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 23.77301853088575,
+        "extra_min": 0.3061681119981481
+      },
+      {
+        "rank": 11,
+        "edge": 317,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 23.277322355713547,
+        "extra_min": 0.2927423056546993
+      },
+      {
+        "rank": 12,
+        "edge": 496,
+        "name": "4-5-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 23.269951759145425,
+        "extra_min": 0.24568772166564598
+      },
+      {
+        "rank": 13,
+        "edge": 538,
+        "name": "4-5-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 22.660257979963813,
+        "extra_min": 0.2649701278101454
+      },
+      {
+        "rank": 14,
+        "edge": 495,
+        "name": "4-5-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 22.655905933736072,
+        "extra_min": 0.26453039751044893
+      },
+      {
+        "rank": 15,
+        "edge": 299,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 21.233789470878758,
+        "extra_min": 0.27967969960851097
+      },
+      {
+        "rank": 16,
+        "edge": 265,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 18.81252418216689,
+        "extra_min": 0.1499516130875099
+      },
+      {
+        "rank": 17,
+        "edge": 584,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 18.254579978309504,
+        "extra_min": 0.240439204307598
+      },
+      {
+        "rank": 18,
+        "edge": 74,
+        "name": "10-11-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 17.090486939580995,
+        "extra_min": 0.1903903431884551
+      },
+      {
+        "rank": 19,
+        "edge": 183,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 16.968940417962582,
+        "extra_min": 0.25322079558404187
+      },
+      {
+        "rank": 20,
+        "edge": 583,
+        "name": "12-13-я линии В.О.",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 16.968940417962582,
+        "extra_min": 0.25322079558404187
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.0
+  },
+  "flows": null
+}

@@ -69,13 +69,16 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
     """
     data_dir = Path(data_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
-    gpath = data_dir / f"{name}.graphml"
+    gpath = data_dir / f"{name}.graphml.gz"     # сжатый GraphML: граф Петербурга без сжатия > 100 МБ
     mpath = data_dir / f"{name}.meta.json"
     ox = _ox(Path(cache_dir) if cache_dir else None)
 
+    plain = data_dir / f"{name}.graphml"
+    if plain.exists() and not gpath.exists():         # старый несжатый файл — сжимаем один раз
+        _gzip_file(plain, gpath)
     if gpath.exists() and mpath.exists() and not force:
         log.info("граф %s: читаю %s", name, gpath)
-        return ox.load_graphml(gpath), json.loads(mpath.read_text(encoding="utf-8"))
+        return read_graphml_gz(gpath), json.loads(mpath.read_text(encoding="utf-8"))
 
     if (place is None) == (point is None):
         raise ValueError("нужно задать ровно одно: place или point+radius")
@@ -119,7 +122,7 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
         area_km2 = math.pi * (radius / 1000) ** 2
         query = {"point": [lat, lon], "radius_m": radius}
 
-    ox.save_graphml(G, gpath)
+    write_graphml_gz(G, gpath)
     (data_dir / f"{name}_boundary.geojson").write_text(json.dumps(mapping(poly)), encoding="utf-8")
     meta = {
         "name": name,
@@ -135,6 +138,30 @@ def load_graph(name: str, place: str | None = None, point: tuple[float, float] |
     }
     mpath.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     return G, meta
+
+
+def write_graphml_gz(G, path: Path):
+    ox = _ox()
+    tmp = Path(path).with_suffix("")                  # name.graphml
+    ox.save_graphml(G, tmp)
+    _gzip_file(tmp, Path(path))
+
+
+def read_graphml_gz(path: Path):
+    import gzip
+
+    ox = _ox()
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return ox.load_graphml(graphml_str=f.read())
+
+
+def _gzip_file(src: Path, dst: Path):
+    import gzip
+    import shutil
+
+    with open(src, "rb") as fi, gzip.open(dst, "wb", compresslevel=6) as fo:
+        shutil.copyfileobj(fi, fo)
+    src.unlink()
 
 
 def load_boundary(name: str, data_dir: str | Path = "data"):

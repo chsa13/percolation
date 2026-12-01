@@ -191,7 +191,7 @@ cities:
     pbf: https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf
     point: [59.9390, 30.3158] # «в пределах КАД» ≈ круг 14 км от Дворцовой
     radius_m: 14000
-    population_total: 5600000
+    population_total: 5000000 # ≈ жители в пределах КАД (весь город ≈ 5,6 млн), оценка
     repeats: 30
     scales:
       block:    {centers: [[59.9418, 30.2780], [59.9300, 30.3500], [59.9600, 30.3150]]}  # Васильевский, центр, Петроградка

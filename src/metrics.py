@@ -8,6 +8,9 @@
   ΔL(p) = Σ w_i d'_i / Σ w_i d_i − 1          по парам, достижимым после перекрытия (длина)
   ΔT(p) — то же по времени в пути (travel_time)
   I(p)  = Σ w_i [d'_i = ∞] / Σ w_i             доля отрезанных жителей (по типу и «хоть от одной опорной»)
+  Отрезанным считается и житель, оказавшийся вне «главной части города» — куска сети, где живёт
+  больше всего людей (там же центр). Иначе район со своей школой и поликлиникой, связанный с городом
+  одной дорогой, при её перекрытии выглядел бы неотрезанным.
   S(p), S2(p) — доли узлов в крупнейшей и второй компонентах; порог p_c по S < 0,5 и по пику S2
 """
 from __future__ import annotations
@@ -53,7 +56,8 @@ class Evaluator:
     def evaluate(self, removed) -> dict:
         net = self.net
         gr, ga = self.graphs(removed)
-        sizes = sorted(gr.connected_components().sizes(), reverse=True)
+        comps = gr.connected_components()
+        sizes = sorted(comps.sizes(), reverse=True)
         row = {
             "S": sizes[0] / net.n,
             "S2": (sizes[1] / net.n) if len(sizes) > 1 else 0.0,
@@ -64,7 +68,8 @@ class Evaluator:
         dist = self._distances(ga)
         num = {w: 0.0 for w in WEIGHTS}
         den = {w: 0.0 for w in WEIGHTS}
-        cut_any = np.zeros(len(self.pop), dtype=bool)
+        cut_city = self._off_main(np.asarray(comps.membership))
+        cut_any = cut_city.copy()
         extra_s = 0.0          # Σ w·Δt, с
         affected_w = 0.0       # Σ w по поездкам, ставшим дольше
         affected_home = np.zeros(len(self.pop), dtype=bool)
@@ -90,6 +95,7 @@ class Evaluator:
                 cut_any |= cut
         row["dL"] = num["length"] / den["length"] - 1 if den["length"] > 0 else 0.0
         row["dT"] = num["travel_time"] / den["travel_time"] - 1 if den["travel_time"] > 0 else 0.0
+        row["iso_city"] = float(self.pop[cut_city].sum()) / self.total
         row["iso_any"] = float(self.pop[cut_any].sum()) / self.total
         row["cut_people"] = float(self.pop[cut_any].sum())
         row["person_hours"] = extra_s / 3600            # +человеко-часов (по одной поездке к каждому типу цели)
@@ -97,11 +103,19 @@ class Evaluator:
         row["extra_min"] = extra_s / affected_w / 60 if affected_w > 0 else 0.0   # мин на «задетую» поездку
         return row
 
+    def _off_main(self, membership: np.ndarray) -> np.ndarray:
+        """Маска домов вне главной части города (компоненты с наибольшим числом жителей)."""
+        comp = membership[self.net.home_nodes]
+        if not len(comp):
+            return np.zeros(0, dtype=bool)
+        main = int(np.argmax(np.bincount(comp, weights=self.pop)))
+        return comp != main
+
     def cut_homes(self, removed) -> np.ndarray:
-        """Маска домов (по net.home_nodes), отрезанных хотя бы от одной опорной точки."""
-        _, ga = self.graphs(removed)
+        """Маска домов (по net.home_nodes), отрезанных от главной части города или хотя бы от одной опорной точки."""
+        gr, ga = self.graphs(removed)
         dist = self._distances(ga)
-        cut = np.zeros(len(self.pop), dtype=bool)
+        cut = self._off_main(np.asarray(gr.connected_components().membership))
         for t in self.critical:
             cut |= ~np.isfinite(dist[(t, "length")])
         return cut
@@ -121,7 +135,11 @@ def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=
     row = {"S": comps[0] / n, "S2": comps[1] / n if len(comps) > 1 else 0.0, "n_comp": len(comps)}
     num = {w: 0.0 for w in WEIGHTS}
     den = {w: 0.0 for w in WEIGHTS}
-    cut_any = np.zeros(len(nodes), dtype=bool)
+    comp_of = {x: i for i, c in enumerate(nx.connected_components(G_after)) for x in c}
+    ci = np.array([comp_of[x] for x in nodes])
+    main = int(np.argmax(np.bincount(ci, weights=pop))) if len(ci) else 0
+    cut_city = ci != main
+    cut_any = cut_city.copy()
     for t, tnodes in pairs["targets"].items():
         if not len(tnodes):
             continue
@@ -140,6 +158,7 @@ def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=
                     cut_any |= cut
     row["dL"] = num["length"] / den["length"] - 1
     row["dT"] = num["travel_time"] / den["travel_time"] - 1
+    row["iso_city"] = pop[cut_city].sum() / pop.sum()
     row["iso_any"] = pop[cut_any].sum() / pop.sum()
     return row
 

@@ -1,0 +1,397 @@
+{
+  "id": "spb__city",
+  "city": "spb",
+  "scale": "city",
+  "scale_kind": "city",
+  "title": "Санкт-Петербург, город",
+  "city_title": "Санкт-Петербург",
+  "city_type": "сетка, реки и мосты",
+  "color": "#f47230",
+  "center": [
+    59.939,
+    30.3158
+  ],
+  "radius_m": 14000.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 111491,
+    "n_edges": 140131,
+    "length_km": 8001.865,
+    "area_km2": 615.7522,
+    "road_density_km_km2": 12.995,
+    "node_density_km2": 181.06,
+    "mean_degree": 2.5138,
+    "dead_end_share": 0.2683,
+    "meshedness": 0.1284,
+    "cyclomatic": 28641,
+    "graph_bridges": 36862,
+    "graph_bridges_share": 0.2631,
+    "graph_bridges_km": 1645.487,
+    "osm_bridges": 620,
+    "closable_edges": 43013,
+    "population": 4984330,
+    "home_nodes": 20369,
+    "poi_school": 850,
+    "poi_kindergarten": 1298,
+    "poi_university": 374,
+    "poi_clinic": 1702,
+    "poi_shop": 32384,
+    "poi_office": 4440
+  },
+  "osm": {
+    "name": "spb",
+    "query": {
+      "point": [
+        59.939,
+        30.3158
+      ],
+      "radius_m": 14000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T10:28:02+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
+    "pbf_file": "saint_petersburg-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:02:21Z",
+    "pbf_file_mtime_utc": "2026-12-01T10:27:17+00:00",
+    "area_km2": 615.752,
+    "n_nodes_raw": 111835,
+    "n_edges_raw": 255140,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "shop": 32394,
+      "home": 27384,
+      "office": 4455,
+      "clinic": 1704,
+      "kindergarten": 1305,
+      "school": 851,
+      "university": 376
+    }
+  },
+  "settings": {
+    "repeats": 10,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.1927876447876448,
+      "pc_peak": 0.18,
+      "pc_peak_reliable": true,
+      "R": 0.42691225300696917
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.30474583191561755,
+      "pc_peak": 0.32,
+      "pc_peak_reliable": true,
+      "R": 0.6072661649819268
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.35161372247258477,
+      "pc_peak": 0.38,
+      "pc_peak_reliable": true,
+      "R": 0.6822539577185602
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.17527113702623906,
+      "pc_peak": 0.1,
+      "pc_peak_reliable": true,
+      "R": 0.4001219829403271
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.41238364252651527,
+      "pc_peak": 0.48,
+      "pc_peak_reliable": true,
+      "R": 0.7544615260424609
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9579374119884116,
+      "dL": 0.08119367484601525,
+      "dT": 0.08562482925842967,
+      "iso_any": 0.014315799709868359
+    },
+    "random": {
+      "S": 0.965329936945583,
+      "dL": 0.09075826933119499,
+      "dT": 0.09899948422957876,
+      "iso_any": 0.010619821714367251
+    },
+    "repair": {
+      "S": 0.9658985927115193,
+      "dL": 0.07122673785581712,
+      "dT": 0.07449921147613014,
+      "iso_any": 0.014046867211764055
+    },
+    "targeted": {
+      "S": 0.5333434985783606,
+      "dL": 0.04118911367986189,
+      "dT": 0.03912144307844945,
+      "iso_any": 0.016347279374809964
+    },
+    "weather": {
+      "S": 0.9425397565722793,
+      "dL": 0.037245839723967736,
+      "dT": 0.036859773015458994,
+      "iso_any": 0.03181283352600551
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.022647171705238445,
+    "random": 0.021201091108640324,
+    "repair": 0.01803246810765205,
+    "targeted": 0.01884333240826319,
+    "weather": 0.011257780057797373
+  },
+  "criticality": {
+    "n_exact": 1545,
+    "last_mile_edges": 35755,
+    "max_single_cut_people": 7509.264044386233,
+    "max_single_cut_share": 0.001506574280496912,
+    "max_single_cut_share_incl_last_mile": 0.0016865191259109347,
+    "edges_cutting_anyone": 112,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 4121,
+        "name": "Коннолахтинский проспект",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 7509.264044386233,
+        "person_hours": 10.39603744751184,
+        "extra_min": 0.27651990291919354
+      },
+      {
+        "rank": 2,
+        "edge": 65775,
+        "name": "Пахомовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3490.1539104011986,
+        "person_hours": 247.3887523883979,
+        "extra_min": 1.1615558659315572
+      },
+      {
+        "rank": 3,
+        "edge": 131214,
+        "name": "Пахомовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3490.1539104011986,
+        "person_hours": 247.3887523883979,
+        "extra_min": 1.1615558659315572
+      },
+      {
+        "rank": 4,
+        "edge": 132323,
+        "name": "Пахомовская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 3490.1539104011986,
+        "person_hours": 247.3887523883979,
+        "extra_min": 1.1615558659315572
+      },
+      {
+        "rank": 5,
+        "edge": 9741,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 21.254121309298306,
+        "extra_min": 0.40654254671188006
+      },
+      {
+        "rank": 6,
+        "edge": 9745,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 2.307175500627452,
+        "extra_min": 0.1289336443482724
+      },
+      {
+        "rank": 7,
+        "edge": 96536,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 2.307175500627452,
+        "extra_min": 0.1289336443482724
+      },
+      {
+        "rank": 8,
+        "edge": 9746,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 2.307175500627452,
+        "extra_min": 0.1289336443482724
+      },
+      {
+        "rank": 9,
+        "edge": 34182,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 2.307175500627452,
+        "extra_min": 0.1289336443482724
+      },
+      {
+        "rank": 10,
+        "edge": 64336,
+        "name": "Вокзальная улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2926.138172153126,
+        "person_hours": 2.307175500627452,
+        "extra_min": 0.1289336443482724
+      },
+      {
+        "rank": 11,
+        "edge": 92198,
+        "name": "КАД",
+        "highway": "motorway",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2840.469480214046,
+        "person_hours": 0.15026028546765272,
+        "extra_min": 0.6095992390982323
+      },
+      {
+        "rank": 12,
+        "edge": 78293,
+        "name": "КАД",
+        "highway": "motorway",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2840.469480214046,
+        "person_hours": 0.15026028546765272,
+        "extra_min": 0.6095992390982323
+      },
+      {
+        "rank": 13,
+        "edge": 119261,
+        "name": "Кушелевская дорога — дорога",
+        "highway": "unclassified",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2781.695127181454,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 14,
+        "edge": 19438,
+        "name": "улица Красных Партизан",
+        "highway": "unclassified",
+        "osm_bridge": true,
+        "graph_bridge": true,
+        "cut_people": 2627.3776262254655,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 15,
+        "edge": 119355,
+        "name": "Каранин переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2301.0807854140417,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 16,
+        "edge": 83208,
+        "name": "Орловский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2049.8243764587423,
+        "person_hours": 0.018147548401070742,
+        "extra_min": 0.04612609222056991
+      },
+      {
+        "rank": 17,
+        "edge": 83211,
+        "name": "Орловский переулок",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 2049.8243764587423,
+        "person_hours": 0.018147548401070742,
+        "extra_min": 0.04612609222056991
+      },
+      {
+        "rank": 18,
+        "edge": 15866,
+        "name": "Порховская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1830.981116648452,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 19,
+        "edge": 15867,
+        "name": "Порховская улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1830.981116648452,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 20,
+        "edge": 109424,
+        "name": "Идрицкая улица",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1830.981116648452,
+        "person_hours": 0.0,
+        "extra_min": 0.0
+      }
+    ],
+    "top_osm_bridge_share": 0.05,
+    "top_trunk_primary_share": 0.1
+  }
+}

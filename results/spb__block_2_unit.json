@@ -1,0 +1,398 @@
+{
+  "id": "spb__block_2",
+  "city": "spb",
+  "scale": "block_2",
+  "scale_kind": "block",
+  "title": "Санкт-Петербург, квартал 2",
+  "city_title": "Санкт-Петербург",
+  "city_type": "сетка, реки и мосты",
+  "color": "#f47230",
+  "center": [
+    59.93,
+    30.35
+  ],
+  "radius_m": 500.0,
+  "grid_size": null,
+  "stats": {
+    "n_nodes": 666,
+    "n_edges": 789,
+    "length_km": 26.677,
+    "area_km2": 0.7854,
+    "road_density_km_km2": 33.966,
+    "node_density_km2": 847.98,
+    "mean_degree": 2.3694,
+    "dead_end_share": 0.3273,
+    "meshedness": 0.0934,
+    "cyclomatic": 124,
+    "graph_bridges": 277,
+    "graph_bridges_share": 0.3511,
+    "graph_bridges_km": 9.666,
+    "osm_bridges": 0,
+    "closable_edges": 335,
+    "population": 27839,
+    "home_nodes": 246,
+    "poi_school": 5,
+    "poi_kindergarten": 8,
+    "poi_university": 2,
+    "poi_clinic": 17,
+    "poi_shop": 567,
+    "poi_office": 155
+  },
+  "osm": {
+    "name": "spb",
+    "query": {
+      "point": [
+        59.939,
+        30.3158
+      ],
+      "radius_m": 14000
+    },
+    "network_type": "drive_service",
+    "downloaded_at_utc": "2026-12-01T10:28:02+00:00",
+    "osmnx_version": "2.2.0",
+    "source": "pbf",
+    "pbf_url": "https://download.openstreetmap.fr/extracts/russia/northwestern_federal_district/saint_petersburg-latest.osm.pbf",
+    "pbf_file": "saint_petersburg-latest.osm.pbf",
+    "pbf_osm_timestamp": "2026-12-01T00:02:21Z",
+    "pbf_file_mtime_utc": "2026-12-01T10:27:17+00:00",
+    "area_km2": 615.752,
+    "n_nodes_raw": 111835,
+    "n_edges_raw": 255140,
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "shop": 32394,
+      "home": 27384,
+      "office": 4455,
+      "clinic": 1704,
+      "kindergarten": 1305,
+      "school": 851,
+      "university": 376
+    }
+  },
+  "settings": {
+    "repeats": 30,
+    "p_grid": {
+      "start": 0.0,
+      "stop": 0.5,
+      "step": 0.02
+    },
+    "scenarios": [
+      "random",
+      "accidents",
+      "repair",
+      "weather",
+      "targeted"
+    ],
+    "seed": 42
+  },
+  "compare_p": 0.1,
+  "thresholds": [
+    {
+      "scenario": "accidents",
+      "pc_half": 0.21542197935640559,
+      "pc_peak": 0.22,
+      "pc_peak_reliable": true,
+      "R": 0.49348548548548543
+    },
+    {
+      "scenario": "random",
+      "pc_half": 0.27282828282828286,
+      "pc_peak": 0.26,
+      "pc_peak_reliable": true,
+      "R": 0.5881491491491492
+    },
+    {
+      "scenario": "repair",
+      "pc_half": 0.3627054108216433,
+      "pc_peak": 0.38,
+      "pc_peak_reliable": true,
+      "R": 0.6894354354354355
+    },
+    {
+      "scenario": "targeted",
+      "pc_half": 0.2824460431654677,
+      "pc_peak": 0.2,
+      "pc_peak_reliable": true,
+      "R": 0.5511411411411412
+    },
+    {
+      "scenario": "weather",
+      "pc_half": 0.48,
+      "pc_peak": 0.5,
+      "pc_peak_reliable": false,
+      "R": 0.7616176176176176
+    }
+  ],
+  "at_p": {
+    "accidents": {
+      "S": 0.9323823823823824,
+      "dL": 0.25600965006201276,
+      "dT": 0.27191763518345874,
+      "iso_any": 0.05547722598247217
+    },
+    "random": {
+      "S": 0.936036036036036,
+      "dL": 0.1881601164117042,
+      "dT": 0.20074607186724164,
+      "iso_any": 0.04903381511282368
+    },
+    "repair": {
+      "S": 0.9413413413413413,
+      "dL": 0.10620191023064066,
+      "dT": 0.11075446312476588,
+      "iso_any": 0.05558234661305519
+    },
+    "targeted": {
+      "S": 0.9534534534534534,
+      "dL": 0.21198268316245938,
+      "dT": 0.21128669835181224,
+      "iso_any": 0.03696366873426534
+    },
+    "weather": {
+      "S": 0.9153153153153153,
+      "dL": 0.058908790526821235,
+      "dT": 0.05711334955972199,
+      "iso_any": 0.07661144402631576
+    }
+  },
+  "iso_max_step": {
+    "accidents": 0.07241416796329092,
+    "random": 0.0959713033317629,
+    "repair": 0.06899922336419745,
+    "targeted": 0.3045514759289044,
+    "weather": 0.03971507028094551
+  },
+  "criticality": {
+    "n_exact": 335,
+    "last_mile_edges": 273,
+    "max_single_cut_people": 1086.027542350812,
+    "max_single_cut_share": 0.03901036138829576,
+    "max_single_cut_share_incl_last_mile": 0.03901036138829576,
+    "edges_cutting_anyone": 3,
+    "top": [
+      {
+        "rank": 1,
+        "edge": 411,
+        "name": "улица Достоевского",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 1086.027542350812,
+        "person_hours": 2.1437353326180206,
+        "extra_min": 0.07066440300622244
+      },
+      {
+        "rank": 2,
+        "edge": 19,
+        "name": "набережная реки Фонтанки",
+        "highway": "secondary",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 503.46346986354104,
+        "person_hours": 0.0016056194985112563,
+        "extra_min": 0.0
+      },
+      {
+        "rank": 3,
+        "edge": 8,
+        "name": "улица Достоевского",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": true,
+        "cut_people": 73.3534555946637,
+        "person_hours": 0.5295747327902557,
+        "extra_min": 0.04575898215068028
+      },
+      {
+        "rank": 4,
+        "edge": 226,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 35.73297525714233,
+        "extra_min": 0.20383861053257768
+      },
+      {
+        "rank": 5,
+        "edge": 227,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 33.3999685656735,
+        "extra_min": 0.20381108849301605
+      },
+      {
+        "rank": 6,
+        "edge": 224,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 31.985714477761928,
+        "extra_min": 0.22849114864448647
+      },
+      {
+        "rank": 7,
+        "edge": 222,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 31.140141053784667,
+        "extra_min": 0.26826887361779456
+      },
+      {
+        "rank": 8,
+        "edge": 225,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 30.559244422656814,
+        "extra_min": 0.22451658032987049
+      },
+      {
+        "rank": 9,
+        "edge": 218,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 28.385517795218604,
+        "extra_min": 0.17235795954010139
+      },
+      {
+        "rank": 10,
+        "edge": 209,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 28.057797206792877,
+        "extra_min": 0.20735649267573988
+      },
+      {
+        "rank": 11,
+        "edge": 501,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 27.98926605075474,
+        "extra_min": 0.20588374662094514
+      },
+      {
+        "rank": 12,
+        "edge": 395,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 27.88916248735616,
+        "extra_min": 0.2067565674883426
+      },
+      {
+        "rank": 13,
+        "edge": 399,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 27.88916248735616,
+        "extra_min": 0.2067565674883426
+      },
+      {
+        "rank": 14,
+        "edge": 398,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 27.795153057602764,
+        "extra_min": 0.206059627699772
+      },
+      {
+        "rank": 15,
+        "edge": 11,
+        "name": "Кузнечный переулок",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 26.64148098619807,
+        "extra_min": 0.19781786492864942
+      },
+      {
+        "rank": 16,
+        "edge": 456,
+        "name": "улица Марата",
+        "highway": "tertiary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 25.61030654111349,
+        "extra_min": 0.16515865968812563
+      },
+      {
+        "rank": 17,
+        "edge": 767,
+        "name": "улица Рубинштейна",
+        "highway": "residential",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 21.28390533379867,
+        "extra_min": 0.1316610591330661
+      },
+      {
+        "rank": 18,
+        "edge": 12,
+        "name": "Большая Московская улица",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 20.61693795125416,
+        "extra_min": 0.1321615240157176
+      },
+      {
+        "rank": 19,
+        "edge": 219,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 19.46333954232738,
+        "extra_min": 0.16878090992807562
+      },
+      {
+        "rank": 20,
+        "edge": 221,
+        "name": "Невский проспект",
+        "highway": "primary",
+        "osm_bridge": false,
+        "graph_bridge": false,
+        "cut_people": 0.0,
+        "person_hours": 18.49715359503328,
+        "extra_min": 0.18496930600203854
+      }
+    ],
+    "top_osm_bridge_share": 0.0,
+    "top_trunk_primary_share": 0.45
+  },
+  "flows": null
+}
