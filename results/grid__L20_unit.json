@@ -13,6 +13,7 @@
   "stats": {
     "n_nodes": 400,
     "n_edges": 760,
+    "oneway_share": 0.0,
     "length_km": 76.0,
     "area_km2": 3.61,
     "road_density_km_km2": 21.053,
@@ -25,6 +26,8 @@
     "graph_bridges_share": 0.0,
     "graph_bridges_km": 0.0,
     "osm_bridges": 0,
+    "closable_edges": 760,
+    "buffer_nodes": 0,
     "population": 40000,
     "home_nodes": 400,
     "poi_school": 4,
@@ -61,7 +64,7 @@
       "pc_half": 0.668888888888889,
       "pc_peak": 0.8,
       "pc_peak_reliable": true,
-      "R": 0.6265555555555556
+      "R": 0.6266111111111113
     }
   ],
   "at_p": {
@@ -73,13 +76,13 @@
     },
     "targeted": {
       "S": 0.94,
-      "dL": 0.048193679764688246,
-      "dT": 0.048193679764688246,
+      "dL": 0.048042838826457546,
+      "dT": 0.048042838826457546,
       "iso_any": 0.06
     }
   },
   "iso_max_step": {
-    "random": 0.15608333333333335,
+    "random": 0.1559166666666666,
     "targeted": 0.78
   },
   "flows": null

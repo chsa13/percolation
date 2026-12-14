@@ -57,7 +57,16 @@
     "download_buffer_m": 3000.0,
     "n_nodes_raw": 21584,
     "n_edges_raw": 53462,
-    "license": "© OpenStreetMap contributors, ODbL"
+    "license": "© OpenStreetMap contributors, ODbL",
+    "pois_counts": {
+      "home": 24259,
+      "shop": 3382,
+      "office": 299,
+      "kindergarten": 212,
+      "clinic": 180,
+      "school": 137,
+      "university": 69
+    }
   },
   "settings": {
     "repeats": 100,
@@ -383,5 +392,6 @@
     ],
     "top_osm_bridge_share": 0.0,
     "top_trunk_primary_share": 0.0
-  }
+  },
+  "flows": null
 }

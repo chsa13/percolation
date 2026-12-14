@@ -13,6 +13,7 @@
   "stats": {
     "n_nodes": 10000,
     "n_edges": 19800,
+    "oneway_share": 0.0,
     "length_km": 1980.0,
     "area_km2": 98.01,
     "road_density_km_km2": 20.202,
@@ -25,6 +26,8 @@
     "graph_bridges_share": 0.0,
     "graph_bridges_km": 0.0,
     "osm_bridges": 0,
+    "closable_edges": 19800,
+    "buffer_nodes": 0,
     "population": 1000000,
     "home_nodes": 10000,
     "poi_school": 100,
@@ -79,8 +82,8 @@
     }
   },
   "iso_max_step": {
-    "random": 0.19612999999999997,
-    "targeted": 0.05940000000000001
+    "random": 0.2755616666666666,
+    "targeted": 0.10999999999999999
   },
   "flows": null
 }

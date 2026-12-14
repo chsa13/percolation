@@ -402,5 +402,6 @@
     ],
     "top_osm_bridge_share": 0.0,
     "top_trunk_primary_share": 0.05
-  }
+  },
+  "flows": null
 }
