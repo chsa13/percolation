@@ -98,38 +98,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.09858037578288101,
+      "pc_half": 0.1,
       "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.28595744253738836
+      "R": 0.29505555169511816
     },
     {
       "scenario": "random",
-      "pc_half": 0.10179625292740047,
+      "pc_half": 0.12,
       "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.27438361939174943
+      "R": 0.2840359329519221
     },
     {
       "scenario": "repair",
-      "pc_half": 0.17426838514025778,
+      "pc_half": 0.18,
       "pc_peak": 0.24,
       "pc_peak_reliable": true,
-      "R": 0.4052452072668875
+      "R": 0.4104444135609447
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.17668171557562076,
+      "pc_half": 0.18,
       "pc_peak": 0.18,
       "pc_peak_reliable": true,
-      "R": 0.42166214995483287
+      "R": 0.4260417390498691
     },
     {
       "scenario": "weather",
-      "pc_half": 0.3761786996410052,
+      "pc_half": 0.38,
       "pc_peak": 0.46,
       "pc_peak_reliable": true,
-      "R": 0.6628561678209375
+      "R": 0.6630486646746812
     }
   ],
   "at_p": {
@@ -173,6 +173,7 @@
   },
   "criticality": {
     "n_exact": 1742,
+    "n_exact_core": 1689,
     "last_mile_edges": 4532,
     "max_single_cut_people": 3694.757558944348,
     "max_single_cut_share": 0.054510831967105704,
@@ -404,9 +405,37 @@
     "top_trunk_primary_share": 0.1
   },
   "flows_vs_connectivity": {
-    "top_n": 20,
-    "overlap": 0,
-    "jaccard": 0.0
+    "top_n": 10,
+    "candidates": 30,
+    "overlap": 5,
+    "jaccard": 0.3333333333333333,
+    "spearman": 0.551261062558847,
+    "expected_overlap": 3.3333333333333335,
+    "expected_jaccard": 0.20677846806950084,
+    "access_top": [
+      2811,
+      2885,
+      261,
+      561,
+      563,
+      3448,
+      3736,
+      4975,
+      5499,
+      260
+    ],
+    "flow_top": [
+      2885,
+      3449,
+      461,
+      2232,
+      561,
+      3448,
+      3736,
+      4975,
+      466,
+      6242
+    ]
   },
   "flows_at_p": {
     "random": {

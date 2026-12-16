@@ -3,7 +3,7 @@
   "city": "yaroslavl",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Ярославль, город",
+  "title": "Ярославль, граница OSM",
   "city_title": "Ярославль",
   "city_type": "средний город на Волге и Которосли",
   "color": "#008a17",
@@ -86,38 +86,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.04846459774075258,
+      "pc_half": 0.06,
       "pc_peak": 0.06,
       "pc_peak_reliable": true,
-      "R": 0.18006363636363637
+      "R": 0.19297686503220104
     },
     {
       "scenario": "random",
-      "pc_half": 0.14574310797746118,
+      "pc_half": 0.16,
       "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.34015116780452753
+      "R": 0.34707691847019906
     },
     {
       "scenario": "repair",
-      "pc_half": 0.1851917932752994,
+      "pc_half": 0.2,
       "pc_peak": 0.22,
       "pc_peak_reliable": true,
-      "R": 0.41051747514672415
+      "R": 0.4150033168412615
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.04,
+      "pc_half": 0.06,
       "pc_peak": 0.04,
       "pc_peak_reliable": true,
-      "R": 0.18547131392981195
+      "R": 0.19805458046564764
     },
     {
       "scenario": "weather",
-      "pc_half": 0.2993023510914476,
+      "pc_half": 0.3,
       "pc_peak": 0.36,
       "pc_peak_reliable": true,
-      "R": 0.6064460294646066
+      "R": 0.6050772086938095
     }
   ],
   "at_p": {
@@ -161,6 +161,7 @@
   },
   "criticality": {
     "n_exact": 1432,
+    "n_exact_core": 594,
     "last_mile_edges": 6904,
     "max_single_cut_people": 4613.006589473592,
     "max_single_cut_share": 0.008093237083006037,

@@ -1,6 +1,6 @@
 """Этап 4. Считаем последствия: метрики перколяции и доступности.
 
-Все метрики взвешены жителями. «Пара» = дом → ближайшая цель данного типа. После перекрытия
+Доступность взвешена по числу жителей. «Пара» = дом → ближайшая цель данного типа. После перекрытия
 житель идёт к ближайшей ДОСТУПНОЙ цели того же типа (если ближайшая школа отрезана, а другая
 доступна — он не отрезан, но путь вырос). Недостижимые пары в рост пути не входят,
 а считаются отдельно как отрезанные.
@@ -9,7 +9,7 @@
   ΔT(p) — то же по времени в пути (travel_time)
   I(p)  = Σ w_i [d'_i = ∞] / Σ w_i             доля отрезанных жителей (по типу и «хоть от одной опорной»)
   Отрезанным считается и житель, оказавшийся вне «главной части города» — куска сети, где живёт
-  больше всего людей (там же центр). Иначе район со своей школой и поликлиникой, связанный с городом
+  больше всего людей. Иначе район со своей школой и поликлиникой, связанный с городом
   одной дорогой, при её перекрытии выглядел бы неотрезанным.
   S(p), S2(p) — доли узлов в крупнейшей и второй компонентах; порог p_c по S < 0,5 и по пику S2.
   Считаются только по перекрёсткам внутри участка: узлы полосы буфера за границей нужны лишь
@@ -181,8 +181,8 @@ def evaluate(G_before: nx.Graph, G_after: nx.Graph, pairs: dict, critical_types=
                 row[f"iso_{t}"] = pop[cut].sum() / pop.sum()
                 if t in critical_types:
                     cut_any |= cut
-    row["dL"] = num["length"] / den["length"] - 1
-    row["dT"] = num["travel_time"] / den["travel_time"] - 1
+    row["dL"] = num["length"] / den["length"] - 1 if den["length"] > 0 else 0.0
+    row["dT"] = num["travel_time"] / den["travel_time"] - 1 if den["travel_time"] > 0 else 0.0
     row["iso_city"] = pop[cut_city].sum() / pop.sum()
     row["iso_any"] = pop[cut_any].sum() / pop.sum()
     return row
@@ -212,24 +212,12 @@ def wide(summary: pd.DataFrame, metric: str) -> pd.DataFrame:
 
 
 def find_threshold(p: np.ndarray, S: np.ndarray, S2: np.ndarray) -> dict:
-    """Порог перколяции двумя способами:
-    pc_half — где средний S впервые падает ниже 0,5 (линейная интерполяция);
-    pc_peak — где максимален средний размер второй компоненты (классический признак перехода)."""
+    """Первый измеренный шаг со средним S < 0,5, первый пик S₂ и среднее S по шагам."""
     p, S, S2 = map(np.asarray, (p, S, S2))
-    pc_half = float("nan")
-    below = np.flatnonzero(S < 0.5)
-    if len(below):
-        i = below[0]
-        if i == 0:
-            pc_half = float(p[0])
-        else:
-            pc_half = float(p[i - 1] + (S[i - 1] - 0.5) * (p[i] - p[i - 1]) / (S[i - 1] - S[i]))
+    pc, R = _thresholds_vec(p, S[None, :])
     j = int(np.argmax(S2))
-    pc_peak = float(p[j]) if S2[j] > 0 else float("nan")
-    # интегральная устойчивость R = средний S на интервале p (Schneider et al., PNAS 2011)
-    auc = float(np.trapezoid(S, p) / (p[-1] - p[0])) if len(p) > 1 else float("nan")
-    return {"pc_half": pc_half, "pc_peak": pc_peak, "pc_peak_reliable": bool(0 < j < len(p) - 1),
-            "R": auc}
+    return {"pc_half": float(pc[0]), "pc_peak": float(p[j]) if S2[j] > 0 else float("nan"),
+            "pc_peak_reliable": bool(0 < j < len(p) - 1), "R": float(R[0])}
 
 
 def thresholds(summary: pd.DataFrame) -> pd.DataFrame:
@@ -243,27 +231,25 @@ def thresholds(summary: pd.DataFrame) -> pd.DataFrame:
 
 
 def value_at(summary: pd.DataFrame, metric: str, scenario: str, p: float) -> float:
-    s = summary[(summary["metric"] == metric) & (summary["scenario"] == scenario)].sort_values("p")
-    if s.empty:
-        return float("nan")
-    return float(np.interp(p, s["p"], s["mean"]))
+    s = summary[(summary["metric"] == metric) & (summary["scenario"] == scenario)]
+    return measured_value(s["p"], s["mean"], p)
+
+
+def measured_value(grid, values, p: float) -> float:
+    """Без интерполяции и экстраполяции. Вне сетки измерений нет."""
+    match = np.isclose(grid, p, atol=1e-10, rtol=0)
+    return float(np.asarray(values)[match][0]) if match.any() else float("nan")
 
 
 # --------------------------------------------------------------------------- бутстреп
 
 def _thresholds_vec(p: np.ndarray, S: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """pc_half и R для каждой строки S (B × len(p)) — векторно."""
+    if len(p) < 2:  # Одного исходного состояния недостаточно для оценки устойчивости.
+        return np.full(len(S), np.nan), np.full(len(S), np.nan)
     below = S < 0.5
-    has = below.any(axis=1)
-    i = np.where(has, below.argmax(axis=1), 0)
-    i0 = np.maximum(i - 1, 0)
-    rows = np.arange(len(S))
-    s0, s1 = S[rows, i0], S[rows, i]
-    frac = np.divide(s0 - 0.5, s0 - s1, out=np.zeros_like(s0), where=(s0 - s1) != 0)
-    pc = np.where(i == 0, p[0], p[i0] + frac * (p[i] - p[i0]))
-    pc = np.where(has, pc, np.nan)
-    R = np.trapezoid(S, p, axis=1) / (p[-1] - p[0])
-    return pc, R
+    pc = np.where(below.any(axis=1), p[below.argmax(axis=1)], np.nan)
+    return pc, S.mean(axis=1)
 
 
 def bootstrap_thresholds(mc: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
@@ -282,10 +268,15 @@ def bootstrap_thresholds(mc: pd.DataFrame, n_boot: int = 2000, seed: int = 0) ->
         Sb = A[idx].mean(axis=1)
         pc_b, R_b = _thresholds_vec(p, Sb)
         pc0, R0 = _thresholds_vec(p, A.mean(axis=0, keepdims=True))
-        q = lambda x, a: float(np.nanpercentile(x, a)) if np.isfinite(x).any() else float("nan")  # noqa: E731
-        out.append({"scenario": kind, "pc": float(pc0[0]), "pc_lo": q(pc_b, 2.5), "pc_hi": q(pc_b, 97.5),
-                    "R": float(R0[0]), "R_lo": q(R_b, 2.5), "R_hi": q(R_b, 97.5), "n_reps": n,
-                    "pc_boot": pc_b, "R_boot": R_b})
+        # Недостигнутые пороги правее последнего шага. Их нельзя исключать
+        # из распределения или заменять максимальным измеренным значением.
+        censored = np.where(np.isfinite(pc_b), pc_b, np.inf)
+        bounds = np.percentile(censored, [2.5, 97.5], method="nearest")
+        bounds[~np.isfinite(bounds) | ~np.isfinite(pc0[0])] = np.nan
+        lo, hi = np.percentile(R_b, [2.5, 97.5], method="nearest")
+        out.append({"scenario": kind, "pc": float(pc0[0]), "pc_lo": bounds[0], "pc_hi": bounds[1],
+                    "R": float(R0[0]), "R_lo": lo, "R_hi": hi, "n_reps": n,
+                    "pc_reached_fraction": float(np.isfinite(pc_b).mean()), "pc_boot": pc_b, "R_boot": R_b})
     return pd.DataFrame(out)
 
 

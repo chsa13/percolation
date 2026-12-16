@@ -98,38 +98,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.4009937888198758,
+      "pc_half": 0.42,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.6937787114845939
+      "R": 0.6937351863822452
     },
     {
       "scenario": "random",
-      "pc_half": 0.42771084337349397,
+      "pc_half": 0.44,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7215266106442577
+      "R": 0.7209868562809739
     },
     {
       "scenario": "repair",
-      "pc_half": 0.49482866043613705,
+      "pc_half": 0.5,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7705966386554621
+      "R": 0.7695809092867918
     },
     {
       "scenario": "targeted",
-      "pc_half": NaN,
+      "pc_half": null,
       "pc_peak": 0.46,
       "pc_peak_reliable": true,
-      "R": 0.820420168067227
+      "R": 0.8209437621202327
     },
     {
       "scenario": "weather",
-      "pc_half": NaN,
+      "pc_half": null,
       "pc_peak": 0.48,
       "pc_peak_reliable": true,
-      "R": 0.8191512605042017
+      "R": 0.8185789700495583
     }
   ],
   "at_p": {
@@ -173,6 +173,7 @@
   },
   "criticality": {
     "n_exact": 107,
+    "n_exact_core": 107,
     "last_mile_edges": 333,
     "max_single_cut_people": 1254.4693150858752,
     "max_single_cut_share": 0.1074537414522527,

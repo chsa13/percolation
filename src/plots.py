@@ -30,7 +30,7 @@ METRIC_RU = {
     "S2": ("Вторая по размеру компонента S₂", "доля узлов"),
     "dL": ("Рост среднего пути ΔL", "%"),
     "dT": ("Рост времени в пути ΔT", "%"),
-    "iso_any": ("Отрезанные жители (от города, школы или поликлиники)", "% жителей"),
+    "iso_any": ("Изолированные жители", "% жителей"),
 }
 
 
@@ -55,8 +55,8 @@ def _save(fig, path):
 
 def _band(ax, s: pd.DataFrame, color, label, scale=1.0, end_label=False):
     s = s.sort_values("p")
-    ax.fill_between(s["p"], s["lo"] * scale, s["hi"] * scale, color=color, alpha=0.18, linewidth=0)
-    ax.plot(s["p"], s["mean"] * scale, color=color, label=label)
+    ax.fill_between(s["p"], s["lo"] * scale, s["hi"] * scale, step="post", color=color, alpha=0.14, linewidth=0)
+    ax.plot(s["p"], s["mean"] * scale, color=color, label=label, drawstyle="steps-post", marker=".", ms=4, lw=1.5)
     if end_label and len(s):
         ax.annotate(label.split(" (")[0], (s["p"].iloc[-1], s["mean"].iloc[-1] * scale), xytext=(4, 0),
                     textcoords="offset points", fontsize=8, color=TEXT2, va="center")
@@ -74,12 +74,14 @@ def percolation_curves(summary: pd.DataFrame, thr: pd.DataFrame, title: str, pat
         _band(axes[1], wide(summary[summary["scenario"] == kind], "S2"), c, KIND_RU.get(kind, kind))
         row = thr[thr["scenario"] == kind]
         if len(row) and np.isfinite(row["pc_half"].iloc[0]):
-            axes[0].plot(row["pc_half"].iloc[0], 0.5, "o", ms=8, color=c, mec="white", mew=2, zorder=5)
+            pc = row["pc_half"].iloc[0]
+            y = summary.loc[(summary.scenario == kind) & (summary.metric == "S") & (summary.p == pc), "mean"].iat[0]
+            axes[0].plot(pc, y, "o", ms=8, color=c, mec="white", mew=2, zorder=5)
     axes[0].axhline(0.5, color=TEXT2, lw=1, ls=":")
     axes[0].set(xlabel="Доля перекрытых дорог p", ylabel="S, доля узлов", ylim=(0, 1.02),
-                title="Крупнейшая компонента (точка — порог S = 0,5)")
+                title="Крупнейшая компонента (кружок при первом S < 0,5)")
     axes[1].set(xlabel="Доля перекрытых дорог p", ylabel="S₂, доля узлов",
-                title="Вторая компонента (пик — переход)")
+                title="Вторая компонента S₂")
     axes[0].legend(loc="lower left", fontsize=8)
     fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold", color=TEXT)
     fig.tight_layout()
@@ -121,7 +123,7 @@ def top_roads_bar(crit: pd.DataFrame, title: str, path, n: int = 20, penalty: fl
         if cut[i] > 0:
             txt += f" + отрезано {r['cut_people']:.0f} чел."
         if r.get("bridge"):
-            txt += " · мост"
+            txt += " · мостовое сооружение"
         ax.annotate(txt, (ph[i] + cut[i], i), xytext=(4, 0), textcoords="offset points", va="center",
                     fontsize=8, color=TEXT2)
     ax.set(xlabel="Балл критичности при перекрытии одной дороги (человеко-часы)")
@@ -184,7 +186,7 @@ def static_map(net, crit: pd.DataFrame, title: str, path, flow: np.ndarray | Non
     cb.set_label("критичность дороги", color="#cccccc")
     cb.ax.yaxis.set_tick_params(color="#cccccc")
     plt.setp(cb.ax.get_yticklabels(), color="#cccccc")
-    ax.plot([], [], color="#3a3f4b", lw=1.5, label="дворовые проезды и тупики (не перекрываются)")
+    ax.plot([], [], color="#3a3f4b", lw=1.5, label="вне рейтинга (буфер, проезды, тупики)")
     if True:
         leg = ax.legend(loc="lower left", fontsize=8, labelcolor="#dddddd")
         leg.get_frame().set_alpha(0)
@@ -194,17 +196,16 @@ def static_map(net, crit: pd.DataFrame, title: str, path, flow: np.ndarray | Non
     return _save(fig, path)
 
 
-def collapse_animation(net, order: np.ndarray, p_max: float, title: str, path, frames: int = 40, fps: int = 4):
+def collapse_animation(net, order: np.ndarray, ps: np.ndarray, title: str, path, fps: int = 3):
     """GIF «как город разваливается при росте p»: крупнейшая компонента светлая, остальные — цветные,
     перекрытые дороги тёмно-красные."""
-    import igraph as ig
     from matplotlib.animation import FuncAnimation, PillowWriter
 
     setup()
     segs = _segments(net)
     m = net.m
     mc = net.n_closable
-    ps = np.linspace(0, p_max, frames)
+    frames = len(ps)
     pal = np.array(matplotlib.colors.to_rgba_array(PALETTE[1:] * 4))
     fig, ax = plt.subplots(figsize=(7, 7), facecolor=DARK_BG)
     ax.set_facecolor(DARK_BG)
@@ -221,16 +222,18 @@ def collapse_animation(net, order: np.ndarray, p_max: float, title: str, path, f
         k = int(round(ps[i] * mc))
         keep = np.ones(m, dtype=bool)
         keep[order[:k]] = False
-        g = ig.Graph(n=net.n, edges=net.edges[keep].tolist())
-        memb = np.array(g.connected_components().membership)
-        sizes = np.bincount(memb)
+        g = net.g.subgraph_edges(net.kept_arcs(order[:k]).tolist(), delete_vertices=False)
+        memb = np.array(g.connected_components(mode="strong").membership)
+        inside = memb if net.inside is None else memb[net.inside]
+        sizes = np.bincount(inside, minlength=memb.max() + 1)
         rank = np.argsort(np.argsort(-sizes))
         er = rank[memb[net.edges[:, 0]]]
         col = np.where(er[:, None] == 0, matplotlib.colors.to_rgba("#e8e8e8"), pal[(er - 1) % len(pal)])
+        col[memb[net.edges[:, 0]] != memb[net.edges[:, 1]]] = matplotlib.colors.to_rgba("#555e70")
         col[~keep] = matplotlib.colors.to_rgba("#5a1a1a")
         lc.set_color(col)
         lc.set_linewidth(np.where(keep, 1.0, 0.5))
-        txt.set_text(f"{title}\nперекрыто p = {ps[i]:.2f} · в крупнейшем куске {sizes.max() / net.n:.0%} перекрёстков")
+        txt.set_text(f"{title}\nперекрыто p = {ps[i]:.2f} · в крупнейшей компоненте {sizes.max() / net.n_inside:.0%} перекрёстков")
         return lc, txt
 
     anim = FuncAnimation(fig, frame, frames=frames, blit=False)
@@ -279,11 +282,78 @@ def grid_validation(summaries: dict[int, pd.DataFrame], path):
         ax.axvline(0.5, color=TEXT2, ls=":", lw=1)
         ax.set_xlabel("Доля перекрытых связей p")
     axes[0].set(ylabel="S, доля узлов", title="Крупнейшая компонента")
-    axes[1].set(ylabel="S₂, доля узлов", title="Вторая компонента; теория: переход при p = 0,5")
+    axes[1].set(ylabel="S₂, доля узлов", title="Вторая компонента · ориентир p = 0,5")
     axes[0].legend(loc="lower left")
     pk = ", ".join(f"{L}×{L}: {p:.2f}" for L, p in peaks.items())
-    fig.suptitle(f"Код воспроизводит порог решётки: пик S₂ при p ≈ {pk}", x=0.01, ha="left",
+    fig.suptitle(f"Пик S₂ на квадратных решётках · {pk}", x=0.01, ha="left",
                  fontsize=13, fontweight="bold", color=TEXT)
     fig.tight_layout()
     _save(fig, path)
     return peaks
+
+
+def discrete_example(path):
+    """Учебная сеть с десятью двусторонними дорогами и тремя последовательными отказами."""
+    import networkx as nx
+
+    setup()
+    pos = {i: (i % 5, i // 5) for i in range(10)}
+    edges = [(0, 1), (1, 6), (6, 5), (5, 0), (1, 2), (2, 3), (3, 4), (4, 9), (9, 8), (6, 7)]
+    order = [(0, 1), (2, 3), (1, 2)]
+    fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.25))
+    for k, ax in enumerate(axes):
+        g = nx.Graph()
+        g.add_nodes_from(pos)
+        g.add_edges_from(edges)
+        g.remove_edges_from(order[:k])
+        groups = sorted(nx.connected_components(g), key=len, reverse=True)
+        for group, color in zip(groups, PALETTE):
+            nx.draw_networkx_edges(g.subgraph(group), pos, ax=ax, edge_color=color, width=3)
+            nx.draw_networkx_nodes(g, pos, nodelist=sorted(group), ax=ax, node_color=color,
+                                   node_size=140, edgecolors="white")
+        nx.draw_networkx_edges(g, pos, edgelist=order[:k], ax=ax, style="dashed", edge_color="#ad4141")
+        ax.set_title(f"Закрыто {k} из 10 ({k/10:.0%})", pad=12)
+        ax.text(.5, -.12, f"S = {len(groups[0])}/10 · компонент {len(groups)}", ha="center",
+                transform=ax.transAxes)
+        ax.set(xlim=(-.35, 4.35), ylim=(-.22, 1.22))
+        ax.axis("off")
+    fig.suptitle("Одна сеть на четырёх шагах · пунктиром показаны закрытые дороги", fontweight="bold")
+    fig.tight_layout(rect=(0, .04, 1, .94))
+    return _save(fig, path)
+
+
+def rank_overlap(d, path):
+    setup()
+    d = d.sort_values(["flows_overlap", "title"])
+    fig, ax = plt.subplots(figsize=(10.5, 2.2 + .34 * len(d)))
+    y = np.arange(len(d))
+    ax.barh(y, d.flows_overlap, height=.54, color="#257de0")
+    ax.scatter(d.flows_expected_overlap, y, marker="|", color="#952414", s=180, lw=2.5,
+               label="Ожидание при независимом случайном выборе", zorder=3)
+    ax.set_yticks(y, d.title)
+    ax.set_xticks(np.arange(int(d.flows_top_n.max()) + 1))
+    ax.set(xlabel="Число общих дорог", xlim=(0, d.flows_top_n.max()+.1))
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="lower right", fontsize=9, frameon=True)
+    fig.suptitle("H5 · совпадение списков по доступности и транспортным потокам", fontweight="bold")
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+def no_population(net, title, map_path, ranking_path):
+    """Показываем сеть без вымышленных нулевых оценок критичности."""
+    setup()
+    fig, ax = plt.subplots(figsize=(7, 6), facecolor=DARK_BG)
+    ax.add_collection(LineCollection(_segments(net), colors="#96a8b8", linewidths=1))
+    ax.set_aspect(1 / np.cos(np.radians(net.node_lonlat[:, 1].mean())))
+    ax.axis("off")
+    ax.set_title(f"{title} · дорожная сеть", color="white")
+    fig.text(.5, .04, "Критичность не оценивалась · нет данных о жителях · © OpenStreetMap",
+             color="white", ha="center")
+    _save(fig, map_path)
+    fig, ax = plt.subplots(figsize=(8, 2))
+    ax.axis("off")
+    ax.set_title(f"{title} · рейтинг недоступен")
+    ax.text(.5, .5, "К сети не привязаны жилые дома. Доступны только показатели связности.",
+            ha="center", transform=ax.transAxes)
+    _save(fig, ranking_path)

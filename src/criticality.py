@@ -2,7 +2,7 @@
 
 Балл ребра = +человеко-часы в пути + cut_penalty_hours × отрезанные жители.
 Небольшой граф — считаем одиночное перекрытие каждого ребра точно. Большой — точно только для
-топ-K рёбер по betweenness и мостов графа; остальным — приближение по Монте-Карло: насколько
+топ-K рёбер по betweenness и мостов; остальным — приближение по Монте-Карло: насколько
 прогоны случайных отказов, где ребро было перекрыто, хуже средних при том же p.
 """
 from __future__ import annotations
@@ -150,3 +150,30 @@ def label(row) -> str:
     if isinstance(near, str) and near:
         return f"{near} — {kind}"                 # «улица Строителей — проезд»
     return f"{kind} без названия"
+
+
+def compare_rankings(crit: pd.DataFrame, flows: pd.DataFrame, k: int) -> dict | None:
+    """H5. Одинаковые кандидаты, точные оценки, одинаковая длина списков.
+
+    При равных баллах порядок в топе определяет идентификатор ребра.
+    Для корреляции Спирмена равные баллы получают средние ранги.
+    """
+    from scipy.stats import hypergeom, spearmanr
+
+    eligible = crit[crit["exact"] & crit["closable"] & ~crit["last_mile"]]
+    common = eligible[["edge", "score"]].merge(flows[["edge", "flow_score"]], on="edge", validate="1:1")
+    common = common.dropna().sort_values("edge")
+    n = len(common)
+    if k < 1 or k >= n:
+        return None
+    a = common.nlargest(k, "score")["edge"].tolist()
+    b = common.nlargest(k, "flow_score")["edge"].tolist()
+    overlap = len(set(a) & set(b))
+    x = np.arange(k + 1)
+    expected_j = hypergeom.pmf(x, n, k, k) @ (x / (2 * k - x))
+    rho = None
+    if common.score.nunique() > 1 and common.flow_score.nunique() > 1:
+        rho = float(spearmanr(common.score, common.flow_score).statistic)
+    return {"top_n": k, "candidates": n, "overlap": overlap, "jaccard": overlap / (2 * k - overlap),
+            "spearman": rho, "expected_overlap": k * k / n, "expected_jaccard": float(expected_j),
+            "access_top": a, "flow_top": b}

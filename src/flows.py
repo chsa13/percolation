@@ -186,9 +186,9 @@ class FlowModel:
 
 def flow_criticality(model: FlowModel, base: dict, k: int, n_jobs: int = -1) -> pd.DataFrame:
     """Перекрытие каждого из k самых загруженных рёбер: на сколько растут машино-часы.
-    Отрезанные поездки штрафуем: каждая = время самой долгой поездки в базовом состоянии × 2."""
+    Отрезанные поездки штрафуем: каждая = 1 машино-час."""
     f = base["flow"] if model.net.closable is None else np.where(model.net.closable, base["flow"], -1.0)
-    cand = np.argsort(-f, kind="stable")[:k]          # только перекрываемые дороги
+    cand = np.argsort(-f, kind="stable")[:min(k, model.net.n_closable)]          # только перекрываемые дороги
     nw = _workers(n_jobs)
     if nw > 1 and len(cand) > 4:
         lm = _light(model)

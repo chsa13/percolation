@@ -1,3 +1,3 @@
 scenario,pc_half,pc_peak,pc_peak_reliable,R
-random,0.49402644907146875,0.52,True,0.5477202962962963
-targeted,0.577,0.02,True,0.6103733333333332
+random,0.5,0.52,True,0.5467149275362319
+targeted,0.58,0.02,True,0.6099304347826088

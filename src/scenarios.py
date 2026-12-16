@@ -2,7 +2,7 @@
 
 Каждый сценарий задаётся «порядком перекрытия» — перестановкой рёбер. Перекрытие доли p —
 это первые round(p·m) рёбер порядка. Поэтому при одном seed множества вложены (что закрыто
-при p=0,1, закрыто и при p=0,2): кривые гладкие, а слайдер на карте работает без пересчёта.
+при p=0,1, закрыто и при p=0,2): порядок удаления сохраняется.
 
     random    — случайные отказы: все рёбра равновероятны
     accidents — аварии: вероятность ∝ загруженности (betweenness), выборка без возвращения
@@ -19,10 +19,10 @@ from scipy.spatial import cKDTree
 KINDS = ("random", "accidents", "repair", "weather", "targeted")
 KIND_RU = {
     "random": "Случайные отказы",
-    "accidents": "Аварии (∝ загрузке)",
+    "accidents": "Аварии",
     "repair": "Ремонт (участки улиц)",
     "weather": "Погода (локальная зона)",
-    "targeted": "Целевая атака",
+    "targeted": "Целевое удаление",
 }
 DETERMINISTIC = {"targeted"}
 DEFAULT_PARAMS = {"repair_chunk": [3, 5], "weather_radius_m": 300, "accidents_eps": 0.01}
@@ -50,6 +50,8 @@ def removal_order(net, kind: str, seed: int, rep: int = 0, params: dict | None =
     ids = net.closable_ids
     m = len(ids)
     limit = m if limit is None else min(int(limit), m)
+    if not m:
+        return ids
     rng = rng_for(seed, kind, rep)
 
     if kind == "random":

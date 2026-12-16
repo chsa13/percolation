@@ -54,17 +54,17 @@
   "thresholds": [
     {
       "scenario": "random",
-      "pc_half": 0.49402644907146875,
+      "pc_half": 0.5,
       "pc_peak": 0.52,
       "pc_peak_reliable": true,
-      "R": 0.5477202962962963
+      "R": 0.5467149275362319
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.577,
+      "pc_half": 0.58,
       "pc_peak": 0.02,
       "pc_peak_reliable": true,
-      "R": 0.6103733333333332
+      "R": 0.6099304347826088
     }
   ],
   "at_p": {

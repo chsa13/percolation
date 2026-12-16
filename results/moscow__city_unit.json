@@ -3,7 +3,7 @@
   "city": "moscow",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Москва, город",
+  "title": "Москва, круг 17 км",
   "city_title": "Москва",
   "city_type": "радиально-кольцевой",
   "color": "#257de0",
@@ -98,38 +98,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.100807232501466,
+      "pc_half": 0.12,
       "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.23015257259628524
+      "R": 0.24081263885732251
     },
     {
       "scenario": "random",
-      "pc_half": 0.15554756625488333,
+      "pc_half": 0.16,
       "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.3139079123768369
+      "R": 0.32133466729810556
     },
     {
       "scenario": "repair",
-      "pc_half": 0.22026206501062134,
+      "pc_half": 0.24,
       "pc_peak": 0.24,
       "pc_peak_reliable": true,
-      "R": 0.42627733017480385
+      "R": 0.4294293420853704
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.1482792593850858,
+      "pc_half": 0.16,
       "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.30762680758567723
+      "R": 0.31533865918017734
     },
     {
       "scenario": "weather",
-      "pc_half": 0.32046952716881727,
+      "pc_half": 0.34,
       "pc_peak": 0.34,
       "pc_peak_reliable": true,
-      "R": 0.6247718569810878
+      "R": 0.6218680195879561
     }
   ],
   "at_p": {
@@ -173,6 +173,7 @@
   },
   "criticality": {
     "n_exact": 1861,
+    "n_exact_core": 593,
     "last_mile_edges": 56901,
     "max_single_cut_people": 9369.57801816261,
     "max_single_cut_share": 0.0008923510989259295,

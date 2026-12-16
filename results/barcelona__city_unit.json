@@ -3,7 +3,7 @@
   "city": "barcelona",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Барселона (Эшампле), город",
+  "title": "Барселона (Эшампле), круг 2.5 км",
   "city_title": "Барселона (Эшампле)",
   "city_type": "регулярная сетка",
   "color": "#6a4ce2",
@@ -92,38 +92,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.3037587747287811,
+      "pc_half": 0.32,
       "pc_peak": 0.42,
       "pc_peak_reliable": true,
-      "R": 0.5751048066498013
+      "R": 0.5736571126740986
     },
     {
       "scenario": "random",
-      "pc_half": 0.24453802488022866,
+      "pc_half": 0.26,
       "pc_peak": 0.34,
       "pc_peak_reliable": true,
-      "R": 0.48275229490422844
+      "R": 0.48436726807706215
     },
     {
       "scenario": "repair",
-      "pc_half": 0.2888506497359521,
+      "pc_half": 0.3,
       "pc_peak": 0.4,
       "pc_peak_reliable": true,
-      "R": 0.5643801228767619
+      "R": 0.5636874148619722
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.38993589743589746,
+      "pc_half": 0.4,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.6875822190097579
+      "R": 0.6852464485279809
     },
     {
       "scenario": "weather",
-      "pc_half": 0.4543127962085308,
+      "pc_half": 0.46,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7326923021322732
+      "R": 0.732150760334714
     }
   ],
   "at_p": {
@@ -167,6 +167,7 @@
   },
   "criticality": {
     "n_exact": 3414,
+    "n_exact_core": 3387,
     "last_mile_edges": 1251,
     "max_single_cut_people": 8542.470008188919,
     "max_single_cut_share": 0.009430839851244646,

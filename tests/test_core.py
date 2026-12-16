@@ -113,7 +113,7 @@ def test_threshold_helper():
     S = 1 - p
     S2 = np.exp(-((p - 0.6) ** 2) / 0.01)
     t = find_threshold(p, S, S2)
-    assert t["pc_half"] == pytest.approx(0.5)
+    assert t["pc_half"] == pytest.approx(0.6)  # S = 0,5 ещё не ниже порога
     assert t["pc_peak"] == pytest.approx(0.6)
 
 
@@ -196,3 +196,14 @@ def test_one_way_street_forces_detour():
     G2 = G.copy()
     G2.remove_edge(2, 3)
     assert evaluate(G, G2, pairs)["iso_school"] == pytest.approx(1.0)
+
+
+def test_no_eligible_roads_keeps_exclusions():
+    net, _ = grid_net(5)
+    net.edge_attr["highway"] = "service"
+    net.set_closable()
+    assert net.n_closable == 0
+    for kind in KINDS:
+        assert not len(scenario(net, kind, .5, seed=2))
+    t = find_threshold([0.], [1.], [0.])
+    assert np.isnan(t["pc_half"]) and np.isnan(t["R"])

@@ -77,7 +77,7 @@ betweenness:
 criticality:
   enabled: true
   exact_max_edges: 6000       # до стольких рёбер считаем одиночное перекрытие каждого
-  top_k: 500                  # иначе — точно только для топ-500 по betweenness (+ мосты графа)
+  top_k: 500                  # иначе — точно только для топ-500 по betweenness (+ мосты)
   approx_p_max: 0.1           # остальным — оценка по прогонам случайных отказов с p ≤ этого
   cut_penalty_hours: 1.0      # один отрезанный житель = столько человеко-часов задержки в общем балле
   top_n: 20
@@ -123,6 +123,8 @@ flows:
   scenario_p: [0.0, 0.02, 0.05, 0.1, 0.15, 0.2]
   scenario_repeats: 10
   scenarios: [random, accidents, repair, weather]
+  comparison_lengths: [5, 10, 15, 20]  # проверка чувствительности H5
+  comparison_top_n: 10        # H5, длина каждого списка на общем наборе кандидатов
   critical_top_k: 30          # для скольких самых загруженных рёбер считаем «критичность по потокам»
 
 # --- Выборка участков одного размера (главный вопрос: размер, планировка или плотность) ---
@@ -150,7 +152,7 @@ edge_buffer_m: 1000
 default_scales:
   block:    {radius_m: 500,  centers: auto, n_centers: 3, edge_buffer_m: 500}
   district: {radius_m: 1500, centers: auto, n_centers: 2, edge_buffer_m: 1000, flows: {enabled: true}}
-  city:     {edge_buffer_m: 3000}   # весь город (граница из OSM или круг) + 3 км запаса
+  city:     {edge_buffer_m: 3000}   # городская территория (граница из OSM или круг) + 3 км запаса
 
 # --- Города -------------------------------------------------------------------
 cities:

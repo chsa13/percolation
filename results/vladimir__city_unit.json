@@ -3,7 +3,7 @@
   "city": "vladimir",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Владимир, город",
+  "title": "Владимир, граница OSM",
   "city_title": "Владимир",
   "city_type": "малый / средний город",
   "color": "#f2a600",
@@ -86,38 +86,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.11027523301997884,
+      "pc_half": 0.12,
       "pc_peak": 0.12,
       "pc_peak_reliable": true,
-      "R": 0.2873775742177053
+      "R": 0.29624501100664513
     },
     {
       "scenario": "random",
-      "pc_half": 0.17928808545603941,
+      "pc_half": 0.18,
       "pc_peak": 0.2,
       "pc_peak_reliable": true,
-      "R": 0.39926400106980475
+      "R": 0.4041928117349353
     },
     {
       "scenario": "repair",
-      "pc_half": 0.2324438216824952,
+      "pc_half": 0.24,
       "pc_peak": 0.26,
       "pc_peak_reliable": true,
-      "R": 0.49134336721048405
+      "R": 0.4931593443331207
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.12054993678887484,
+      "pc_half": 0.14,
       "pc_peak": 0.14,
       "pc_peak_reliable": true,
-      "R": 0.2973696175447981
+      "R": 0.30582786429938075
     },
     {
       "scenario": "weather",
-      "pc_half": 0.34499674007181574,
+      "pc_half": 0.36,
       "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.660075434608184
+      "R": 0.6575462381961447
     }
   ],
   "at_p": {
@@ -161,6 +161,7 @@
   },
   "criticality": {
     "n_exact": 5457,
+    "n_exact_core": 5079,
     "last_mile_edges": 6824,
     "max_single_cut_people": 14438.68060370579,
     "max_single_cut_share": 0.04247063806708376,

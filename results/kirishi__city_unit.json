@@ -3,7 +3,7 @@
   "city": "kirishi",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Кириши, город",
+  "title": "Кириши, граница OSM",
   "city_title": "Кириши",
   "city_type": "малый город",
   "color": "#00b894",
@@ -86,38 +86,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.10961645244215938,
+      "pc_half": 0.12,
       "pc_peak": 0.14,
       "pc_peak_reliable": true,
-      "R": 0.4307061901252763
+      "R": 0.4392384218581713
     },
     {
       "scenario": "random",
-      "pc_half": 0.1763397815341429,
+      "pc_half": 0.18,
       "pc_peak": 0.2,
       "pc_peak_reliable": true,
-      "R": 0.5188531319086219
+      "R": 0.5246675358539765
     },
     {
       "scenario": "repair",
-      "pc_half": 0.23929085976237252,
+      "pc_half": 0.24,
       "pc_peak": 0.24,
       "pc_peak_reliable": true,
-      "R": 0.5749128224023582
+      "R": 0.578764667535854
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.10933333333333334,
+      "pc_half": 0.12,
       "pc_peak": 0.08,
       "pc_peak_reliable": true,
-      "R": 0.47184966838614584
+      "R": 0.47875687319312965
     },
     {
       "scenario": "weather",
-      "pc_half": 0.4593948845913912,
+      "pc_half": 0.46,
       "pc_peak": 0.44,
       "pc_peak_reliable": true,
-      "R": 0.7542857774502579
+      "R": 0.7532077263193696
     }
   ],
   "at_p": {
@@ -161,6 +161,7 @@
   },
   "criticality": {
     "n_exact": 719,
+    "n_exact_core": 680,
     "last_mile_edges": 1026,
     "max_single_cut_people": 397.34041303224205,
     "max_single_cut_share": 0.00801089542403714,
@@ -392,9 +393,37 @@
     "top_trunk_primary_share": 0.0
   },
   "flows_vs_connectivity": {
-    "top_n": 20,
-    "overlap": 0,
-    "jaccard": 0.0
+    "top_n": 10,
+    "candidates": 30,
+    "overlap": 8,
+    "jaccard": 0.6666666666666666,
+    "spearman": 0.663477587818998,
+    "expected_overlap": 3.3333333333333335,
+    "expected_jaccard": 0.20677846806950084,
+    "access_top": [
+      1769,
+      177,
+      182,
+      180,
+      184,
+      1503,
+      188,
+      185,
+      154,
+      153
+    ],
+    "flow_top": [
+      185,
+      188,
+      184,
+      77,
+      1503,
+      1769,
+      177,
+      180,
+      191,
+      154
+    ]
   },
   "flows_at_p": {
     "random": {

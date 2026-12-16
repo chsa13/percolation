@@ -75,6 +75,8 @@ class Unit:
             return f"Решётка {self.grid_size}×{self.grid_size}"
         base = self.city_cfg.get("title", self.city)
         kind = names.get(self.scale_kind, self.scale_kind)
+        if self.scale_kind == "city":
+            return f"{base}, круг {self.radius_m / 1000:g} км" if self.radius_m else f"{base}, граница OSM"
         num = self.scale.split("_")[1] if "_" in self.scale else ""
         return f"{base}, {kind}{' ' + num if num else ''}"
 

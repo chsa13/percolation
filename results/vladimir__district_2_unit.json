@@ -89,38 +89,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.3268247767857143,
+      "pc_half": 0.34,
       "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.647661282051282
+      "R": 0.6463717948717949
     },
     {
       "scenario": "random",
-      "pc_half": 0.4103505280881678,
+      "pc_half": 0.42,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.7501519230769231
+      "R": 0.7470113412228796
     },
     {
       "scenario": "repair",
-      "pc_half": 0.47078441210904837,
+      "pc_half": 0.48,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.801496282051282
+      "R": 0.7984738658777121
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.15321033210332105,
+      "pc_half": 0.16,
       "pc_peak": 0.16,
       "pc_peak_reliable": true,
-      "R": 0.4820384615384616
+      "R": 0.48713017751479293
     },
     {
       "scenario": "weather",
-      "pc_half": NaN,
+      "pc_half": null,
       "pc_peak": 0.5,
       "pc_peak_reliable": false,
-      "R": 0.8432960256410257
+      "R": 0.8418434418145957
     }
   ],
   "at_p": {
@@ -164,6 +164,7 @@
   },
   "criticality": {
     "n_exact": 469,
+    "n_exact_core": 448,
     "last_mile_edges": 1105,
     "max_single_cut_people": 98.31602177343783,
     "max_single_cut_share": 0.0018313739789030017,
@@ -395,9 +396,37 @@
     "top_trunk_primary_share": 0.0
   },
   "flows_vs_connectivity": {
-    "top_n": 20,
-    "overlap": 7,
-    "jaccard": 0.21212121212121213
+    "top_n": 10,
+    "candidates": 30,
+    "overlap": 3,
+    "jaccard": 0.17647058823529413,
+    "spearman": 0.3902059011368166,
+    "expected_overlap": 3.3333333333333335,
+    "expected_jaccard": 0.20677846806950084,
+    "access_top": [
+      823,
+      824,
+      374,
+      418,
+      255,
+      262,
+      257,
+      252,
+      2224,
+      18
+    ],
+    "flow_top": [
+      262,
+      289,
+      18,
+      20,
+      632,
+      255,
+      239,
+      2109,
+      21,
+      280
+    ]
   },
   "flows_at_p": {
     "random": {

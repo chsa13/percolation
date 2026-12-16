@@ -38,7 +38,7 @@ class Network:
     virt: dict[str, int]              # тип цели → виртуальная вершина (всегда n; у каждого типа свой граф,
                                       # иначе пути «телепортировались» бы через цели другого типа)
     virtual_eids: dict[str, np.ndarray]  # тип → id виртуальных дуг в g_aug[тип] (идут после реальных)
-    gu: ig.Graph                      # неориентированный граф дорог (мосты графа, тупики)
+    gu: ig.Graph                      # неориентированный граф дорог (мосты, тупики)
     arc_road: np.ndarray              # (A,) дуга → дорога; перекрытие дороги убирает все её дуги
     fwd: np.ndarray                   # (m,) можно ехать u → v (u < v)
     bwd: np.ndarray                   # (m,) можно ехать v → u
@@ -136,8 +136,6 @@ class Network:
         self.closable = ~hw.isin(list(exclude_highway or ())).to_numpy()
         if self.inside is not None:
             self.closable &= self.inside[self.edges[:, 0]] & self.inside[self.edges[:, 1]]
-        if not self.closable.any():               # на всякий случай: участок из одних проездов
-            self.closable[:] = True
         return self.closable
 
     @property

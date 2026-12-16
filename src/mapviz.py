@@ -6,7 +6,7 @@
     report/map/data/<участок>.js   — данные участка, грузятся по требованию
 
 Слайдер p: для каждого сценария хранится порядок перекрытия рёбер (один представительный прогон),
-браузер сам считает компоненты связности (union-find) — поэтому слайдер непрерывный.
+браузер сам считает компоненты сильной связности на сетке эксперимента.
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
                  stats: dict | None = None, top_n: int = 20) -> dict:
     """Данные участка для карты (формат 2: компактный, см. src/templates/map.html → decode())."""
     m = net.m
-    p_max = float(settings["p_grid"]["stop"])
+    p_max = float(settings["p_grid"]["stop"]) if net.n_closable else 0.0
     limit = n_closed(net, p_max)
     orders = {kind: removal_order(net, kind, seed, 0, settings["scenario_params"], limit=limit).tolist()
               for kind in settings["scenarios"]}
@@ -66,7 +66,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
     names, name_id = _dict_encode([label(r) for r in net.edge_attr.to_dict("records")])
     hws, hw_id = _dict_encode(net.edge_attr["highway"].astype(str).tolist())
     # класс дороги: 0 — сеть (в рейтинге), 1 — тупиковая улица, 2 — двор/жилая зона, 3 — буфер за границей
-    cls = np.zeros(m, dtype=int)
+    cls = np.where(closable, 0, 2)
     e = {"u": net.edges[:, 0].tolist(), "v": net.edges[:, 1].tolist(), "names": names, "name": name_id,
          # направления: 1 — только u→v, 2 — только v→u, 3 — в обе стороны
          "dir": (net.fwd.astype(int) + 2 * net.bwd.astype(int)).tolist(),
@@ -104,7 +104,7 @@ def unit_payload(unit, net, crit: pd.DataFrame | None, points: dict, settings: d
         "format": 3,
         "id": unit.id, "title": unit.title, "city": unit.city,
         "city_title": unit.city_cfg.get("title", unit.city), "scale": unit.scale,
-        "n": net.n, "m": m, "mc": net.n_closable, "p_max": p_max,
+        "n": net.n, "m": m, "mc": net.n_closable, "p_max": p_max, "p_step": settings["p_grid"]["step"],
         "inside": "".join("1" if x else "0" for x in inside),
         "bounds": [[float(ll[:, 0].min()), float(ll[:, 1].min())], [float(ll[:, 0].max()), float(ll[:, 1].max())]],
         "edges": e, "top": top,

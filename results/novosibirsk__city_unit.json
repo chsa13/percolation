@@ -3,7 +3,7 @@
   "city": "novosibirsk",
   "scale": "city",
   "scale_kind": "city",
-  "title": "Новосибирск, город",
+  "title": "Новосибирск, граница OSM",
   "city_title": "Новосибирск",
   "city_type": "город на двух берегах",
   "color": "#ee7fac",
@@ -86,38 +86,38 @@
   "thresholds": [
     {
       "scenario": "accidents",
-      "pc_half": 0.07374077638755214,
+      "pc_half": 0.08,
       "pc_peak": 0.06,
       "pc_peak_reliable": true,
-      "R": 0.24718304058146578
+      "R": 0.2574312071937753
     },
     {
       "scenario": "random",
-      "pc_half": 0.17941136598765653,
+      "pc_half": 0.18,
       "pc_peak": 0.18,
       "pc_peak_reliable": true,
-      "R": 0.3954466384009691
+      "R": 0.4003349019242417
     },
     {
       "scenario": "repair",
-      "pc_half": 0.23243209046696453,
+      "pc_half": 0.24,
       "pc_peak": 0.28,
       "pc_peak_reliable": true,
-      "R": 0.47701121744397335
+      "R": 0.47885896659367283
     },
     {
       "scenario": "targeted",
-      "pc_half": 0.05823355287500925,
+      "pc_half": 0.06,
       "pc_peak": 0.06,
       "pc_peak_reliable": true,
-      "R": 0.27322253179890976
+      "R": 0.2823212039323487
     },
     {
       "scenario": "weather",
-      "pc_half": 0.2908595387840671,
+      "pc_half": 0.3,
       "pc_peak": 0.38,
       "pc_peak_reliable": true,
-      "R": 0.5936694367050273
+      "R": 0.5927202161859945
     }
   ],
   "at_p": {
@@ -161,6 +161,7 @@
   },
   "criticality": {
     "n_exact": 2016,
+    "n_exact_core": 456,
     "last_mile_edges": 15962,
     "max_single_cut_people": 7957.378394352499,
     "max_single_cut_share": 0.004881842791023431,

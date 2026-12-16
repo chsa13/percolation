@@ -21,9 +21,9 @@ import pandas as pd
 from . import graph as gr
 from . import mapviz, plots, poi
 from .config import Unit, city_settings, p_values, path_of, scale_settings, scale_specs
-from .criticality import criticality, label, top_roads
+from .criticality import compare_rankings, criticality, label, top_roads
 from .flows import FlowModel, flow_criticality, flows_under_scenarios
-from .metrics import summarize, thresholds, value_at
+from .metrics import measured_value, summarize, thresholds, value_at
 from .network import Network
 from .scenarios import removal_order
 from .simulate import run_monte_carlo
@@ -150,10 +150,13 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
     net.compute_betweenness(bc["weight"], bc["exact_max_nodes"], bc["samples"], seed, res / "cache")
 
     p_grid = p_values(s["p_grid"])
+    if not net.n_closable:
+        log.warning("%s: нет доступных для перекрытия дорог, сохраняем только исходное состояние", uid)
+        p_grid = np.array([0.0])
     mc_path, ord_path = res / f"{uid}_mc.parquet", res / "cache" / f"{uid}_orders.npz"
     mc, orders = None, {}
-    if "simulate" in stages:
-        mc, orders = run_monte_carlo(net, s["scenarios"], p_grid, int(s["repeats"]), seed, s["scenario_params"],
+    if "simulate" in stages or not net.n_closable:
+        mc, orders = run_monte_carlo(net, s["scenarios"], p_grid, int(s["repeats"]) if net.n_closable else 1, seed, s["scenario_params"],
                                      s["poi"]["critical_types"], n_jobs)
         mc.to_parquet(mc_path, index=False)
         ord_path.parent.mkdir(parents=True, exist_ok=True)
@@ -173,7 +176,10 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
 
     crit = None
     crit_path = res / f"{uid}_crit.parquet"
-    if s["criticality"]["enabled"]:
+    if not net.n_closable and "criticality" in stages:
+        pd.DataFrame({"edge": pd.Series(dtype=int), "score": pd.Series(dtype=float)}).to_parquet(
+            crit_path, index=False)
+    if s["criticality"]["enabled"] and net.n_closable and net.total_pop > 0 and net.targets:
         if "criticality" in stages:
             crit = criticality(net, s, mc, orders, n_jobs)
             crit.to_parquet(crit_path, index=False)
@@ -183,10 +189,10 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
     flows_df = fcrit = fscen = None
     fbase = {}
     fpath = res / f"{uid}_flows.parquet"
-    flows_ok = s["flows"].get("enabled") and len(net.home_nodes) > 0 and any(
+    flows_ok = s["flows"].get("enabled") and net.n_closable > 0 and len(net.home_nodes) > 0 and any(
         s["flows"]["attraction"].get(t, 0) > 0 for t in net.targets)
     if s["flows"].get("enabled") and not flows_ok:
-        log.warning("%s: модель потоков пропущена — на участке нет жителей или целей", uid)
+        log.warning("%s: модель потоков пропущена — на участке нет доступных дорог, жителей или целей", uid)
     if flows_ok:
         if "flows" in stages:
             tf = time.time()
@@ -215,7 +221,7 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
     old = res / f"{uid}_unit.json"
     if fbase == {} and old.exists():                  # не затираем итоги потоков, если их сейчас не считали
         info.setdefault("flows", json.loads(old.read_text(encoding="utf-8")).get("flows"))
-    old.write_text(json.dumps(info, ensure_ascii=False, indent=2, default=_json), encoding="utf-8")
+    old.write_text(json.dumps(_finite(info), ensure_ascii=False, indent=2, default=_json, allow_nan=False), encoding="utf-8")
 
     if "plots" in stages and summary is not None:
         _plots(unit, net, summary, thr, crit, flows_df, fscen, points, figs, s, seed)
@@ -226,6 +232,16 @@ def process_unit(cfg: dict, unit: Unit, net: Network, points: dict, stages, n_jo
         mapviz.write_unit(path_of(cfg, "map"), payload)
     log.info("=== %s готово за %.0f с", unit.title, time.time() - t0)
     return info
+
+
+def _finite(value):
+    if isinstance(value, dict):
+        return {k: _finite(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_finite(v) for v in value]
+    if isinstance(value, (float, np.floating)) and not np.isfinite(value):
+        return None
+    return value
 
 
 def _json(o):
@@ -251,6 +267,9 @@ def _unit_info(cfg, unit, net, stats, summary, thr, crit, fcrit, fscen, fbase) -
                      "seed": cfg["seed"]},
         "compare_p": cp,
     }
+    if not net.n_closable:
+        info["excluded_reason"] = "Нет доступных для перекрытия дорог"
+        info["settings"].update(repeats=1, p_grid={**s["p_grid"], "stop": 0.0, "start": 0.0})
     if thr is not None:
         info["thresholds"] = thr.to_dict("records")
         info["at_p"] = {k: {m: value_at(summary, m, k, cp) for m in ("S", "dL", "dT", "iso_any")}
@@ -268,6 +287,7 @@ def _unit_info(cfg, unit, net, stats, summary, thr, crit, fcrit, fscen, fbase) -
         top = top_roads(crit, int(s["criticality"]["top_n"]))
         info["criticality"] = {
             "n_exact": int(len(ex)),
+            "n_exact_core": int(len(exc)),
             "last_mile_edges": int(crit["last_mile"].sum()),
             "max_single_cut_people": float(exc["cut_people"].max()) if len(exc) else 0.0,
             "max_single_cut_share": float(exc["iso_any"].max()) if len(exc) else 0.0,
@@ -283,15 +303,11 @@ def _unit_info(cfg, unit, net, stats, summary, thr, crit, fcrit, fscen, fbase) -
         info["criticality"]["top_trunk_primary_share"] = float(np.mean(
             [str(t["highway"]).replace("_link", "") in ("motorway", "trunk", "primary") for t in info["criticality"]["top"]]))
     if fcrit is not None and crit is not None:
-        n = int(s["criticality"]["top_n"])
-        a = set(top_roads(crit, n)["edge"])
-        b = set(fcrit.sort_values("flow_rank").head(n)["edge"])
-        info["flows_vs_connectivity"] = {"top_n": n, "overlap": len(a & b),
-                                         "jaccard": len(a & b) / len(a | b) if a | b else float("nan")}
+        info["flows_vs_connectivity"] = compare_rankings(crit, fcrit, int(s["flows"]["comparison_top_n"]))
     if fscen is not None:
         info["flows_at_p"] = {k: {
-            "d_vehicle_hours_rel": float(np.interp(cp, *_mean_by_p(fscen, k, "d_vehicle_hours_rel"))),
-            "overloaded_share": float(np.interp(cp, *_mean_by_p(fscen, k, "overloaded_share"))),
+            "d_vehicle_hours_rel": float(measured_value(*_mean_by_p(fscen, k, "d_vehicle_hours_rel"), cp)),
+            "overloaded_share": float(measured_value(*_mean_by_p(fscen, k, "overloaded_share"), cp)),
         } for k in fscen["scenario"].unique()}
     if fbase:
         info["flows"] = fbase
@@ -309,19 +325,10 @@ def _mean_by_p(df, kind, col):
 
 def _plots(unit, net, summary, thr, crit, flows_df, fscen, points, figs, s, seed):
     uid, t = unit.id, unit.title
-    th = thr.set_index("scenario")
-    pcr = th["pc_half"].get("random", np.nan)
-    pct = th["pc_half"].get("targeted", np.nan)
-    head = f"{t}: сеть распадается при p ≈ {pcr:.2f} при случайных отказах"
-    if np.isfinite(pct):
-        head += f" и уже при p ≈ {pct:.2f} при целевой атаке"
-    plots.percolation_curves(summary, thr, head, figs / f"{uid}_percolation.png")
+    suffix = "связность при перекрытиях" if net.n_closable else "нет доступных для перекрытия дорог"
+    plots.percolation_curves(summary, thr, f"{t} · {suffix}", figs / f"{uid}_percolation.png")
     if "dT" in set(summary["metric"]):
-        cp = float(s["compare_p"])
-        dT = value_at(summary, "dT", "random", cp)
-        iso = value_at(summary, "iso_any", "random", cp)
-        plots.metric_curves(summary, f"{t}: при {cp:.0%} перекрытых дорог (случайно) время в пути растёт на "
-                                     f"{dT:.0%}, отрезано {iso:.1%} жителей", figs / f"{uid}_metrics.png")
+        plots.metric_curves(summary, f"{t} · доступность при перекрытиях", figs / f"{uid}_metrics.png")
     if crit is not None:
         top1 = top_roads(crit, 1).iloc[0]
         plots.top_roads_bar(crit, f"{t}: самая критичная дорога — {label(top1)}", figs / f"{uid}_top20.png",
@@ -330,18 +337,15 @@ def _plots(unit, net, summary, thr, crit, flows_df, fscen, points, figs, s, seed
             plots.static_map(net, crit, f"{t}: критичные дороги", figs / f"{uid}_map.png",
                              flow=None if flows_df is None else flows_df.sort_values("edge")["flow"].to_numpy(),
                              top_n=int(s["criticality"]["top_n"]), pois=points["targets"])
+    elif net.total_pop == 0 and unit.scale_kind != "grid":
+        plots.no_population(net, t, figs / f"{uid}_map.png", figs / f"{uid}_top20.png")
     if net.coords is not None and unit.scale_kind != "grid":
         kind = "random"
         order = removal_order(net, kind, seed, 0, s["scenario_params"])
-        plots.collapse_animation(net, order, float(s["p_grid"]["stop"]), f"{t} · случайные отказы",
+        plots.collapse_animation(net, order, np.sort(summary.p.unique()), f"{t} · случайные отказы",
                                  figs / f"{uid}_collapse.gif")
     if fscen is not None:
-        cp = float(s["compare_p"])
-        g = fscen[(fscen["scenario"] == "accidents")].groupby("p")["d_vehicle_hours_rel"].mean()
-        head = f"{t}: модель потоков"
-        if len(g):
-            head = (f"{t}: при {cp:.0%} перекрытий (аварии) поездка в час пик в среднем дольше "
-                    f"на {np.interp(cp, g.index, g.values):.0%}")
+        head = f"{t} · транспортные потоки в час пик"
         plots.flow_curves(fscen, head, figs / f"{uid}_flows.png")
 
 

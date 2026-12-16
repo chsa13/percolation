@@ -434,7 +434,7 @@ def base_stats(G: nx.Graph, area_km2: float | None = None) -> dict:
         "node_density_km2": round(n / area_km2, 2) if area_km2 else float("nan"),
         "mean_degree": round(2 * m / n, 4) if n else float("nan"),
         "dead_end_share": round(float((deg == 1).mean()), 4) if n else float("nan"),
-        # мешеность α = (m − n + 1)/(2n − 5): доля «лишних» рёбер = обходных путей
+        # коэффициент ячеистости α = (m − n + 1)/(2n − 5): доля «лишних» рёбер = обходных путей
         "meshedness": round((m - n + 1) / (2 * n - 5), 4) if n > 2 else float("nan"),
         "cyclomatic": m - n + 1,
         "graph_bridges": len(bridges),

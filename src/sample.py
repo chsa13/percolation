@@ -29,11 +29,11 @@ log = logging.getLogger(__name__)
 FEATURES = {
     "road_density_km_km2": "плотность дорог, км/км²",
     "node_density_km2": "перекрёстков на км²",
-    "meshedness": "мешеность α (обходные пути)",
+    "meshedness": "коэффициент ячеистости α",
     "mean_degree": "средняя степень перекрёстка",
     "dead_end_share": "доля тупиков",
     "oneway_share": "доля односторонних дорог",
-    "graph_bridges_share": "доля мостов графа",
+    "graph_bridges_share": "доля мостов",
     "pop_density_km2": "жителей на км²",
 }
 
@@ -64,7 +64,7 @@ def _sample_task(core, sid, settings, seed, n_jobs_inner=1):
     mc, _ = run_monte_carlo(core, sp["scenarios"], p_grid, int(sp["repeats"]), seed, s["scenario_params"],
                             s["poi"]["critical_types"], n_jobs=n_jobs_inner, keep_orders_for=None)
     summ = summarize(mc)
-    row = {"sample": sid}
+    row = {"sample": sid, "p_steps": len(p_grid), "p_max": float(p_grid[-1])}
     for kind in sp["scenarios"]:
         S = summ[(summ["metric"] == "S") & (summ["scenario"] == kind)].sort_values("p")
         S2 = summ[(summ["metric"] == "S2") & (summ["scenario"] == kind)].sort_values("p")
