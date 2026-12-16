@@ -1,0 +1,47 @@
+% Макросы к предоставленному шаблону статьи
+\usepackage[margin=20mm,top=19mm,bottom=20mm,footskip=11mm]{geometry}
+\usepackage{caption,indentfirst}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\newcommand{\keywords}[1]{\def\paperkeys{#1}}
+\newcommand{\annot}[1]{\def\paperabstract{#1}}
+\def\paperauthors{}
+\def\paperinstitutes{}
+\renewcommand{\author}[2][]{%
+  \ifx\paperauthors\@empty\else\g@addto@macro\paperauthors{, \quad}\fi
+  \g@addto@macro\paperauthors{\mbox{#2\textsuperscript{#1}}}}
+\newcommand{\affil}[2][]{\g@addto@macro\paperinstitutes{\textsuperscript{#1}#2\par}}
+\renewcommand{\maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries\@title\par}
+  \vspace{9pt}{\normalsize\paperauthors\par}
+  \vspace{6pt}{\small\paperinstitutes}
+  \end{center}
+  \hrule height .45pt\relax
+  \vspace{9pt}
+  {\small\noindent\textbf{Аннотация.} \paperabstract\par
+  \medskip\noindent\textbf{Ключевые слова}\enspace \paperkeys.\par}
+  \medskip\hrule height .45pt\relax}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.6ex \@plus -.5ex \@minus -.2ex}{1.1ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.9ex \@plus -.5ex \@minus -.2ex}{.7ex \@plus .1ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\hyp}[1]{\par\noindent\textbf{H#1.}\enspace}
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering
+  \includegraphics[width=#1\linewidth]{#2.pdf}
+  \caption{#3}\label{fig:#2}\end{figure}}
